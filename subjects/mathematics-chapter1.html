@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Chapter 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,sans-serif;line-height:1.65}
+header{background:#12345a;color:white;padding:25px;text-align:center}
+main{max-width:1000px;margin:25px auto;padding:18px}
+section{background:white;padding:22px;margin:18px 0;border-radius:12px}
+h2,h3{color:#12345a}.formula{background:#e8f3ff;padding:12px;border-left:4px solid #2563eb;margin:12px 0}
+.example{background:#effaf2;padding:12px;border-left:4px solid #16a34a;margin:12px 0}
+a,.btn{display:inline-block;background:#087f5b;color:white;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;margin:5px}
+.back{background:#334155}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+label{display:block;margin:5px 0;cursor:pointer}
+.result{font-weight:bold;color:#087f5b}
+</style>
+</head>
+<body>
+<header><h1>Chapter 1</h1><h2 style="color:white">Propositional Logic and Set Theory</h2><p>Detailed notes, examples and practice examination</p></header>
+<main>
+<a class="back" href="mathematics.html">← Mathematics Chapters</a>
+
+<section>
+<h2>1.1 Propositional Logic</h2>
+<p>Logic is the study of correct reasoning. In mathematics, we use logic to decide whether statements are true or false.</p>
+<h3>1.1.1 Propositions</h3>
+<p>A proposition is a declarative sentence that has exactly one truth value: true or false.</p>
+<div class="example"><b>Examples:</b><br>
+1. 2 + 3 = 5. This is true.<br>
+2. 10 is less than 4. This is false.<br>
+3. Addis Ababa is in Ethiopia. This is true.</div>
+<p>Questions, commands and wishes are not propositions because they do not have a truth value.</p>
+<div class="example">"What is your name?" is a question, so it is not a proposition.<br>"Close the door!" is a command, so it is not a proposition.</div>
+
+<h3>1.1.2 Logical Connectives</h3>
+<p>Logical connectives join or change propositions.</p>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr><th>Connective</th><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>Negation</td><td>¬p</td><td>Not p</td></tr>
+<tr><td>Conjunction</td><td>p ∧ q</td><td>p and q</td></tr>
+<tr><td>Disjunction</td><td>p ∨ q</td><td>p or q</td></tr>
+<tr><td>Conditional</td><td>p → q</td><td>If p, then q</td></tr>
+<tr><td>Biconditional</td><td>p ↔ q</td><td>p if and only if q</td></tr>
+</table>
+<div class="example"><b>Example:</b> Let p = "It is raining" and q = "The road is wet".<br>
+p ∧ q means "It is raining and the road is wet".<br>
+¬p means "It is not raining".</div>
+
+<h3>1.2 Truth Tables</h3>
+<p>A truth table shows the truth value of a compound proposition for every possible combination of truth values.</p>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr><th>p</th><th>q</th><th>p ∧ q</th><th>p ∨ q</th><th>p → q</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+</table>
+<p>Remember: p → q is false only when p is true and q is false.</p>
+
+<h3>1.3 Tautology and Contradiction</h3>
+<p><b>Tautology:</b> A compound proposition that is always true.</p>
+<div class="formula">p ∨ ¬p is always true.</div>
+<p><b>Contradiction:</b> A compound proposition that is always false.</p>
+<div class="formula">p ∧ ¬p is always false.</div>
+<p>A proposition that is sometimes true and sometimes false is called a contingency.</p>
+
+<h3>1.4 Open Propositions and Quantifiers</h3>
+<p>An open proposition contains a variable. Its truth depends on the value given to the variable.</p>
+<div class="example">Example: x + 2 = 5.<br>If x = 3, the statement is true. If x = 1, it is false.</div>
+<p><b>Universal quantifier (∀):</b> Means "for all" or "for every".</p>
+<div class="formula">∀x, x + 0 = x</div>
+<p><b>Existential quantifier (∃):</b> Means "there exists at least one".</p>
+<div class="formula">∃x such that x² = 9</div>
+
+<h3>1.5 Arguments and Validity</h3>
+<p>An argument contains premises and a conclusion. An argument is valid when the conclusion follows logically from the premises.</p>
+<div class="example"><b>Example:</b><br>Premise 1: All humans are mortal.<br>Premise 2: Abebe is a human.<br>Conclusion: Abebe is mortal.<br>This argument is valid.</div>
+
+<h2>1.6 Set Theory</h2>
+<p>A set is a well-defined collection of objects. The objects are called elements or members.</p>
+<div class="example">A = {1, 2, 3, 4}. Here, 1 is an element of A, written 1 ∈ A.</div>
+<h3>Ways of describing sets</h3>
+<p><b>Roster method:</b> List all elements: A = {2, 4, 6, 8}.</p>
+<p><b>Set-builder method:</b> Describe a property: A = {x | x is an even natural number less than 10}.</p>
+<h3>Subsets and empty set</h3>
+<p>A is a subset of B, written A ⊆ B, when every element of A is also in B. The empty set ∅ has no elements.</p>
+<h3>Power set</h3>
+<p>The power set is the set of all subsets. If a set has n elements, its power set has 2ⁿ elements.</p>
+<div class="example">If A = {a, b}, then P(A) = {∅, {a}, {b}, {a,b}}. It has 2² = 4 subsets.</div>
+<h3>Set operations</h3>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr><th>Operation</th><th>Meaning</th></tr>
+<tr><td>A ∪ B</td><td>Union: elements in A or B or both</td></tr>
+<tr><td>A ∩ B</td><td>Intersection: elements common to both</td></tr>
+<tr><td>A − B</td><td>Difference: elements in A but not B</td></tr>
+<tr><td>Aᶜ</td><td>Complement: elements in the universal set but not in A</td></tr>
+</table>
+<div class="example">Let A = {1,2,3} and B = {3,4,5}.<br>
+A ∪ B = {1,2,3,4,5}<br>
+A ∩ B = {3}<br>
+A − B = {1,2}</div>
+<p><b>Venn diagrams</b> use circles to show relationships between sets. The overlapping region represents the intersection.</p>
+</section>
+
+<section>
+<h2>Chapter 1 Practice Examination</h2>
+<p>Choose one answer for each question. Press the marking button to see your score out of 30 and explanations.</p>
+<form id="quiz"></form>
+<button class="btn" type="button" onclick="markQuiz()">Mark My Answers</button>
+<button class="btn" type="button" onclick="resetQuiz()">Try Again</button>
+<div id="score" class="result"></div>
+<div id="answers"></div>
+</section>
+</main>
+<script>
+const questions=[
+["A proposition is a sentence that is:",["A question","Either true or false","A command","Always true"],1,"A proposition has one truth value: true or false."],
+["Which one is a proposition?",["Close the window","How are you?","2 + 2 = 4","Please sit down"],2,"It is a declarative sentence with a truth value."],
+["The symbol for negation is:",["∧","∨","¬","→"],2,"¬ means NOT."],
+["The symbol ∧ means:",["OR","AND","NOT","IF"],1,"Conjunction means AND."],
+["The symbol ∨ means:",["AND","NOT","OR","IF AND ONLY IF"],2,"Disjunction means OR."],
+["The symbol → represents:",["Conditional","Conjunction","Negation","Union"],0,"p → q means if p, then q."],
+["p ∧ q is true when:",["Both are true","Both are false","Only p is true","Only q is true"],0,"AND requires both statements to be true."],
+["p ∨ q is false when:",["Both are true","At least one is true","Both are false","p is true"],2,"OR is false only when both are false."],
+["p → q is false when:",["p true and q false","p false and q true","Both true","Both false"],0,"This is the only false row of a conditional."],
+["The symbol ↔ means:",["Not","And","If and only if","Or"],2,"A biconditional connects statements that have the same truth value."],
+["A truth table shows:",["Only examples","Truth values of propositions","Set elements","Number lines"],1,"It lists possible truth-value combinations."],
+["A tautology is:",["Always false","Always true","Sometimes false","A set"],1,"A tautology is true in every possible case."],
+["A contradiction is:",["Always true","Always false","A question","A variable"],1,"A contradiction is false in every possible case."],
+["p ∨ ¬p is a:",["Contradiction","Tautology","Set","Question"],1,"Either p is true or its negation is true."],
+["p ∧ ¬p is a:",["Tautology","Contradiction","Conditional","Subset"],1,"A statement and its negation cannot both be true."],
+["An open proposition contains:",["A variable","Only numbers","No meaning","A command"],0,"Its truth depends on the variable's value."],
+["The symbol ∀ means:",["There exists","For all","Not","And"],1,"∀ is the universal quantifier."],
+["The symbol ∃ means:",["For all","There exists","Therefore","Or"],1,"∃ says at least one value exists."],
+["In an argument, premises are:",["Reasons or statements given","The final answer only","Questions","Sets"],0,"Premises support the conclusion."],
+["A valid argument is one where:",["The conclusion follows logically","Every premise is false","There is no conclusion","It contains a question"],0,"Validity is about whether the conclusion follows from the premises."],
+["A set is:",["A random sentence","A well-defined collection","A question","A single operation"],1,"A set is a well-defined collection of objects."],
+["The symbol ∈ means:",["Is not equal","Is an element of","Is a subset of","Union"],1,"It means belongs to or is an element of."],
+["The empty set is written:",["∅","∈","∪","∞"],0,"The empty set contains no elements."],
+["If A={1,2}, then the number of elements is:",["1","2","3","4"],1,"There are two elements: 1 and 2."],
+["If a set has 3 elements, its power set has:",["3","6","8","9"],2,"The number of subsets is 2³ = 8."],
+["A ∪ B means:",["Common elements only","Elements in A or B or both","Elements only in A","Elements outside A"],1,"Union combines the elements of both sets."],
+["A ∩ B means:",["Common elements","All elements","Elements outside A","Only elements in A"],0,"Intersection contains elements shared by both sets."],
+["If A={1,2,3} and B={3,4}, A ∩ B is:",["{1,2}","{3}","{4}","{1,2,3,4}"],1,"Only 3 is in both sets."],
+["If A={1,2,3} and B={3,4}, A − B is:",["{3}","{4}","{1,2}","{1,2,3,4}"],2,"Remove the common element 3 from A."],
+["A Venn diagram is used to:",["Show relationships between sets","Solve equations only","Measure angles","Show time"],0,"Venn diagrams represent sets and their relationships."]
+];
+function showQuiz(){const q=document.getElementById("quiz");q.innerHTML=questions.map((x,i)=>`<div class="question"><b>${i+1}. ${x[0]}</b>${x[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div>`).join("");}
+function markQuiz(){let score=0,html="";questions.forEach((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');let ok=a&&Number(a.value)===q[2];if(ok)score++;html+=`<p><b>${i+1}. ${ok?"Correct":"Incorrect"}.</b> Correct answer: ${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}<br>${q[3]}</p>`});document.getElementById("score").textContent="Your score: "+score+" / 30";document.getElementById("answers").innerHTML=html;}
+function resetQuiz(){showQuiz();document.getElementById("score").textContent="";document.getElementById("answers").innerHTML="";}
+showQuiz();
+</script>
+</body>
+</html>

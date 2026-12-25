@@ -1,0 +1,147 @@
+
+/* General settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Website header */
+header {
+    background: linear-gradient(135deg, #073b2b, #13845c);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+/* Navigation menu */
+nav {
+    background-color: #062d22;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f5c542;
+}
+
+/* Welcome section */
+.welcome {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.welcome h2 {
+    color: #08734d;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+/* Subjects section */
+#subjects {
+    padding: 35px 8%;
+}
+
+#subjects h2,
+#about h2 {
+    text-align: center;
+    color: #08734d;
+    margin-bottom: 30px;
+}
+
+.subject-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.subject-card {
+    background-color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.15);
+}
+
+.subject-card h3 {
+    color: #08734d;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.subject-card p {
+    margin-bottom: 20px;
+}
+
+.subject-card a {
+    display: inline-block;
+    background-color: #08734d;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.subject-card a:hover {
+    background-color: #064c34;
+}
+
+/* About section */
+#about {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #e6f3ed;
+}
+
+/* Footer */
+footer {
+    background-color: #062d22;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Mobile phone and tablet support */
+@media (max-width: 768px) {
+    .subject-container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+}

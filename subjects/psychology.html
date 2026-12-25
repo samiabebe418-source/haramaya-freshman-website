@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychology - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    color: #d1fae5;
+}
+
+nav {
+    background: #047857;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.intro {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    line-height: 1.7;
+}
+
+.section-title {
+    color: #065f46;
+    margin: 30px 0 18px;
+    border-left: 5px solid #10b981;
+    padding-left: 12px;
+}
+
+.chapter-grid,
+.exam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.chapter-card,
+.exam-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.chapter-card:hover,
+.exam-card:hover {
+    transform: translateY(-5px);
+}
+
+.chapter-card h3,
+.exam-card h3 {
+    color: #047857;
+    margin-top: 0;
+}
+
+.chapter-card p,
+.exam-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.chapter-card a,
+.exam-card a {
+    display: inline-block;
+    background: #047857;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.chapter-card a:hover,
+.exam-card a:hover {
+    background: #065f46;
+}
+
+.exam-card {
+    text-align: center;
+}
+
+footer {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 45px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PSYCHOLOGY</h1>
+    <p>Psychology Course - Haramaya University Freshman Learning Website</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="#chapters">Chapters</a>
+    <a href="#exams">Examinations</a>
+</nav>
+
+<div class="container">
+
+    <section class="intro">
+        <h2>Welcome to Psychology</h2>
+        <p>
+            Psychology is the scientific study of human behavior and
+            mental processes. This section provides learning materials
+            for all ten chapters, including explanations, examples,
+            and practice activities.
+        </p>
+        <p>
+            Study each chapter carefully and use the examinations
+            to evaluate your understanding.
+        </p>
+    </section>
+
+    <h2 class="section-title" id="chapters">Psychology Course Chapters</h2>
+
+    <div class="chapter-grid">
+
+        <div class="chapter-card">
+            <h3>Chapter 1: Essence of Psychology</h3>
+            <p>Understand the meaning, goals, history, perspectives and major areas of psychology.</p>
+            <a href="psychology-chapter1.html">Study Chapter 1</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 2: Learning and Theories of Learning</h3>
+            <p>Explore learning processes, conditioning, reinforcement and major learning theories.</p>
+            <a href="psychology-chapter2.html">Study Chapter 2</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 3: Memory and Forgetting</h3>
+            <p>Learn about memory processes, types of memory, forgetting and ways to improve memory.</p>
+            <a href="psychology-chapter3.html">Study Chapter 3</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 4: Motivation and Emotions</h3>
+            <p>Understand human motivation, needs, emotional experiences and theories of motivation.</p>
+            <a href="psychology-chapter4.html">Study Chapter 4</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 5: Personality</h3>
+            <p>Study personality characteristics, development, assessment and major personality theories.</p>
+            <a href="psychology-chapter5.html">Study Chapter 5</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 6: Psychological Disorders and Treatment Techniques</h3>
+            <p>Explore psychological disorders, their characteristics and different treatment approaches.</p>
+            <a href="psychology-chapter6.html">Study Chapter 6</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 7: Introduction to Life Skills</h3>
+            <p>Understand life skills, their importance and their role in everyday life.</p>
+            <a href="psychology-chapter7.html">Study Chapter 7</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 8: Intrapersonal and Interpersonal Skills</h3>
+            <p>Learn self-awareness, self-management, communication and relationship skills.</p>
+            <a href="psychology-chapter8.html">Study Chapter 8</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 9: Academic Skills</h3>
+            <p>Develop effective study habits, time management, critical thinking and examination skills.</p>
+            <a href="psychology-chapter9.html">Study Chapter 9</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 10: Social Skills</h3>
+            <p>Understand teamwork, cooperation, conflict resolution and effective social interaction.</p>
+            <a href="psychology-chapter10.html">Study Chapter 10</a>
+        </div>
+
+    </div>
+
+    <h2 class="section-title" id="exams">Psychology Examinations</h2>
+
+    <div class="exam-grid">
+
+        <div class="exam-card">
+            <h3>Mid Examination</h3>
+            <p>
+                30 challenging multiple-choice questions.
+                Test your understanding of the first part of the course.
+            </p>
+            <a href="../quiz/psychology-mid.html">Start Mid Exam</a>
+        </div>
+
+        <div class="exam-card">
+            <h3>Final Examination</h3>
+            <p>
+                30 advanced multiple-choice questions.
+                Test your knowledge of the remaining chapters.
+            </p>
+            <a href="../quiz/psychology-final.html">Start Final Exam</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Haramaya University Freshman Learning Website</p>
+    <p>Psychology Learning Section</p>
+</footer>
+
+</body>
+</html>

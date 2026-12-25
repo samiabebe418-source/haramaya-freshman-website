@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 Examination - Haramaya University</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.exam-container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 20px;
+}
+.question {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.question h3 { color: #08734d; margin-bottom: 12px; }
+.option {
+    display: block;
+    padding: 9px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+.option:hover { background: #e6f3ed; }
+.exam-button {
+    background: #08734d;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 10px 5px 10px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.exam-button:hover { background: #064c34; }
+#result {
+    display: none;
+    background: #e6f3ed;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+.explanation {
+    background: #f1f5f3;
+    padding: 12px;
+    margin-top: 10px;
+}
+.correct { color: #08734d; font-weight: bold; }
+.incorrect { color: #b42318; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Unit 1: Study Skills</h1>
+    <p>Practice Examination - 30 Questions</p>
+</header>
+
+<main class="exam-container">
+
+    <h2>Examination Instructions</h2>
+    <p>
+        Read each question carefully and select one answer.
+        Each question carries one mark.
+    </p>
+    <p><strong>Total marks: 30</strong></p>
+    <p id="progress">Questions answered: 0 of 30</p>
+
+    <form id="quizForm">
+        <div id="questions"></div>
+        <button class="exam-button" type="submit">
+            Submit Examination
+        </button>
+        <button class="exam-button" type="button" onclick="resetQuiz()">
+            Try Again
+        </button>
+    </form>
+
+    <section id="result">
+        <h2>Your Examination Result</h2>
+        <h3 id="score"></h3>
+        <p id="percentage"></p>
+        <h3>Answer Review and Explanations</h3>
+        <div id="feedback"></div>
+    </section>
+
+    <p style="margin-top:25px;">
+        <a href="english-unit1.html">← Back to Unit 1 Notes</a>
+    </p>
+
+</main>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+</footer>
+
+<script>
+const questions = [
+{
+q:"What is a lecture?",
+o:["A conversation between friends","An academic talk given to students","A sports competition","A personal letter"],
+a:1,e:"A lecture is an academic talk in which a lecturer presents information to students."
+},
+{
+q:"Why is note-taking important?",
+o:["To decorate notebooks","To remember important information","To avoid attending classes","To write every spoken word"],
+a:1,e:"Note-taking helps students record and review important information."
+},
+{
+q:"What should students focus on when taking lecture notes?",
+o:["Every single word","Main points and important details","Only jokes","Unrelated information"],
+a:1,e:"Students should focus on the main points and important details."
+},
+{
+q:"Which is a recommended note-taking technique?",
+o:["Writing everything","Using words and phrases","Ignoring important details","Never reviewing notes"],
+a:1,e:"Short words and phrases make notes easier and faster to write."
+},
+{
+q:"What are abbreviations?",
+o:["Long paragraphs","Shortened forms of words","Complete sentences","Questions"],
+a:1,e:"An abbreviation is a shortened form of a word or phrase."
+},
+{
+q:"Who usually gives a university lecture?",
+o:["A lecturer","A shopkeeper","A passenger","A visitor"],
+a:0,e:"A lecturer presents academic information to students."
+},
+{
+q:"Which is a useful study habit?",
+o:["Avoiding revision","Reviewing lecture notes","Missing classes","Ignoring schedules"],
+a:1,e:"Reviewing lecture notes helps students remember information."
+},
+{
+q:"Which expression is commonly used to give advice?",
+o:["You should study.","I studied yesterday.","She is sleeping.","They are students."],
+a:0,e:"Should is used to give advice or recommendations."
+},
+{
+q:"Choose the correct sentence.",
+o:["You should to study.","You should studying.","You should study.","You should studied."],
+a:2,e:"Should is followed by the base form of the verb without to."
+},
+{
+q:"Which expression has a similar meaning to should?",
+o:["Ought to","Has been","Was doing","Will have"],
+a:0,e:"Should and ought to can both express advice."
+},
+{
+q:"Which expression can give strong advice?",
+o:["Had better","Perhaps","Was","Might have"],
+a:0,e:"Had better is often used for strong advice."
+},
+{
+q:"Choose the correct sentence.",
+o:["You ought work hard.","You ought to work hard.","You ought working hard.","You ought worked hard."],
+a:1,e:"The correct structure is ought to followed by the base verb."
+},
+{
+q:"Which sentence gives advice?",
+o:["Try to prepare in advance.","I prepared yesterday.","She is sleeping.","They arrived."],
+a:0,e:"Try to prepare is an expression that gives advice."
+},
+{
+q:"Choose the correct question.",
+o:["Where should I go?","Where I should go?","Where should go I?","Where I go should?"],
+a:0,e:"In a question, should comes before the subject."
+},
+{
+q:"Which sentence gives negative advice?",
+o:["You should not miss lectures.","You should attend lectures.","You attend lectures.","You attended lectures."],
+a:0,e:"Should not advises someone against doing something."
+},
+{
+q:"Why do university students read academic materials?",
+o:["To collect information and understand subjects","Only to pass time","To avoid learning","To stop attending lectures"],
+a:0,e:"Academic reading helps students gather information and understand subjects."
+},
+{
+q:"What should a student do while reading for study?",
+o:["Ignore main ideas","Identify important ideas and make notes","Read without understanding","Avoid reviewing"],
+a:1,e:"Identifying main ideas and making notes supports academic study."
+},
+{
+q:"Which is a purpose of reading?",
+o:["Obtaining information","Forgetting information","Avoiding knowledge","Wasting study time"],
+a:0,e:"Reading is an important way of obtaining information."
+},
+{
+q:"What is the present perfect structure?",
+o:["Subject + is + verb-ing","Subject + has/have + past participle","Subject + will + verb","Subject + was + verb-ing"],
+a:1,e:"Present perfect uses has or have followed by a past participle."
+},
+{
+q:"Choose the correct sentence.",
+o:["I has finished my work.","I have finished my work.","I have finish my work.","I finished have my work."],
+a:1,e:"I takes have, followed by the past participle finished."
+},
+{
+q:"Which subject takes has?",
+o:["They","We","She","I"],
+a:2,e:"Has is used with he, she and it."
+},
+{
+q:"Which subject takes have?",
+o:["He","She","It","They"],
+a:3,e:"Have is used with I, you, we and they."
+},
+{
+q:"Choose the correct sentence.",
+o:["She have cooked dinner.","She has cooked dinner.","She has cook dinner.","She cooked has dinner."],
+a:1,e:"She takes has, and cooked is the past participle."
+},
+{
+q:"What is the past participle of start?",
+o:["Starting","Starts","Started","Start"],
+a:2,e:"Started is the past participle of the regular verb start."
+},
+{
+q:"Choose the correct sentence.",
+o:["They has arrived.","They have arrived.","They have arrive.","They arrived have."],
+a:1,e:"They takes have, followed by the past participle arrived."
+},
+{
+q:"Which sentence uses the present perfect?",
+o:["I am studying now.","I have completed my assignment.","I study every day.","I studied yesterday."],
+a:1,e:"Have completed is in the present perfect tense."
+},
+{
+q:"Which is the correct negative form?",
+o:["He has not finished.","He have not finished.","He not has finished.","He has not finish."],
+a:0,e:"Use has not or have not followed by the past participle."
+},
+{
+q:"Which is the correct question?",
+o:["Have you finished?","You have finished?","Finished have you?","Have finished you?"],
+a:0,e:"Put have before the subject to form this present perfect question."
+},
+{
+q:"What is self-assessment?",
+o:["Checking your own learning progress","Copying another student's work","Avoiding difficult topics","Writing without reviewing"],
+a:0,e:"Self-assessment means evaluating your own learning progress."
+},
+{
+q:"Which activity helps students improve study skills?",
+o:["Never reviewing notes","Planning study time and reviewing notes","Avoiding reading","Ignoring lectures"],
+a:1,e:"Planning study time and reviewing notes are useful study habits."
+}
+];
+
+const questionsArea = document.getElementById("questions");
+
+function displayQuestions() {
+    questionsArea.innerHTML = "";
+
+    questions.forEach((question, index) => {
+        const card = document.createElement("section");
+        card.className = "question";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `Question ${index + 1}. ${question.q}`;
+        card.appendChild(heading);
+
+        question.o.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `q${index}`;
+            radio.value = optionIndex;
+
+            radio.addEventListener("change", updateProgress);
+
+            label.appendChild(radio);
+            label.appendChild(
+                document.createTextNode(
+                    ` ${String.fromCharCode(65 + optionIndex)}. ${option}`
+                )
+            );
+
+            card.appendChild(label);
+        });
+
+        questionsArea.appendChild(card);
+    });
+}
+
+function updateProgress() {
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("progress").textContent =
+        `Questions answered: ${answered} of 30`;
+}
+
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+    let feedback = "";
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        const answer = selected ? Number(selected.value) : -1;
+        const correct = answer === question.a;
+
+        if (correct) score++;
+
+        feedback += `
+            <div class="question">
+                <h3>Question ${index + 1}</h3>
+                <p>${question.q}</p>
+                <p class="${correct ? "correct" : "incorrect"}">
+                    ${correct ? "Correct!" : "Incorrect or unanswered."}
+                </p>
+                <p>
+                    Correct answer:
+                    ${String.fromCharCode(65 + question.a)}.
+                    ${question.o[question.a]}
+                </p>
+                <div class="explanation">
+                    <strong>Explanation:</strong> ${question.e}
+                </div>
+            </div>
+        `;
+    });
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `Your score: ${score} / 30`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    document.getElementById("feedback").innerHTML = feedback;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+function resetQuiz() {
+    document.getElementById("quizForm").reset();
+    document.getElementById("result").style.display = "none";
+    updateProgress();
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+displayQuestions();
+</script>
+
+</body>
+</html>

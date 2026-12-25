@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geography Final Exam - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #14532d;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.info, .question, .result {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.progress-container {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress {
+    background: #16a34a;
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.question h3 {
+    margin-top: 0;
+    line-height: 1.5;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #dcfce7;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.option.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.option.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+}
+
+.feedback {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.5;
+}
+
+.correct-feedback {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.wrong-feedback {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+}
+
+.submit-btn {
+    background: #15803d;
+    color: white;
+}
+
+.reset-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.back-btn {
+    background: #334155;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.result h2 {
+    color: #14532d;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GEOGRAPHY FINAL EXAM</h1>
+    <p>Geography of Ethiopia and the Horn</p>
+    <p>Haramaya University | GeES 1011</p>
+</header>
+
+<div class="container">
+
+    <div class="info">
+        <h2>Final Examination Instructions</h2>
+        <p><strong>Total questions:</strong> 30</p>
+        <p><strong>Question type:</strong> Advanced application and case-based MCQs</p>
+        <p><strong>Coverage:</strong> Geography of Ethiopia and the Horn</p>
+        <p>Choose one best answer for each question. Click Submit Exam to see your score and explanations.</p>
+
+        <p id="progressText">Answered: 0 / 30</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <button class="submit-btn" onclick="submitExam()">Submit Exam</button>
+    <button class="reset-btn" onclick="resetExam()">Reset Exam</button>
+    <button class="back-btn" onclick="location.href='../subjects/geography.html'">Back to Geography</button>
+
+    <div class="result" id="result">
+        <h2>Examination Result</h2>
+        <h3 id="score"></h3>
+        <p id="percentage"></p>
+        <p id="message"></p>
+    </div>
+
+</div>
+
+<footer>
+    Haramaya University Freshman Learning Website
+</footer>
+
+<script>
+const questions = [
+
+{
+q: "1. A development planner observes that two nearby Ethiopian towns have very different temperatures. One is located at a high elevation while the other is in a lowland area. Which explanation is most appropriate?",
+options: [
+"Latitude is the only factor controlling temperature",
+"Temperature generally decreases with increasing altitude",
+"Highland areas always receive more direct solar radiation",
+"Lowland areas always experience lower atmospheric pressure"
+],
+answer: 1,
+explanation: "Temperature generally decreases with altitude because air pressure and density decrease, and rising air expands and cools."
+},
+
+{
+q: "2. A farmer in the Ethiopian highlands experiences severe soil erosion after removing natural vegetation from a steep hillside. Which intervention would most directly reduce the problem?",
+options: [
+"Increase the slope of the cultivated land",
+"Remove remaining vegetation",
+"Construct terraces and maintain vegetation cover",
+"Plough straight down the slope"
+],
+answer: 2,
+explanation: "Terracing reduces the speed of surface runoff, while vegetation protects soil from raindrop impact and erosion."
+},
+
+{
+q: "3. A community located near the Ethiopian Rift Valley experiences frequent earthquakes and volcanic features. Which geological process best explains this situation?",
+options: [
+"Convergence of two continental plates",
+"Movement of tectonic plates away from each other",
+"Formation of a large river delta",
+"Deposition of wind-blown sand"
+],
+answer: 1,
+explanation: "The East African Rift is associated with continental extension, where the crust is being pulled apart."
+},
+
+{
+q: "4. An agricultural officer compares two regions. Region A receives rainfall mainly during one short season, while Region B receives rainfall during two distinct periods. What is the most useful conclusion?",
+options: [
+"Both regions necessarily have identical farming calendars",
+"Rainfall distribution influences cropping calendars",
+"Rainfall timing has no effect on crop production",
+"Region B must have no dry season"
+],
+answer: 1,
+explanation: "The seasonal distribution of rainfall influences planting, harvesting, crop selection, and agricultural planning."
+},
+
+{
+q: "5. A student studies a topographic map. Contour lines are very close together on one hillside. What does this indicate?",
+options: [
+"A gentle slope",
+"A flat plain",
+"A steep slope",
+"A deep river valley in every case"
+],
+answer: 2,
+explanation: "Closely spaced contour lines represent rapid elevation change over a short horizontal distance, indicating a steep slope."
+},
+
+{
+q: "6. A regional authority plans a road through a mountainous area. Which information from a topographic map is most important for identifying a suitable route?",
+options: [
+"Political boundaries only",
+"Contour patterns and elevation",
+"Population names only",
+"Map title only"
+],
+answer: 1,
+explanation: "Contour patterns and elevation help identify steep slopes, valleys, passes, and relatively easier routes."
+},
+
+{
+q: "7. A town located near a river experiences flooding after heavy rainfall in its upper catchment. Which action would most effectively reduce long-term flood risk?",
+options: [
+"Build houses inside the river channel",
+"Protect upstream vegetation and manage the watershed",
+"Remove all riverbank vegetation",
+"Block natural drainage channels"
+],
+answer: 1,
+explanation: "Watershed protection improves infiltration, reduces rapid runoff, and helps manage water flow."
+},
+
+{
+q: "8. A researcher finds that a river has a large volume of water during the rainy season but a much smaller volume during the dry season. Which factor most directly explains this variation?",
+options: [
+"Seasonal rainfall variation",
+"Changes in longitude",
+"Political administration",
+"Map projection"
+],
+answer: 0,
+explanation: "River discharge often responds to seasonal precipitation, especially where rainfall is strongly seasonal."
+},
+
+{
+q: "9. A community in a semi-arid lowland area depends heavily on livestock. A prolonged drought reduces pasture and water availability. Which livelihood strategy would improve resilience?",
+options: [
+"Depend on a single water source",
+"Ignore seasonal forecasts",
+"Diversify livelihoods and improve water management",
+"Increase livestock numbers without considering carrying capacity"
+],
+answer: 2,
+explanation: "Livelihood diversification and sustainable water management reduce vulnerability to drought."
+},
+
+{
+q: "10. A geographer compares the Blue Nile and Awash river systems. Which statement is most appropriate?",
+options: [
+"All Ethiopian rivers flow into the Indian Ocean",
+"The Blue Nile is part of the Nile drainage system",
+"The Awash always reaches the Mediterranean Sea",
+"Both rivers have identical drainage destinations"
+],
+answer: 1,
+explanation: "The Blue Nile flows into the Nile system, while the Awash is an internally draining river system."
+},
+
+{
+q: "11. A settlement grows rapidly around a major road junction because traders and transport services concentrate there. Which geographical concept best describes this pattern?",
+options: [
+"Settlement location influenced by accessibility",
+"Continental drift",
+"Ocean salinity",
+"Glacial erosion"
+],
+answer: 0,
+explanation: "Accessibility and transport connections strongly influence settlement growth and economic activities."
+},
+
+{
+q: "12. A planner wants to estimate population density in a district. Which calculation should be used?",
+options: [
+"Total area divided by rainfall",
+"Total population divided by land area",
+"Birth rate divided by altitude",
+"Land area multiplied by population"
+],
+answer: 1,
+explanation: "Population density is calculated by dividing the total population by the land area."
+},
+
+{
+q: "13. Two districts have equal populations, but one has a much smaller land area. Which statement is correct?",
+options: [
+"The smaller district has lower population density",
+"Both districts must have equal population density",
+"The smaller district has higher population density",
+"Population density cannot be calculated"
+],
+answer: 2,
+explanation: "With the same population, a smaller land area produces a higher population density."
+},
+
+{
+q: "14. A development project is planned in an area where many households depend on rain-fed agriculture. Which information is most important before selecting crops?",
+options: [
+"Local rainfall pattern, temperature, and soil conditions",
+"Only the distance from the capital city",
+"Only the number of nearby schools",
+"Only the administrative boundary"
+],
+answer: 0,
+explanation: "Crop suitability depends on climate, soil, water availability, and other local environmental conditions."
+},
+
+{
+q: "15. A farmer cultivates the same crop repeatedly without replacing soil nutrients. After several years, productivity declines. Which process is most likely involved?",
+options: [
+"Soil nutrient depletion",
+"Increase in soil fertility automatically",
+"Reduction in solar radiation",
+"Formation of new mountains"
+],
+answer: 0,
+explanation: "Repeated cultivation without appropriate nutrient management can remove essential nutrients and reduce soil fertility."
+},
+
+{
+q: "16. A map has a scale of 1:100,000. Two towns are 5 cm apart on the map. What is their approximate ground distance?",
+options: [
+"500 metres",
+"5 kilometres",
+"50 kilometres",
+"100 kilometres"
+],
+answer: 1,
+explanation: "At 1:100,000, one centimetre represents 100,000 cm or 1 km. Therefore, 5 cm represents 5 km."
+},
+
+{
+q: "17. A researcher uses satellite images to identify changes in forest cover over ten years. Which technology is being applied?",
+options: [
+"Remote sensing",
+"Traditional census only",
+"Manual compass surveying only",
+"Population registration"
+],
+answer: 0,
+explanation: "Remote sensing uses information collected from a distance, commonly through satellites or aircraft, to study Earth's surface."
+},
+
+{
+q: "18. A local government wants to identify areas suitable for irrigation agriculture. Which combination of information would be most useful in a GIS analysis?",
+options: [
+"Water availability, slope, soil, and land cover",
+"Only the names of towns",
+"Only national borders",
+"Only historical population totals"
+],
+answer: 0,
+explanation: "GIS can combine spatial layers such as water resources, slope, soil, and land cover to identify suitable areas."
+},
+
+{
+q: "19. A region experiences rapid urban expansion onto surrounding agricultural land. Which is a likely consequence?",
+options: [
+"Automatic increase in farmland",
+"Loss of agricultural land and pressure on infrastructure",
+"Complete elimination of urban problems",
+"No change in land use"
+],
+answer: 1,
+explanation: "Urban expansion can convert farmland into built-up areas and increase pressure on housing, roads, water, and services."
+},
+
+{
+q: "20. A community living on a steep slope cuts trees for fuel. Heavy rainfall then causes landslides. Which relationship is demonstrated?",
+options: [
+"Vegetation removal can increase slope instability",
+"Tree removal always prevents landslides",
+"Rainfall has no influence on slope processes",
+"Land use cannot affect physical geography"
+],
+answer: 0,
+explanation: "Vegetation roots help stabilize soil. Removing vegetation can increase runoff and make slopes more vulnerable to erosion and landslides."
+},
+
+{
+q: "21. A geographer observes that the Ethiopian Highlands influence the direction and flow of several major rivers. What geographical role do the highlands play?",
+options: [
+"They act as an important watershed and drainage divide",
+"They prevent all rainfall from occurring",
+"They are the final destination of every river",
+"They have no influence on drainage"
+],
+answer: 0,
+explanation: "Highlands form drainage divides from which water flows toward different river basins."
+},
+
+{
+q: "22. A community experiences water shortages even though annual rainfall is relatively high. Which explanation is most reasonable?",
+options: [
+"Rainfall amount alone guarantees water availability",
+"Poor storage, seasonal concentration, and limited infrastructure may contribute",
+"Rainfall has no relationship with water resources",
+"All rainfall immediately becomes groundwater"
+],
+answer: 1,
+explanation: "Water availability depends on rainfall timing, storage, infiltration, infrastructure, demand, and management."
+},
+
+{
+q: "23. A planner compares a map using a large scale with a map using a small scale. Which statement is correct?",
+options: [
+"A large-scale map normally shows a smaller area in greater detail",
+"A large-scale map always shows the entire world",
+"A small-scale map always provides more local detail",
+"Scale has no influence on map detail"
+],
+answer: 0,
+explanation: "Large-scale maps represent smaller areas with greater detail, while small-scale maps represent larger areas with less detail."
+},
+
+{
+q: "24. A researcher studies the relationship between altitude and agricultural activities in Ethiopia. Why is altitude important?",
+options: [
+"It influences temperature and growing conditions",
+"It determines political borders automatically",
+"It eliminates differences in soil",
+"It controls the length of every river"
+],
+answer: 0,
+explanation: "Altitude influences temperature and local climatic conditions, which affect crop suitability and agricultural practices."
+},
+
+{
+q: "25. A pastoral community moves livestock seasonally in search of water and pasture. Which concept best explains this activity?",
+options: [
+"Seasonal mobility as an adaptation to variable resources",
+"Permanent industrialization",
+"Urban centralization",
+"Marine navigation"
+],
+answer: 0,
+explanation: "Seasonal livestock movement is a strategy used by pastoral communities to respond to changing water and pasture availability."
+},
+
+{
+q: "26. A district has high population growth but limited employment opportunities. Which challenge is most likely to increase?",
+options: [
+"Pressure on employment, housing, and public services",
+"Automatic improvement in all living standards",
+"Disappearance of demand for schools",
+"Reduction of all environmental pressures"
+],
+answer: 0,
+explanation: "Rapid population growth can increase demand for jobs, housing, education, health services, and infrastructure."
+},
+
+{
+q: "27. A conservation project protects a wetland that supports birds, fish, and local livelihoods. Which approach does this represent?",
+options: [
+"Unsustainable resource extraction",
+"Ecosystem conservation and sustainable resource management",
+"Complete conversion of wetlands into buildings",
+"Removal of all natural habitats"
+],
+answer: 1,
+explanation: "Wetland conservation protects biodiversity and ecosystem services while supporting sustainable human use."
+},
+
+{
+q: "28. A student argues that the Horn of Africa is geographically important only because of its physical landforms. Which response is strongest?",
+options: [
+"The region has no strategic importance",
+"Its location also influences trade, transport, climate interactions, and regional relations",
+"Only mountain height determines regional importance",
+"Human geography is unrelated to physical geography"
+],
+answer: 1,
+explanation: "The Horn of Africa is important because of its strategic location, human activities, trade routes, physical environment, and regional connections."
+},
+
+{
+q: "29. A government plans a development project without consulting local communities. The project later causes conflict over land and water. What lesson should planners learn?",
+options: [
+"Local knowledge and participation are important in resource planning",
+"Community participation always delays every project unnecessarily",
+"Natural resources should never be managed",
+"Only physical maps are needed for development"
+],
+answer: 0,
+explanation: "Community participation helps identify local needs, existing resource use, potential conflicts, and practical solutions."
+},
+
+{
+q: "30. A regional planner combines population data, road networks, rainfall maps, soil information, and settlement locations to select a development site. Which approach is being used?",
+options: [
+"Isolated observation without spatial analysis",
+"Integrated geographical analysis using multiple data layers",
+"Only historical storytelling",
+"Random site selection"
+],
+answer: 1,
+explanation: "Integrated geographical analysis combines physical and human information to support evidence-based planning and decision-making."
+}
+
+];
+
+let submitted = false;
+
+function loadQuiz() {
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    questions.forEach((question, index) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.id = "question" + index;
+
+        let html = `<h3>${question.q}</h3>`;
+
+        question.options.forEach((option, optionIndex) => {
+            html += `
+                <label class="option" id="option-${index}-${optionIndex}">
+                    <input type="radio" name="q${index}" value="${optionIndex}"
+                    onchange="updateProgress()">
+                    ${String.fromCharCode(65 + optionIndex)}. ${option}
+                </label>
+            `;
+        });
+
+        html += `<div class="feedback" id="feedback${index}"></div>`;
+        div.innerHTML = html;
+        quiz.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("progressText").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) return;
+
+    let score = 0;
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        const feedback = document.getElementById("feedback" + index);
+        const correctOption = document.getElementById(
+            `option-${index}-${question.answer}`
+        );
+
+        document.querySelectorAll(`input[name="q${index}"]`)
+            .forEach(input => input.disabled = true);
+
+        correctOption.classList.add("correct");
+
+        if (selected) {
+            answered++;
+
+            if (Number(selected.value) === question.answer) {
+                score++;
+                feedback.className = "feedback correct-feedback";
+                feedback.innerHTML =
+                    "<strong>Correct!</strong> " + question.explanation;
+            } else {
+                const chosen = document.getElementById(
+                    `option-${index}-${selected.value}`
+                );
+                chosen.classList.add("wrong");
+
+                feedback.className = "feedback wrong-feedback";
+                feedback.innerHTML =
+                    "<strong>Incorrect.</strong> Correct answer: " +
+                    String.fromCharCode(65 + question.answer) + ". " +
+                    question.options[question.answer] + "<br>" +
+                    question.explanation;
+            }
+        } else {
+            feedback.className = "feedback wrong-feedback";
+            feedback.innerHTML =
+                "<strong>Not answered.</strong> Correct answer: " +
+                String.fromCharCode(65 + question.answer) + ". " +
+                question.options[question.answer] + "<br>" +
+                question.explanation;
+        }
+
+        feedback.style.display = "block";
+    });
+
+    submitted = true;
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `Your Score: ${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    let message = "";
+
+    if (percentage >= 90) {
+        message = "Excellent! You have demonstrated outstanding understanding.";
+    } else if (percentage >= 80) {
+        message = "Very good! You have a strong understanding.";
+    } else if (percentage >= 60) {
+        message = "Good effort! Review the explanations to improve.";
+    } else if (percentage >= 50) {
+        message = "You are making progress. Study the topics again.";
+    } else {
+        message = "Keep studying and practice more questions.";
+    }
+
+    document.getElementById("message").textContent = message;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressText").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progress").style.width = "100%";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    if (!confirm("Are you sure you want to reset the exam?")) return;
+
+    submitted = false;
+    document.getElementById("result").style.display = "none";
+    loadQuiz();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>

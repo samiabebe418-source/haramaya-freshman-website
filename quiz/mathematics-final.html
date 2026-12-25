@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Final Exam | Haramaya University</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6f3;
+    color: #26352b;
+    line-height: 1.6;
+}
+
+header {
+    background: #075b35;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+nav {
+    background: #064629;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.exam-info, .question, .result {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.exam-info h2, .question h3, .result h2 {
+    color: #075b35;
+}
+
+.question h3 {
+    margin-bottom: 10px;
+}
+
+.question p {
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.option {
+    display: block;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #e9f5ed;
+    border-color: #087b48;
+}
+
+.option input {
+    margin-right: 9px;
+}
+
+.option.correct {
+    background: #d9f5df;
+    border-color: #16833c;
+}
+
+.option.wrong {
+    background: #ffe0e0;
+    border-color: #c62828;
+}
+
+.explanation {
+    display: none;
+    background: #edf6f0;
+    padding: 12px;
+    margin-top: 12px;
+    border-left: 4px solid #087b48;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #087b48;
+    transition: 0.3s;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+}
+
+.submit-btn {
+    background: #087b48;
+    color: white;
+}
+
+.reset-btn {
+    background: #555;
+    color: white;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    border-top: 5px solid #087b48;
+}
+
+.score {
+    font-size: 35px;
+    font-weight: bold;
+    color: #087b48;
+    margin: 10px;
+}
+
+footer {
+    background: #064629;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .question, .exam-info {
+        padding: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HARAMAYA UNIVERSITY</h1>
+    <p>Freshman Learning Website</p>
+    <p>Mathematics - Final Examination</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="mathematics.html">Exam Center</a>
+    <a href="../subjects/mathematics.html">Study Notes</a>
+</nav>
+
+<main class="container">
+
+<section class="exam-info">
+    <h2>Mathematics Final Exam</h2>
+    <p><strong>Coverage:</strong> Chapters 3 and 4</p>
+    <p><strong>Questions:</strong> 30 challenging multiple-choice questions</p>
+    <p><strong>Total Marks:</strong> 30</p>
+    <p>Select one answer for each question. Submit to see your score and explanations.</p>
+
+    <br>
+    <strong id="answeredText">Answered: 0 / 30</strong>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+</section>
+
+<div id="quiz"></div>
+
+<div style="text-align:center; margin:25px 0;">
+    <button class="submit-btn" id="submitBtn" onclick="submitExam()">
+        Submit Examination
+    </button>
+
+    <button class="reset-btn" onclick="resetExam()">
+        Reset Examination
+    </button>
+</div>
+
+<section class="result" id="result">
+    <h2>Examination Result</h2>
+    <div class="score" id="score"></div>
+    <p id="percentage"></p>
+    <p id="correctCount"></p>
+    <p id="wrongCount"></p>
+    <p id="unansweredCount"></p>
+    <p id="message"></p>
+    <p><strong>Review the explanations to improve your understanding.</strong></p>
+</section>
+
+</main>
+
+<footer>
+    <p>Haramaya University | Freshman Learning Website</p>
+    <p>Mathematics Final Examination</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Find the domain of f(x) = √[(x − 1)/(x + 2)].",
+options: [
+"(-2, 1]",
+"(-∞, -2) ∪ [1, ∞)",
+"[-2, 1]",
+"(-∞, 1]"
+],
+answer: 1,
+explanation: "The radicand must be nonnegative and x ≠ -2. The critical points are -2 and 1. A sign analysis gives (-∞, -2) ∪ [1, ∞)."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Let f(x) = x² − 1 and g(x) = 2x + 3. Find (f ∘ g)(1).",
+options: ["15", "24", "25", "35"],
+answer: 1,
+explanation: "g(1) = 5. Then f(5) = 5² − 1 = 24."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "If f(x) = (3x − 2)/5, find f⁻¹(x).",
+options: [
+"(5x − 2)/3",
+"(5x + 2)/3",
+"(3x + 2)/5",
+"(3x − 5)/2"
+],
+answer: 1,
+explanation: "Set y = (3x − 2)/5. Then 5y = 3x − 2, so x = (5y + 2)/3. Interchange x and y."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Which statement about f(x) = x², with domain R, is correct?",
+options: [
+"It is one-to-one and onto R.",
+"It is one-to-one but not onto R.",
+"It is onto R but not one-to-one.",
+"It is neither one-to-one nor onto R."
+],
+answer: 3,
+explanation: "f(2) = f(-2), so it is not one-to-one. Its range is [0, ∞), so it is not onto R."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Find the range of f(x) = x² − 4x + 7 for all real x.",
+options: [
+"(-∞, 3]",
+"[3, ∞)",
+"[7, ∞)",
+"R"
+],
+answer: 1,
+explanation: "Complete the square: f(x) = (x − 2)² + 3. Its minimum value is 3, so the range is [3, ∞)."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "For f(x) = (2x + 1)/(x − 3), which pair gives its vertical and horizontal asymptotes?",
+options: [
+"x = -3 and y = 2",
+"x = 3 and y = 2",
+"x = 3 and y = 1/2",
+"x = -1/2 and y = 3"
+],
+answer: 1,
+explanation: "The denominator is zero at x = 3, giving the vertical asymptote. The ratio of leading coefficients is 2, giving horizontal asymptote y = 2."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "A polynomial P(x) = x³ − 4x² + x + 6 is divided by (x − 2). What is the remainder?",
+options: ["-4", "0", "2", "4"],
+answer: 1,
+explanation: "By the remainder theorem, the remainder is P(2) = 8 − 16 + 2 + 6 = 0."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "The zeros of P(x) = x³ − 4x are:",
+options: [
+"0, 2, -2",
+"0, 4, -4",
+"1, 2, -2",
+"0, 2 only"
+],
+answer: 0,
+explanation: "Factor: x³ − 4x = x(x² − 4) = x(x − 2)(x + 2). The zeros are 0, 2 and -2."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Solve log₂(x − 1) + log₂(x + 1) = 3.",
+options: ["x = 3 only", "x = -3 only", "x = ±3", "x = 5"],
+answer: 0,
+explanation: "Combine logarithms: log₂(x² − 1) = 3. Thus x² − 1 = 8, so x² = 9. The domain requires x > 1, hence x = 3."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Solve 3^(2x − 1) = 27.",
+options: ["x = 1", "x = 2", "x = 3", "x = 4"],
+answer: 1,
+explanation: "Since 27 = 3³, equate exponents: 2x − 1 = 3. Therefore x = 2."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "For 0 ≤ x < 2π, solve sin x = √3/2.",
+options: [
+"π/3 only",
+"2π/3 only",
+"π/3 and 2π/3",
+"π/6 and 5π/6"
+],
+answer: 2,
+explanation: "Sine is positive in quadrants I and II. The reference angle is π/3, giving π/3 and 2π/3."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "What is the fundamental period of f(x) = 3 sin(4x − π/2)?",
+options: ["2π", "π", "π/2", "π/4"],
+answer: 2,
+explanation: "For sin(bx + c), the period is 2π/|b|. Here it is 2π/4 = π/2."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "If f(x) = x + 1 and g(x) = 1/x, find the domain of (f ∘ g)(x).",
+options: [
+"All real numbers",
+"All real numbers except 0",
+"All positive real numbers",
+"x > 1"
+],
+answer: 1,
+explanation: "(f ∘ g)(x) = 1/x + 1. The only restriction is x ≠ 0."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "Which function is even?",
+options: [
+"f(x) = x³ + x",
+"f(x) = x² + 4",
+"f(x) = x³ − 2",
+"f(x) = x + 2"
+],
+answer: 1,
+explanation: "A function is even when f(-x) = f(x). For x² + 4, replacing x with -x gives the same expression."
+},
+
+{
+chapter: "Chapter 3 - Functions",
+q: "If f(x) = x³ + 2x, what is f'(x) at x = 1?",
+options: ["3", "4", "5", "6"],
+answer: 2,
+explanation: "Differentiate: f'(x) = 3x² + 2. Therefore f'(1) = 3 + 2 = 5. This is an additional application question."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the distance between A(-2, 3) and B(4, -5).",
+options: ["8", "10", "12", "14"],
+answer: 1,
+explanation: "Distance = √[(4 + 2)² + (-5 − 3)²] = √(36 + 64) = 10."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the equation of the line through (2, 3) with slope -4.",
+options: [
+"y = -4x + 11",
+"y = 4x - 5",
+"y = -4x + 3",
+"y = 2x - 5"
+],
+answer: 0,
+explanation: "Use y − y₁ = m(x − x₁): y − 3 = -4(x − 2), so y = -4x + 11."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the distance from the point (2, -1) to the line 3x − 4y + 5 = 0.",
+options: ["3", "4", "5", "6"],
+answer: 2,
+explanation: "Distance = |3(2) − 4(-1) + 5|/√(3² + (-4)²) = 15/5 = 3. The correct answer is A."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "A circle has equation x² + y² − 6x + 4y − 12 = 0. Find its center and radius.",
+options: [
+"(3, -2), radius 5",
+"(-3, 2), radius 5",
+"(3, 2), radius 4",
+"(-3, -2), radius 5"
+],
+answer: 0,
+explanation: "Complete squares: (x − 3)² + (y + 2)² = 25. Center is (3, -2), radius is 5."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Which equation represents a circle with center (-2, 3) and radius 4?",
+options: [
+"(x − 2)² + (y + 3)² = 16",
+"(x + 2)² + (y − 3)² = 16",
+"(x + 2)² + (y − 3)² = 4",
+"(x − 2)² + (y + 3)² = 4"
+],
+answer: 1,
+explanation: "The standard circle equation is (x − h)² + (y − k)² = r². Substitute h = -2, k = 3 and r = 4."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "A parabola has vertex at the origin and focus (0, 3). Which is its equation?",
+options: [
+"x² = 12y",
+"y² = 12x",
+"x² = 6y",
+"y² = 6x"
+],
+answer: 0,
+explanation: "For a vertical parabola with vertex at the origin, x² = 4py. Here p = 3, so x² = 12y."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the focus of the parabola y² = 16x.",
+options: [
+"(0, 4)",
+"(4, 0)",
+"(-4, 0)",
+"(0, -4)"
+],
+answer: 1,
+explanation: "Compare y² = 4px. Then 4p = 16, so p = 4. The focus is (4, 0)."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the eccentricity of the ellipse x²/25 + y²/9 = 1.",
+options: ["3/5", "4/5", "5/4", "9/25"],
+answer: 1,
+explanation: "a² = 25 and b² = 9. Then c² = a² − b² = 16, so c = 4. Eccentricity e = c/a = 4/5."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the foci of the ellipse x²/25 + y²/9 = 1.",
+options: [
+"(±3, 0)",
+"(0, ±4)",
+"(±4, 0)",
+"(0, ±5)"
+],
+answer: 2,
+explanation: "For a horizontal ellipse, c² = a² − b² = 25 − 9 = 16. Thus c = 4 and the foci are (±4, 0)."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Which equation represents a hyperbola opening left and right, with a = 3 and b = 4?",
+options: [
+"x²/9 − y²/16 = 1",
+"y²/9 − x²/16 = 1",
+"x²/16 + y²/9 = 1",
+"x²/9 + y²/16 = 1"
+],
+answer: 0,
+explanation: "A horizontal hyperbola has the form x²/a² − y²/b² = 1. Substituting a = 3 and b = 4 gives the equation."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "For the hyperbola x²/9 − y²/16 = 1, what is its eccentricity?",
+options: ["3/5", "4/5", "5/3", "5/4"],
+answer: 2,
+explanation: "For a hyperbola, c² = a² + b² = 9 + 16 = 25. Thus c = 5 and e = c/a = 5/3."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Which conic section is represented by 9x² + 4y² − 36x + 8y + 4 = 0?",
+options: ["Circle", "Ellipse", "Parabola", "Hyperbola"],
+answer: 1,
+explanation: "The squared x and y terms have positive unequal coefficients and no xy term. Completing squares gives an ellipse."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "For the general second-degree equation Ax² + Bxy + Cy² + Dx + Ey + F = 0, which condition identifies a parabola when the conic is non-degenerate?",
+options: [
+"B² − 4AC < 0",
+"B² − 4AC = 0",
+"B² − 4AC > 0",
+"A = C"
+],
+answer: 1,
+explanation: "The discriminant B² − 4AC classifies a non-degenerate conic: negative for ellipse, zero for parabola, and positive for hyperbola."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "Find the equation of the circle whose diameter has endpoints A(0, 0) and B(6, 8).",
+options: [
+"(x − 3)² + (y − 4)² = 25",
+"(x − 6)² + (y − 8)² = 25",
+"x² + y² = 100",
+"(x + 3)² + (y + 4)² = 25"
+],
+answer: 0,
+explanation: "The center is the midpoint (3,4). The diameter is 10, so the radius is 5. Therefore (x − 3)² + (y − 4)² = 25."
+},
+
+{
+chapter: "Chapter 4 - Analytic Geometry",
+q: "A line y = mx + c is tangent to the circle x² + y² = 25. Which condition must hold?",
+options: [
+"|c| = 5√(m² + 1)",
+"|c| = 5",
+"c = 0",
+"m = 5"
+],
+answer: 0,
+explanation: "The distance from the origin to mx − y + c = 0 must equal the radius 5. Thus |c|/√(m² + 1) = 5."
+}
+
+];
+
+const quiz = document.getElementById("quiz");
+let submitted = false;
+
+function displayQuestions() {
+    quiz.innerHTML = "";
+
+    questions.forEach((question, index) => {
+        const card = document.createElement("section");
+        card.className = "question";
+        card.id = "question-" + index;
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Question " + (index + 1);
+
+        const chapter = document.createElement("small");
+        chapter.textContent = question.chapter;
+
+        const prompt = document.createElement("p");
+        prompt.textContent = question.q;
+
+        card.appendChild(heading);
+        card.appendChild(chapter);
+        card.appendChild(prompt);
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question-" + index;
+            radio.value = optionIndex;
+            radio.addEventListener("change", updateProgress);
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(option));
+            card.appendChild(label);
+        });
+
+        const explanation = document.createElement("div");
+        explanation.className = "explanation";
+        explanation.id = "explanation-" + index;
+        explanation.textContent = question.explanation;
+
+        card.appendChild(explanation);
+        quiz.appendChild(card);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            'input[name="question-' + index + '"]:checked'
+        );
+
+        if (selected) answered++;
+    });
+
+    document.getElementById("answeredText").textContent =
+        "Answered: " + answered + " / " + questions.length;
+
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) return;
+
+    const unanswered = questions.filter((question, index) =>
+        !document.querySelector(
+            'input[name="question-' + index + '"]:checked'
+        )
+    ).length;
+
+    if (unanswered > 0) {
+        if (!confirm("You have " + unanswered +
+            " unanswered questions. Submit anyway?")) {
+            return;
+        }
+    }
+
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            'input[name="question-' + index + '"]:checked'
+        );
+
+        const card = document.getElementById("question-" + index);
+        const labels = card.querySelectorAll(".option");
+
+        labels.forEach((label, optionIndex) => {
+            const radio = label.querySelector("input");
+            radio.disabled = true;
+
+            if (optionIndex === question.answer) {
+                label.classList.add("correct");
+            }
+
+            if (selected &&
+                Number(selected.value) === optionIndex &&
+                Number(selected.value) !== question.answer) {
+                label.classList.add("wrong");
+            }
+        });
+
+        if (selected && Number(selected.value) === question.answer) {
+            score++;
+        }
+
+        document.getElementById("explanation-" + index).style.display =
+            "block";
+    });
+
+    submitted = true;
+
+    const percentage = score / questions.length * 100;
+    const wrong = questions.length - score - unanswered;
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("percentage").textContent =
+        "Percentage: " + percentage.toFixed(1) + "%";
+
+    document.getElementById("correctCount").textContent =
+        "Correct answers: " + score;
+
+    document.getElementById("wrongCount").textContent =
+        "Wrong answers: " + wrong;
+
+    document.getElementById("unansweredCount").textContent =
+        "Unanswered questions: " + unanswered;
+
+    let message;
+
+    if (percentage >= 85) {
+        message = "Excellent! You have a strong understanding.";
+    } else if (percentage >= 70) {
+        message = "Very good! Continue practicing.";
+    } else if (percentage >= 50) {
+        message = "Good effort. Review your incorrect answers.";
+    } else {
+        message = "Keep studying and try again after reviewing the chapters.";
+    }
+
+    document.getElementById("message").textContent = message;
+    document.getElementById("result").style.display = "block";
+    document.getElementById("submitBtn").disabled = true;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    if (!confirm("Are you sure you want to reset the examination?")) {
+        return;
+    }
+
+    submitted = false;
+    document.getElementById("result").style.display = "none";
+    document.getElementById("submitBtn").disabled = false;
+
+    displayQuestions();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+displayQuestions();
+
+</script>
+
+</body>
+</html>

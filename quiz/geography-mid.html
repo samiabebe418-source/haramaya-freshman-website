@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geography Mid Examination - GeES 1011</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#064e3b;color:white;text-align:center;padding:25px 15px}
+header p{color:#d1fae5}
+.container{max-width:950px;margin:25px auto;padding:0 15px}
+.info,.question-card,.result{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 10px #00000012}
+.info{line-height:1.7}
+.progress-container{height:12px;background:#e2e8f0;border-radius:10px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#059669;transition:.3s}
+.question-card h3{color:#065f46;line-height:1.5}
+.options label{display:block;padding:12px;margin:9px 0;background:#f8fafc;border:1px solid #cbd5e1;border-radius:7px;cursor:pointer;line-height:1.5}
+.options label:hover{background:#ecfdf5;border-color:#059669}
+.options input{margin-right:9px}
+button{border:0;padding:13px 22px;border-radius:7px;background:#047857;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#065f46}
+#resetBtn{background:#475569}
+.result{display:none;text-align:center}
+.result h2{color:#065f46}
+.explanation{margin-top:12px;padding:12px;background:#ecfdf5;border-left:4px solid #059669;border-radius:5px;line-height:1.6}
+.correct{border:2px solid #16a34a!important}
+.incorrect{border:2px solid #dc2626!important}
+footer{background:#064e3b;color:white;text-align:center;padding:20px;margin-top:35px}
+footer a{color:#facc15;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>GEOGRAPHY MID EXAMINATION</h1>
+<p>Geography of Ethiopia and the Horn - GeES 1011</p>
+</header>
+
+<div class="container">
+<div class="info">
+<h2>Examination Instructions</h2>
+<p><strong>Questions:</strong> 30</p>
+<p><strong>Total marks:</strong> 30</p>
+<p><strong>Coverage:</strong> Geography of Ethiopia and the Horn</p>
+<p><strong>Question type:</strong> Scenario-based and application MCQs</p>
+<p>Read each situation carefully. Select one best answer for every question.</p>
+<p id="progressText">Answered: 0 / 30</p>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<div id="quiz"></div>
+<button onclick="submitExam()">Submit Examination</button>
+<button id="resetBtn" onclick="resetExam()">Reset Exam</button>
+<div class="result" id="result"></div>
+</div>
+
+<footer>
+<p>Haramaya University Freshman Learning Website</p>
+<a href="../subjects/geography.html">Back to Geography</a>
+</footer>
+
+<script>
+const questions = [
+{
+q:"A researcher travels from the Ethiopian highlands toward the Afar Depression. Within a relatively short horizontal distance, the researcher observes a major decrease in elevation and a much hotter environment. Which geographical factor best explains this change?",
+o:["Latitude alone","Altitude and relief","Longitude","Distance from the equator alone"],
+a:1,e:"Altitude strongly influences temperature. Temperatures generally decrease with increasing elevation, so low-lying areas are often hotter than highlands."
+},
+{
+q:"A farmer in the Ethiopian highlands receives relatively reliable rainfall during the main rainy season, while a farmer in a nearby lowland area experiences much lower rainfall. Which explanation is most appropriate?",
+o:["Relief and atmospheric circulation influence rainfall distribution","Longitude determines all rainfall differences","All Ethiopian regions have identical climates","Soil type is the only factor controlling rainfall"],
+a:0,e:"Relief can force moist air to rise, cool and produce orographic rainfall. Regional atmospheric circulation also affects rainfall."
+},
+{
+q:"A development planner wants to build a road connecting two communities separated by steep mountains. The shortest straight route would require expensive construction and create erosion risks. What should the planner consider most carefully?",
+o:["Only the population size","Relief, slope, drainage and construction conditions","Only the national boundary","Only the longitude of the communities"],
+a:1,e:"Topography, slope and drainage affect road construction costs, safety, accessibility and environmental impacts."
+},
+{
+q:"A community living near a river experiences severe flooding after prolonged heavy rainfall in the upper catchment. Which process best explains why the community is affected even though rainfall was heavier upstream?",
+o:["River water flows from lower to higher elevation","Runoff from the upstream catchment is transported downstream","The river stops responding to rainfall","Flooding is caused only by ocean tides"],
+a:1,e:"Water from the upstream drainage basin flows through the river network and can increase discharge downstream."
+},
+{
+q:"A student compares the Blue Nile and Awash river systems. The Blue Nile is part of a drainage system that eventually reaches the Mediterranean Sea, while the Awash terminates in an inland basin. What distinction is being demonstrated?",
+o:["Perennial versus seasonal rainfall","External versus internal drainage","Highland versus lowland vegetation","Political versus physical geography"],
+a:1,e:"External drainage reaches the sea through connected river systems. Internal drainage terminates in inland lakes, depressions or basins."
+},
+{
+q:"A farmer in a semi-arid lowland area depends heavily on seasonal rainfall. A sequence of poor rainy seasons reduces crop production and livestock water availability. Which environmental risk is most directly illustrated?",
+o:["Glacial expansion","Drought vulnerability","Marine pollution","Volcanic subsidence"],
+a:1,e:"Drought is a prolonged period of unusually low rainfall that can reduce water availability, agricultural production and pasture."
+},
+{
+q:"A student argues that Ethiopia's highland regions are always colder than every lowland region at every time of the day. Which response is scientifically strongest?",
+o:["The statement is always correct without exception","Altitude affects temperature, but local conditions and daily variation also matter","Elevation has no influence on temperature","Temperature is determined only by population density"],
+a:1,e:"Altitude is a major temperature control, but cloud cover, exposure, season and local conditions can create variations."
+},
+{
+q:"A community clears vegetation on steep slopes to expand cultivation. After heavy rainfall, soil is washed into nearby streams and fields become less productive. Which process is occurring?",
+o:["Soil erosion","Soil formation only","Desert pavement formation","Coastal deposition"],
+a:0,e:"Removing vegetation exposes soil to raindrop impact and runoff. Steep slopes increase the risk of erosion."
+},
+{
+q:"A regional authority observes that settlement is concentrated in some highland areas but sparse in nearby hot, dry lowlands. Which explanation best accounts for this pattern?",
+o:["Settlement depends only on political borders","Climate, water availability, relief and economic opportunities influence settlement","Population distribution is always uniform","Elevation has no relationship with human settlement"],
+a:1,e:"Physical conditions such as climate, water and terrain interact with employment, infrastructure and historical factors to influence settlement."
+},
+{
+q:"A student uses a map scale of 1:100,000. The distance between two towns measures 5 cm on the map. What is the actual ground distance?",
+o:["500 metres","5 kilometres","50 kilometres","100 kilometres"],
+a:1,e:"At 1:100,000, 1 cm represents 100,000 cm, or 1 km. Therefore 5 cm represents 5 km."
+},
+{
+q:"A geographer wants to determine the direction of a town from another town on a map. Which map element is most directly useful?",
+o:["Legend","North arrow or compass direction","Scale bar","Contour interval"],
+a:1,e:"A north arrow or compass direction establishes orientation and helps determine relative directions."
+},
+{
+q:"A map shows contour lines that are very close together on one mountain slope and widely spaced on another. What can be inferred?",
+o:["Both slopes have exactly the same gradient","The closely spaced contours represent a steeper slope","The widely spaced contours represent a vertical cliff","Contour spacing indicates population density"],
+a:1,e:"Close contour lines indicate rapid elevation change over a short horizontal distance, meaning a steep slope."
+},
+{
+q:"A geologist identifies a large depression formed by tectonic extension, faulting and volcanic activity in East Africa. Which major physical feature is being described?",
+o:["The Great Rift Valley system","The Congo Basin","The Atlas Mountains","The Nile Delta"],
+a:0,e:"The East African Rift system is associated with crustal extension, faulting, volcanic activity and the formation of rift depressions."
+},
+{
+q:"A researcher studies why the Ethiopian Highlands are sometimes called the 'Roof of Africa'. Which explanation best supports this description?",
+o:["They contain extensive high-elevation plateaus and mountain areas","They are located entirely below sea level","They are surrounded by oceans","They contain no significant river sources"],
+a:0,e:"The Ethiopian Highlands contain extensive elevated terrain and some of the highest mountains in Africa."
+},
+{
+q:"A community in the Afar region faces extremely high daytime temperatures and limited rainfall. Which combination of conditions most directly explains this environment?",
+o:["High elevation and persistent snowfall","Low elevation and arid climatic conditions","Dense tropical forest and high rainfall","Permanent ice cover and glaciation"],
+a:1,e:"The Afar lowlands include very low elevations and arid conditions, contributing to high temperatures and water scarcity."
+},
+{
+q:"A student observes that a region has a long dry season followed by a concentrated rainy season. Which type of climatic influence is most likely important?",
+o:["Seasonal movement of atmospheric pressure and rain-producing systems","Daily changes in longitude","Permanent polar air dominance","Ocean tides alone"],
+a:0,e:"Seasonal atmospheric circulation and the movement of rain-bearing systems contribute to the seasonal distribution of rainfall."
+},
+{
+q:"A farmer plants crops without considering the timing of seasonal rainfall. The seeds germinate, but rainfall stops early and the crop fails. What does this situation demonstrate?",
+o:["Agriculture is independent of climate","Rainfall timing and reliability are important for rain-fed agriculture","Soil fertility is the only agricultural requirement","All crops have identical water requirements"],
+a:1,e:"Rain-fed farming depends on both the amount and timing of rainfall. A false start or early end to rainfall can damage crops."
+},
+{
+q:"A regional government plans to improve food security in an area affected by recurrent drought. Which strategy is most appropriate?",
+o:["Depend entirely on one crop variety","Combine water harvesting, drought-tolerant crops and sustainable land management","Remove all vegetation to increase runoff","Ignore seasonal forecasts"],
+a:1,e:"Combining water conservation, resilient crops and sustainable land management can reduce vulnerability to drought."
+},
+{
+q:"A settlement develops near a major river because the river provides water, fertile floodplain soils and transport opportunities. Which concept best explains this relationship?",
+o:["Human settlement is influenced by physical resources","Rivers prevent all forms of economic activity","Settlement is unrelated to water availability","Population distribution is determined only by latitude"],
+a:0,e:"Water resources, fertile soils and transport opportunities often influence the location and growth of settlements."
+},
+{
+q:"A geographer compares population density in two districts. District A has 200,000 people and an area of 1,000 km². District B has 150,000 people and an area of 500 km². Which district has the higher population density?",
+o:["District A, 200 people per km²","District B, 300 people per km²","Both have equal density","District A, 500 people per km²"],
+a:1,e:"Density equals population divided by area. A = 200 people/km²; B = 300 people/km²."
+},
+{
+q:"A growing town expands onto agricultural land and into a flood-prone area. Which planning approach would best reduce long-term environmental and human risks?",
+o:["Allow construction without land-use controls","Use hazard mapping and land-use planning to guide development","Remove drainage channels to create building space","Ignore flood history"],
+a:1,e:"Hazard mapping and appropriate land-use planning help avoid risky development and protect people and property."
+},
+{
+q:"A student observes that a river has high discharge during rainy months and much lower discharge during dry months. What is the most likely explanation?",
+o:["Seasonal changes in rainfall and runoff","The river changes its direction every month","River discharge is unrelated to precipitation","The river is controlled only by latitude"],
+a:0,e:"Rainfall, catchment conditions and groundwater contributions influence river discharge. Seasonal rainfall often produces seasonal flow variation."
+},
+{
+q:"A community removes trees and shrubs from a watershed. Several years later, stream sediment increases and dry-season water availability declines. Which explanation is most reasonable?",
+o:["Vegetation has no role in the water cycle","Land-cover change can increase erosion and alter infiltration and runoff","Deforestation always increases groundwater recharge","Sediment is unrelated to land use"],
+a:1,e:"Vegetation protects soil, slows runoff and supports infiltration. Its removal can increase erosion and alter water availability."
+},
+{
+q:"A researcher studies the distribution of natural vegetation in Ethiopia and finds that vegetation changes with elevation and rainfall. Which geographical principle is demonstrated?",
+o:["Vegetation distribution is influenced by environmental conditions","Vegetation is identical in every climate","Vegetation depends only on national borders","Elevation has no ecological influence"],
+a:0,e:"Climate, elevation, soils and human activities all influence vegetation patterns."
+},
+{
+q:"A farmer cultivates crops on a steep hillside. To reduce soil loss, the farmer constructs level steps across the slope. Which conservation method is being used?",
+o:["Terracing","Overgrazing","Deforestation","Open-pit mining"],
+a:0,e:"Terracing reduces slope length and runoff velocity, helping conserve soil and water."
+},
+{
+q:"A researcher wants to compare rainfall records from several stations over twenty years to identify long-term regional patterns. Which approach is most suitable?",
+o:["Use only one day's observation","Analyze long-term meteorological records and compare spatial patterns","Interview one tourist","Use a political map without climate information"],
+a:1,e:"Long-term rainfall records help identify seasonal patterns, variability and longer-term climatic trends."
+},
+{
+q:"A transport planner chooses a route through a broad valley rather than across a steep mountain ridge. What is the strongest geographical reason?",
+o:["Valleys may offer easier gradients and lower construction barriers","Valleys always have no rivers","Mountain ridges are always below sea level","Road routes should ignore relief"],
+a:0,e:"Relief affects route gradients, earthworks, drainage crossings, construction costs and accessibility."
+},
+{
+q:"A community depends on livestock grazing. Repeated overgrazing removes protective vegetation, exposing soil to wind and water erosion. Which management response is most appropriate?",
+o:["Increase livestock numbers without limits","Use controlled grazing and allow vegetation recovery","Remove remaining vegetation","Cultivate every available slope"],
+a:1,e:"Controlled grazing and vegetation recovery reduce pressure on land and help maintain soil protection."
+},
+{
+q:"A regional planner wants to understand why a new road could increase migration toward a town. Which explanation best reflects human geography?",
+o:["Improved accessibility can increase trade, services and employment opportunities","Roads always reduce movement","Migration is determined only by temperature","Transport infrastructure has no influence on settlement"],
+a:0,e:"Improved transport can connect communities to markets, services and jobs, influencing migration and settlement growth."
+},
+{
+q:"A student concludes that environmental problems in the Horn of Africa are caused only by physical factors such as drought. Which criticism is most appropriate?",
+o:["The conclusion ignores human factors such as land management, poverty and resource use","Drought never affects the region","Human activities cannot influence the environment","Physical geography is irrelevant"],
+a:0,e:"Environmental challenges often result from interactions between physical processes and human decisions, institutions and economic conditions."
+}
+];
+
+const quiz=document.getElementById("quiz");
+
+function loadQuestions(){
+ quiz.innerHTML="";
+ questions.forEach((q,i)=>{
+  const card=document.createElement("div");
+  card.className="question-card";
+  card.id="question"+i;
+  let html=`<h3>Question ${i+1}. ${q.q}</h3><div class="options">`;
+  q.o.forEach((option,j)=>{
+   html+=`<label><input type="radio" name="q${i}" value="${j}" onchange="updateProgress()"> ${String.fromCharCode(65+j)}. ${option}</label>`;
+  });
+  html+=`</div><div class="explanation" id="explanation${i}" style="display:none"></div>`;
+  card.innerHTML=html;
+  quiz.appendChild(card);
+ });
+ updateProgress();
+}
+
+function updateProgress(){
+ let answered=0;
+ questions.forEach((q,i)=>{
+  if(document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+ });
+ document.getElementById("progressText").textContent=`Answered: ${answered} / ${questions.length}`;
+ document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+}
+
+function submitExam(){
+ let score=0,unanswered=0;
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  const card=document.getElementById("question"+i);
+  const labels=card.querySelectorAll("label");
+  const explanation=document.getElementById("explanation"+i);
+  labels.forEach(label=>label.classList.remove("correct","incorrect"));
+  if(!selected) unanswered++;
+  else if(Number(selected.value)===q.a) score++;
+  labels[q.a].classList.add("correct");
+  if(selected && Number(selected.value)!==q.a) labels[Number(selected.value)].classList.add("incorrect");
+  explanation.style.display="block";
+  explanation.innerHTML=`<strong>Correct answer:</strong> ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}<br><strong>Explanation:</strong> ${q.e}`;
+ });
+ const percentage=Math.round(score/questions.length*100);
+ let message=percentage>=80?"Excellent work!":percentage>=60?"Good work! Review your mistakes.":percentage>=50?"You passed, but keep revising.":"Keep practicing and review your course materials.";
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=`<h2>Mid Examination Result</h2><h1>${score} / ${questions.length}</h1><h2>${percentage}%</h2><p>Correct answers: ${score}</p><p>Incorrect or unanswered: ${questions.length-score}</p><p>Unanswered: ${unanswered}</p><h3>${message}</h3><p>Green shows the correct answer. Red shows your incorrect selection.</p>`;
+ result.scrollIntoView({behavior:"smooth"});
+}
+
+function resetExam(){
+ if(confirm("Are you sure you want to reset the examination?")){
+  loadQuestions();
+  document.getElementById("result").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+}
+
+loadQuestions();
+</script>
+</body>
+</html>

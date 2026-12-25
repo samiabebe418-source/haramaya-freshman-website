@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic Chapter 2 - Basic Concepts of Logic</title>
+
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9;color:#263238;line-height:1.7}
+header{background:#123c69;color:white;text-align:center;padding:25px}
+.container{max-width:1000px;margin:auto;padding:20px}
+section{background:white;padding:22px;margin:20px 0;border-radius:10px;box-shadow:0 2px 8px #ddd}
+h2,h3{color:#123c69}
+.note{background:#eaf3ff;padding:15px;border-left:5px solid #123c69;margin:15px 0}
+.example{background:#f0fdf4;padding:15px;border-left:5px solid #16a34a;margin:15px 0}
+button{background:#123c69;color:white;border:0;padding:12px 20px;border-radius:6px;cursor:pointer;margin:5px}
+button:hover{background:#1d65a6}
+.back{color:#123c69;font-weight:bold}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+label{display:block;margin:7px 0;cursor:pointer}
+#result{font-size:22px;font-weight:bold;margin-top:20px}
+.explanation{background:#f8fafc;padding:12px;margin:10px 0;border-radius:7px}
+</style>
+</head>
+
+<body>
+<header>
+<h1>Chapter 2: Basic Concepts of Logic</h1>
+<p>General Logic - Haramaya University</p>
+</header>
+
+<div class="container">
+<a class="back" href="logic.html">← Back to Logic Chapters</a>
+
+<section>
+<h2>2.1 Learning Objectives</h2>
+<p>After studying this chapter, you should be able to:</p>
+<ul>
+<li>Explain the meaning and importance of logic.</li>
+<li>Understand statements, arguments, premises and conclusions.</li>
+<li>Identify arguments and non-arguments.</li>
+<li>Recognize deductive and inductive arguments.</li>
+<li>Evaluate arguments as valid, invalid, strong or weak.</li>
+<li>Understand soundness and cogency.</li>
+</ul>
+</section>
+
+<section>
+<h2>2.2 What is Logic?</h2>
+<p>The word <b>logic</b> comes from the Greek word <b>logos</b>, meaning discourse, reason or rule.</p>
+<p>Logic is the study of methods and principles used to evaluate arguments and correct reasoning.</p>
+<p>In simple words, logic helps us decide whether a person's reasons support their conclusion.</p>
+
+<div class="example">
+<b>Example:</b><br>
+All human beings need food.<br>
+Abebe is a human being.<br>
+Therefore, Abebe needs food.<br><br>
+The reasons support the conclusion. Logic helps us examine this reasoning.
+</div>
+
+<h3>Importance of Logic</h3>
+<ul>
+<li>Improves critical thinking.</li>
+<li>Helps us identify good and bad arguments.</li>
+<li>Helps us avoid mistakes in reasoning.</li>
+<li>Improves decision-making.</li>
+<li>Protects us from misleading claims.</li>
+<li>Improves communication and discussion.</li>
+</ul>
+</section>
+
+<section>
+<h2>2.3 Sentences and Statements</h2>
+<h3>What is a sentence?</h3>
+<p>A sentence is a group of words that expresses an idea or communicates something.</p>
+
+<h3>What is a statement?</h3>
+<p>A statement is a declarative sentence that has a truth value. It must be either true or false.</p>
+
+<div class="example">
+<b>Examples of statements:</b>
+<ul>
+<li>Addis Ababa is the capital of Ethiopia. (True)</li>
+<li>Five is greater than ten. (False)</li>
+<li>The Earth moves around the Sun. (True)</li>
+</ul>
+</div>
+
+<h3>Non-statements</h3>
+<p>Some sentences do not make claims that can be true or false. These are not statements.</p>
+<ul>
+<li><b>Question:</b> Where is Haramaya University?</li>
+<li><b>Command:</b> Open your book.</li>
+<li><b>Request:</b> Please help me.</li>
+<li><b>Exclamation:</b> What a beautiful day!</li>
+<li><b>Suggestion:</b> Let us study together.</li>
+</ul>
+
+<div class="note">
+<b>Exam tip:</b> Ask yourself: Can this sentence be true or false? If yes, it is a statement. If it is a question, command or request, it is not a statement.
+</div>
+</section>
+
+<section>
+<h2>2.4 Arguments, Premises and Conclusions</h2>
+
+<h3>What is an argument?</h3>
+<p>An argument is a group of statements in which one or more statements provide reasons or evidence for another statement.</p>
+
+<h3>Premise</h3>
+<p>A premise is a statement that provides a reason or evidence to support a conclusion.</p>
+
+<h3>Conclusion</h3>
+<p>A conclusion is the statement that the argument tries to establish or prove.</p>
+
+<div class="example">
+<b>Worked example:</b><br><br>
+Premise 1: All students who pass the required examinations can graduate.<br>
+Premise 2: Hana passed the required examinations.<br>
+Conclusion: Therefore, Hana can graduate.<br><br>
+<b>Explanation:</b><br>
+The first two statements provide the reasons. The last statement is what those reasons support.
+</div>
+
+<h3>Another simple example</h3>
+<p>Premise 1: All birds have feathers.</p>
+<p>Premise 2: A chicken is a bird.</p>
+<p>Conclusion: Therefore, a chicken has feathers.</p>
+
+<div class="note">
+<b>Remember:</b><br>
+Premise = Reason<br>
+Conclusion = Main claim supported by the reason.
+</div>
+</section>
+
+<section>
+<h2>2.5 Indicator Words</h2>
+<p>Indicator words help us identify premises and conclusions. However, we must also understand the meaning of the whole passage.</p>
+
+<h3>Premise indicator words</h3>
+<ul>
+<li>Because</li>
+<li>Since</li>
+<li>For</li>
+<li>As</li>
+<li>Given that</li>
+</ul>
+
+<h3>Conclusion indicator words</h3>
+<ul>
+<li>Therefore</li>
+<li>Thus</li>
+<li>Hence</li>
+<li>Consequently</li>
+<li>It follows that</li>
+</ul>
+
+<div class="example">
+<b>Example:</b><br>
+Since it is raining, the ground is wet. Therefore, we should carry umbrellas.<br><br>
+"Since" introduces a reason. "Therefore" introduces a conclusion.
+</div>
+</section>
+
+<section>
+<h2>2.6 Arguments and Non-Arguments</h2>
+<p>Not every group of sentences is an argument.</p>
+<p>An argument must have an <b>inferential claim</b>: it must claim that some statements support another statement.</p>
+
+<h3>Argument example</h3>
+<p>All university students need to study. Sara is a university student. Therefore, Sara needs to study.</p>
+<p>This is an argument because the first two statements support the last statement.</p>
+
+<h3>Non-argument example</h3>
+<p>Haramaya University is in Ethiopia. It has students. It has different departments.</p>
+<p>This passage gives information, but it does not clearly claim that one statement follows from the others.</p>
+
+<h3>Common non-argument passages</h3>
+<ul>
+<li><b>Descriptions:</b> Describe a person, place or thing.</li>
+<li><b>Reports:</b> Present information about events.</li>
+<li><b>Explanations:</b> Tell why or how something happened, assuming the event is already accepted.</li>
+<li><b>Illustrations:</b> Give examples to explain an idea.</li>
+<li><b>Conditional statements alone:</b> An if-then sentence by itself is not an argument.</li>
+</ul>
+<div class="note">
+<b>Important:</b> A conditional statement such as "If you study, you may improve" is one statement, not automatically an argument. It can become part of an argument when combined with other statements.
+</div>
+</section>
+
+<section>
+<h2>2.7 Deductive Arguments</h2>
+<p>A deductive argument claims that if its premises are true, its conclusion must be true.</p>
+<p>It aims at certainty or necessary support.</p>
+
+<div class="example">
+<b>Example:</b><br>
+All mammals are animals.<br>
+A cow is a mammal.<br>
+Therefore, a cow is an animal.<br><br>
+If the premises are true, the conclusion must be true.
+</div>
+
+<h3>Common deductive arguments</h3>
+<p><b>1. Mathematical argument</b></p>
+<p>Example: 3 + 5 = 8. Therefore, the sum of 3 and 5 is 8.</p>
+
+<p><b>2. Argument based on definition</b></p>
+<p>Example: A triangle has three sides. This shape is a triangle. Therefore, it has three sides.</p>
+
+<p><b>3. Categorical syllogism</b></p>
+<p>Example: All students are learners. All learners seek knowledge. Therefore, all students seek knowledge.</p>
+
+<p><b>4. Hypothetical syllogism</b></p>
+<p>If A happens, B happens. If B happens, C happens. Therefore, if A happens, C happens.</p>
+
+<p><b>5. Disjunctive syllogism</b></p>
+<p>Either A or B is true. A is not true. Therefore, B is true.</p>
+</section>
+
+<section>
+<h2>2.8 Inductive Arguments</h2>
+<p>An inductive argument uses evidence to show that a conclusion is probably true. The conclusion is not guaranteed with absolute certainty.</p>
+
+<div class="example">
+<b>Example:</b><br>
+It has rained on many afternoons this week.<br>
+Therefore, it will probably rain tomorrow afternoon.<br><br>
+The conclusion is probable, but it is not guaranteed.
+</div>
+
+<h3>Common inductive arguments</h3>
+<p><b>1. Prediction:</b> Uses past or present events to predict the future.</p>
+<p>Example: The sky is very cloudy. It will probably rain soon.</p>
+
+<p><b>2. Argument from analogy:</b> Compares two similar things and concludes that they may share another feature.</p>
+<p>Example: Two students use the same study method. One performs well. The other may also perform well.</p>
+
+<p><b>3. Inductive generalization:</b> Uses a sample to make a conclusion about a larger group.</p>
+<p>Example: A survey of many randomly selected students finds that most prefer digital notes. Therefore, most students may prefer digital notes.</p>
+
+<p><b>4. Argument from authority:</b> Uses the knowledge or testimony of an expert.</p>
+<p>Example: A qualified doctor says that a particular treatment is appropriate. This gives us a reason to believe the claim, although the authority must be reliable.</p>
+
+<p><b>5. Argument based on signs:</b> Uses a sign or indication to reach a conclusion.</p>
+<p>Example: A road sign says "No Parking." Therefore, parking is not allowed there.</p>
+
+<p><b>6. Argument based on causation:</b> Uses a cause-and-effect relationship.</p>
+<p>Example: Water was left in a freezer overnight. Therefore, it probably froze.</p>
+</section>
+
+<section>
+<h2>2.9 Deductive and Inductive: Differences</h2>
+<table style="width:100%;border-collapse:collapse">
+<tr style="background:#eaf3ff">
+<th style="padding:9px;border:1px solid #ccc">Deductive</th>
+<th style="padding:9px;border:1px solid #ccc">Inductive</th>
+</tr>
+<tr>
+<td style="padding:9px;border:1px solid #ccc">Claims necessary support.</td>
+<td style="padding:9px;border:1px solid #ccc">Claims probable support.</td>
+</tr>
+<tr>
+<td style="padding:9px;border:1px solid #ccc">Conclusion must follow if valid and premises are true.</td>
+<td style="padding:9px;border:1px solid #ccc">Conclusion is likely, not guaranteed.</td>
+</tr>
+<tr>
+<td style="padding:9px;border:1px solid #ccc">Often uses "necessarily" or "definitely".</td>
+<td style="padding:9px;border:1px solid #ccc">Often uses "probably" or "likely".</td>
+</tr>
+<tr>
+<td style="padding:9px;border:1px solid #ccc">Evaluated as valid or invalid.</td>
+<td style="padding:9px;border:1px solid #ccc">Evaluated as strong or weak.</td>
+</tr>
+</table>
+<div class="note">
+<b>Easy memory:</b><br>
+Deductive = Must follow.<br>
+Inductive = Probably follows.
+</div>
+</section>
+
+<section>
+<h2>2.10 Valid and Invalid Arguments</h2>
+<h3>Valid argument</h3>
+<p>A deductive argument is valid when it is impossible for all its premises to be true and its conclusion false at the same time.</p>
+<div class="example">
+All dogs are animals.<br>
+All German shepherds are dogs.<br>
+Therefore, all German shepherds are animals.<br><br>
+This is valid because the conclusion follows necessarily from the premises.
+</div>
+
+<h3>Invalid argument</h3>
+<p>A deductive argument is invalid when its premises could be true while its conclusion is false.</p>
+<div class="example">
+All doctors are educated people.<br>
+Abebe is an educated person.<br>
+Therefore, Abebe is a doctor.<br><br>
+This is invalid. Abebe may be an educated teacher, engineer or another professional.
+</div>
+
+<div class="note">
+<b>Very important:</b> Validity concerns the logical form of the argument, not simply whether its statements happen to be true.
+</div>
+</section>
+
+<section>
+<h2>2.11 Sound and Unsound Arguments</h2>
+<p>A <b>sound argument</b> is a deductive argument that satisfies two conditions:</p>
+<ol>
+<li>It is valid.</li>
+<li>All its premises are actually true.</li>
+</ol>
+<p>An argument is <b>unsound</b> if it is invalid or has at least one false premise.</p>
+
+<div class="example">
+<b>Sound example:</b><br>
+All humans are mortal.<br>
+Sara is a human.<br>
+Therefore, Sara is mortal.<br><br>
+The argument is valid, and its premises are true. It is sound.
+</div>
+</section>
+
+<section>
+<h2>2.12 Strong and Weak Arguments</h2>
+<p>These terms are used to evaluate inductive arguments.</p>
+
+<h3>Strong argument</h3>
+<p>An inductive argument is strong when its premises, if true, make its conclusion highly probable.</p>
+
+<div class="example">
+A box contains 100 similar apples. Eighty apples are selected randomly and all are sweet. Therefore, probably most apples in the box are sweet.
+<br><br>
+This is a strong argument because a large random sample provides good evidence.
+</div>
+
+<h3>Weak argument</h3>
+<p>An inductive argument is weak when its premises provide little support for the conclusion.</p>
+<div class="example">
+A box contains 100 apples. One apple is sweet. Therefore, all 100 apples are sweet.
+<br><br>
+This is weak because one apple is not enough evidence to conclude that all the apples are sweet.
+</div>
+</section>
+
+<section>
+<h2>2.13 Cogent and Uncogent Arguments</h2>
+<p>A <b>cogent argument</b> is an inductive argument that is strong and has all true premises.</p>
+<p>An <b>uncogent argument</b> is an inductive argument that is weak or has at least one false premise.</p>
+
+<div class="note">
+<b>Remember these four pairs:</b>
+<ul>
+<li>Valid / Invalid = Deductive reasoning.</li>
+<li>Sound / Unsound = Deductive reasoning plus truth of premises.</li>
+<li>Strong / Weak = Inductive reasoning.</li>
+<li>Cogent / Uncogent = Inductive reasoning plus truth of premises.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>2.14 Worked Case Studies</h2>
+
+<h3>Case 1: University examination</h3>
+<p>All students who meet the examination requirements can sit for the final examination. Hana has met the requirements. Therefore, Hana can sit for the final examination.</p>
+<p><b>Analysis:</b></p>
+<ul>
+<li>Premise 1: Students who meet the requirements can sit for the exam.</li>
+<li>Premise 2: Hana meets the requirements.</li>
+<li>Conclusion: Hana can sit for the exam.</li>
+<li>Type: Deductive.</li>
+</ul>
+
+<h3>Case 2: Weather prediction</h3>
+<p>A student observes dark clouds and strong winds. The student concludes that it will probably rain soon.</p>
+<p><b>Analysis:</b> This is inductive reasoning because the evidence makes rain probable, but does not guarantee it.</p>
+
+<h3>Case 3: Medical advice</h3>
+<p>A student has a health problem. A qualified doctor examines the student and recommends treatment.</p>
+<p><b>Analysis:</b> If the student uses the doctor's expert opinion as evidence for a conclusion, this is an argument from authority.</p>
+
+<h3>Case 4: The library</h3>
+<p>Every book in a particular section is arranged by subject. This book is in that section. Therefore, it is arranged by subject.</p>
+<p><b>Analysis:</b> This is a deductive argument. If both premises are true, the conclusion must follow.</p>
+</section>
+
+<section>
+<h2>2.15 Final Exam Tips</h2>
+<div class="note">
+<ul>
+<li>Find the conclusion first, then identify the reasons supporting it.</li>
+<li>Premises provide evidence; conclusions are supported claims.</li>
+<li>A question or command is not a statement.</li>
+<li>Deductive arguments are evaluated by validity.</li>
+<li>Inductive arguments are evaluated by strength.</li>
+<li>Sound = valid + true premises.</li>
+<li>Cogent = strong + true premises.</li>
+<li>Do not confuse a true conclusion with a valid argument.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>2.16 Practice Examination - 30 Questions</h2>
+<p>Read each question carefully. Some questions give you a short situation. Choose the best answer. You will receive your score out of 30 and explanations after submitting.</p>
+
+<form id="quiz">
+<div id="questions"></div>
+<button type="button" onclick="markQuiz()">Submit Exam</button>
+<button type="button" onclick="location.reload()">Try Again</button>
+</form>
+<div id="result"></div>
+<div id="explanations"></div>
+</section>
+
+<section>
+<a class="back" href="logic.html">← Back to Logic Chapters</a>
+</section>
+</div>
+
+<script>
+const questions = [
+{q:"What is the main concern of logic?",o:["Memorizing history","Evaluating arguments and reasoning","Studying plants","Drawing pictures"],a:1,e:"Logic studies methods and principles for evaluating arguments and correct reasoning."},
+{q:"The Greek word logos is associated with which idea?",o:["Reason or discourse","Beauty only","Money","Music"],a:0,e:"Logos means discourse, reason or rule."},
+{q:"Which of the following is a statement?",o:["Close the door!","Where are you going?","Haramaya University is in Ethiopia.","Please help me."],a:2,e:"It is a declarative sentence that can be true or false."},
+{q:"Which sentence is NOT a statement?",o:["The sun is a star.","Five is greater than two.","Ethiopia is in Africa.","Please open your book."],a:3,e:"A command does not have a truth value."},
+{q:"What is a premise?",o:["A question","A reason supporting a conclusion","A command","A greeting"],a:1,e:"A premise is a statement offered as evidence or support for a conclusion."},
+{q:"What is a conclusion in an argument?",o:["The claim supported by premises","A question","An unrelated sentence","A command"],a:0,e:"The conclusion is the statement that the premises are intended to support."},
+{q:"Which word commonly indicates a conclusion?",o:["Because","Since","Therefore","Given that"],a:2,e:"Therefore commonly introduces a conclusion."},
+{q:"Which word commonly indicates a premise?",o:["Hence","Thus","Consequently","Because"],a:3,e:"Because commonly introduces a reason or premise."},
+{q:"Which is the best definition of an argument?",o:["A group of unrelated words","Statements where reasons support a conclusion","A question and answer","A list of names"],a:1,e:"An argument contains premises offered in support of a conclusion."},
+{q:"A student says: 'All humans need water. Abebe is human. Therefore, Abebe needs water.' What is the conclusion?",o:["All humans need water","Abebe is human","Abebe needs water","Water is a liquid"],a:2,e:"The final claim is supported by the first two premises."},
+{q:"A student says: 'The library is open. Students are reading. Books are on the shelves.' No claim is supported by the other sentences. What is this most likely?",o:["A deductive argument","A description or report","A valid syllogism","A mathematical proof"],a:1,e:"The sentences give information but do not clearly make an inferential claim."},
+{q:"An argument claims that its conclusion must follow if its premises are true. What type is it?",o:["Inductive","Deductive","A description","A question"],a:1,e:"Deductive arguments claim necessary support."},
+{q:"An argument concludes that it will probably rain because the sky is dark. What type is it?",o:["Deductive","Inductive","A command","A definition"],a:1,e:"The evidence makes rain probable but does not guarantee it."},
+{q:"Which term is used to evaluate deductive arguments?",o:["Strong","Weak","Valid or invalid","Cogent only"],a:2,e:"Deductive arguments are evaluated as valid or invalid."},
+{q:"Which terms are used to evaluate inductive arguments?",o:["Valid and invalid","Strong and weak","Sound and unsound only","True and false only"],a:1,e:"Inductive arguments are evaluated according to their degree of support: strong or weak."},
+{q:"All cats are animals. Mimi is a cat. Therefore, Mimi is an animal. What is this?",o:["Deductive argument","Inductive prediction","Question","Non-argument"],a:0,e:"The conclusion follows necessarily if the premises are true."},
+{q:"If you study, you pass. If you pass, you graduate. Therefore, if you study, you graduate. What type of deductive argument is this?",o:["Argument from analogy","Hypothetical syllogism","Inductive generalization","Argument from authority"],a:1,e:"It connects conditional statements: if A then B, if B then C, so if A then C."},
+{q:"Either the student is in the library or in the classroom. The student is not in the library. Therefore, the student is in the classroom. What form is this?",o:["Disjunctive syllogism","Prediction","Analogy","Causal argument"],a:0,e:"It uses either-or reasoning and denies one alternative."},
+{q:"A survey randomly asks 500 students about their preferred study method and uses the results to make a claim about all students. What kind of argument is this?",o:["Inductive generalization","Mathematical deduction","Command","Definition"],a:0,e:"A sample is used to make a probable claim about a larger population."},
+{q:"A student says, 'The doctor is qualified and has examined me, so the doctor's medical opinion is a reason to accept the advice.' What type of argument is used?",o:["Argument from authority","Disjunctive syllogism","Mathematical argument","Argument from analogy"],a:0,e:"The conclusion relies on the testimony or expertise of an authority."},
+{q:"A road has a No Parking sign. A driver concludes that parking is not allowed there. What type of argument is this?",o:["Argument based on sign","Argument from analogy","Prediction","Categorical syllogism"],a:0,e:"The sign is used as evidence for what is permitted."},
+{q:"A student sees dark clouds and predicts rain. Which inductive form is used?",o:["Prediction","Definition","Disjunctive syllogism","Mathematical proof"],a:0,e:"The student uses present conditions to predict a future event."},
+{q:"All doctors are educated. Abebe is educated. Therefore, Abebe is a doctor. Is this deductive argument valid?",o:["Yes, because the conclusion sounds possible","No, because being educated does not prove someone is a doctor","Yes, because all statements are true","It is an inductive argument"],a:1,e:"The premises could be true while Abebe is a teacher or engineer. The conclusion does not necessarily follow."},
+{q:"What makes a deductive argument sound?",o:["It is valid and all its premises are true","It has a long conclusion","It uses the word probably","It has many premises"],a:0,e:"A sound argument must be valid and have all true premises."},
+{q:"A valid argument has one false premise. Is it sound?",o:["Yes, always","No, because sound arguments require all true premises","Yes, if the conclusion is long","It is automatically inductive"],a:1,e:"A sound argument must have true premises as well as validity."},
+{q:"A sample of 80 randomly selected apples from a box of 100 are sweet. It is concluded that most apples in the box are sweet. What is this likely to be?",o:["A strong inductive argument","A weak deductive argument","A command","A question"],a:0,e:"A large random sample can provide strong support for a conclusion about the whole group."},
+{q:"One apple from a box of 100 is sweet. A student concludes that all 100 apples are sweet. What is this argument?",o:["Strong","Weak","Sound","Valid"],a:1,e:"One apple provides very little evidence about all the apples."},
+{q:"What makes an inductive argument cogent?",o:["It is strong and all its premises are true","It is valid and has a false premise","It has no conclusion","It uses only questions"],a:0,e:"Cogent arguments are strong and have all true premises."},
+{q:"A student argues: 'All students who register can access the course website. I registered. Therefore, I can access the course website.' What is the best classification?",o:["Deductive argument","Inductive prediction","Non-argument","Argument from analogy"],a:0,e:"The conclusion is intended to follow necessarily from the two premises."}
+];
+
+const area=document.getElementById("questions");
+questions.forEach((q,i)=>{
+ let html=`<div class="question"><b>Question ${i+1}: ${q.q}</b>`;
+ q.o.forEach((option,j)=>{
+ html+=`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`;
+ });
+ html+="</div>";
+ area.innerHTML+=html;
+});
+
+function markQuiz(){
+ let score=0;
+ let details="";
+ questions.forEach((q,i)=>{
+ const selected=document.querySelector(`input[name="q${i}"]:checked`);
+ const correct=selected && Number(selected.value)===q.a;
+ if(correct)score++;
+ details+=`<div class="explanation"><b>Question ${i+1}: ${correct?"Correct":"Incorrect"}</b><br>
+ Correct answer: ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}<br>
+ Explanation: ${q.e}</div>`;
+ });
+ document.getElementById("result").innerHTML=`Your score: ${score} / 30`;
+ document.getElementById("explanations").innerHTML="<h3>Correct Answers and Explanations</h3>"+details;
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>

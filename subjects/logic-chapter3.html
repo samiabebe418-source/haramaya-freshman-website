@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic Chapter 3 - Logic and Language</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#263238;line-height:1.7}
+header{background:#073b68;color:white;text-align:center;padding:25px 15px}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.back{display:inline-block;margin-bottom:20px;color:#073b68;font-weight:bold;text-decoration:none}
+.section{background:white;padding:22px;margin-bottom:20px;border-radius:10px;box-shadow:0 3px 10px #00000012}
+h2,h3{color:#073b68}
+.example{background:#eaf3ff;padding:12px 16px;border-left:4px solid #1769aa;margin:12px 0}
+.tip{background:#fff7d6;padding:12px 16px;border-left:4px solid #e5a000;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #ccd5df;padding:10px;text-align:left}
+th{background:#eaf3ff}
+button{background:#073b68;color:white;border:0;padding:12px 20px;border-radius:6px;cursor:pointer;font-size:16px}
+button:hover{background:#0b5a96}
+.question{padding:15px;margin:15px 0;border:1px solid #d6dee8;border-radius:8px}
+.question label{display:block;padding:5px;cursor:pointer}
+.result{padding:15px;margin-top:20px;border-radius:8px;background:#eaf3ff}
+.correct{color:green;font-weight:bold}
+.wrong{color:#c62828;font-weight:bold}
+.explanation{background:#f2f7f2;padding:10px;margin-top:8px;border-radius:6px}
+footer{background:#052c4e;color:white;text-align:center;padding:20px;margin-top:30px}
+@media(max-width:600px){.section{padding:15px}table{font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Chapter 3: Logic and Language</h1>
+<p>Haramaya University - Freshman General Logic</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="logic.html">← Back to Logic Chapters</a>
+
+<div class="section">
+<h2>Chapter Introduction</h2>
+<p>
+Language is an important tool for communication. We use language
+to express information, feelings, opinions, questions, and commands.
+In logic, we study language because unclear language can create
+confusion and misunderstanding in arguments.
+</p>
+<h3>Learning objectives</h3>
+<p>After studying this chapter, you should be able to:</p>
+<ul>
+<li>Explain the functions of language.</li>
+<li>Distinguish cognitive and emotive language.</li>
+<li>Explain intensional and extensional meanings.</li>
+<li>Identify increasing and decreasing meaning.</li>
+<li>Explain the five types of definitions.</li>
+<li>Recognize different techniques of defining terms.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>3.1. Functions of Language</h2>
+
+<p>
+A function of language means the purpose for which we use
+language when communicating with other people.
+There are two important functions in this chapter.
+</p>
+
+<h3>A. Cognitive Function</h3>
+<p>
+The cognitive function of language is used to communicate
+information, facts, ideas, and knowledge.
+It mainly describes or reports something.
+</p>
+
+<div class="example">
+<strong>Examples:</strong>
+<ul>
+<li>Haramaya University is in Ethiopia.</li>
+<li>The first written constitution of Ethiopia was formulated in 1931.</li>
+<li>Water boils at approximately 100°C at standard atmospheric pressure.</li>
+</ul>
+These sentences mainly provide information.
+</div>
+
+<h3>B. Emotive Function</h3>
+<p>
+The emotive function of language is used to express feelings,
+emotions, attitudes, or personal opinions.
+It may make the listener feel positively or negatively about something.
+</p>
+
+<div class="example">
+<strong>Examples:</strong>
+<ul>
+<li>I am very happy today!</li>
+<li>What a beautiful university!</li>
+<li>The punishment was cruel and inhuman.</li>
+</ul>
+These sentences express feelings or attitudes.
+</div>
+
+<h3>Difference between Cognitive and Emotive Functions</h3>
+
+<table>
+<tr><th>Cognitive function</th><th>Emotive function</th></tr>
+<tr><td>Communicates information.</td><td>Expresses feelings and attitudes.</td></tr>
+<tr><td>Focuses on facts and ideas.</td><td>Focuses on emotional reactions.</td></tr>
+<tr><td>Example: The room is cold.</td><td>Example: This room is terribly cold!</td></tr>
+</table>
+
+<div class="tip">
+<strong>Exam tip:</strong> If a sentence mainly gives information,
+it is cognitive. If it mainly expresses feelings or attitudes,
+it is emotive.
+</div>
+</div>
+
+<div class="section">
+<h2>3.2. Meaning of Terms</h2>
+
+<p>
+A term is a word or group of words that can serve as the subject
+of a statement. Terms include proper names, common names,
+and descriptive phrases.
+</p>
+
+<div class="example">
+<strong>Examples of terms:</strong>
+<ul>
+<li>Abebe - proper name.</li>
+<li>Student - common name.</li>
+<li>The tallest student in the class - descriptive phrase.</li>
+</ul>
+</div>
+
+<p>
+Terms have two important kinds of meaning:
+</p>
+<ol>
+<li>Intensional meaning.</li>
+<li>Extensional meaning.</li>
+</ol>
+
+<h3>A. Intensional Meaning</h3>
+<p>
+Intensional meaning refers to the attributes or characteristics
+associated with a term. It tells us what qualities something has.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+The term "student" may mean a person who is enrolled in an
+educational institution and studies.
+</div>
+
+<p>
+The characteristics that make someone a student are part of
+the intensional meaning.
+</p>
+
+<h3>Increasing Intension</h3>
+<p>
+Increasing intension means adding more characteristics to a term.
+The term becomes more specific.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+<br>
+Person → Student → University student → First-year university student
+<br><br>
+Each new term adds more characteristics.
+Therefore, intension increases.
+</div>
+
+<h3>Decreasing Intension</h3>
+<p>
+Decreasing intension means removing characteristics from a term.
+The term becomes more general.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+<br>
+First-year university student → University student → Student → Person
+<br><br>
+Each new term has fewer characteristics.
+Therefore, intension decreases.
+</div>
+
+<h3>B. Extensional Meaning</h3>
+<p>
+Extensional meaning refers to the actual members or objects
+included in a term. It tells us which individuals belong to that group.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+The extension of "students in Class A" is all the individual
+students who belong to Class A.
+</div>
+
+<h3>Increasing Extension</h3>
+<p>
+Increasing extension means including more members or individuals.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+First-year students → University students → All students
+<br>
+The group becomes larger as more people are included.
+</div>
+
+<h3>Decreasing Extension</h3>
+<p>
+Decreasing extension means including fewer members or individuals.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+All students → University students → First-year students
+<br>
+The group becomes smaller.
+</div>
+
+<h3>Relationship between Intension and Extension</h3>
+<p>
+In a normal classification, when the number of characteristics
+increases, the number of members included usually decreases.
+When characteristics decrease, the number of members usually increases.
+</p>
+
+<table>
+<tr><th>Intension</th><th>Extension</th></tr>
+<tr><td>More characteristics</td><td>Fewer members</td></tr>
+<tr><td>Fewer characteristics</td><td>More members</td></tr>
+</table>
+
+<div class="tip">
+<strong>Remember:</strong>
+<br>
+Intension = characteristics.
+<br>
+Extension = members.
+</div>
+</div>
+
+<div class="section">
+<h2>3.3. Types of Definitions</h2>
+
+<p>
+A definition explains the meaning of a word or expression.
+Definitions help us understand terms and avoid confusion.
+There are five important types in your module.
+</p>
+
+<h3>1. Stipulative Definition</h3>
+<p>
+A stipulative definition assigns a new meaning to a word or
+expression for the first time. It may introduce a new term
+or a special meaning.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+For a classroom activity, a teacher says:
+"From today, we will call a student who studies logic every
+morning a Logic Champion."
+<br>
+The teacher has introduced a new expression for that activity.
+</div>
+
+<p><strong>Purpose:</strong> To introduce new words, simplify
+complex expressions, or establish special meanings.</p>
+
+<h3>2. Lexical Definition</h3>
+<p>
+A lexical definition reports the established meaning of a word,
+usually as found in a dictionary.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+A dictionary defines "book" as a set of written or printed pages
+bound together.
+</div>
+
+<p><strong>Purpose:</strong> To explain the existing meaning of a word
+and avoid ambiguity.</p>
+
+<h3>3. Precising Definition</h3>
+<p>
+A precising definition makes a vague word more exact for a
+particular situation or purpose.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+A university announces:
+"For this scholarship, a high academic score means a CGPA
+of 3.50 or above."
+<br>
+The word "high" becomes more precise.
+</div>
+
+<p><strong>Purpose:</strong> To reduce vagueness.</p>
+
+<h3>4. Theoretical Definition</h3>
+<p>
+A theoretical definition explains a term by using a theory
+from a particular field of study.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+"Heat" is explained in physics as energy transferred because
+of a temperature difference.
+</div>
+
+<p><strong>Purpose:</strong> To explain a concept through a scientific
+or theoretical framework.</p>
+
+<h3>5. Persuasive Definition</h3>
+<p>
+A persuasive definition uses emotionally powerful or value-loaded
+words to influence people's attitudes toward something.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+One person describes a new university policy as
+"a wonderful step toward progress."
+Another describes the same policy as
+"a terrible attack on students."
+<br>
+Both descriptions try to influence attitudes.
+</div>
+
+<p><strong>Purpose:</strong> To create a favorable or unfavorable
+attitude toward something.</p>
+
+<table>
+<tr><th>Definition</th><th>Main purpose</th></tr>
+<tr><td>Stipulative</td><td>Introduce a new meaning.</td></tr>
+<tr><td>Lexical</td><td>Report an existing meaning.</td></tr>
+<tr><td>Precising</td><td>Reduce vagueness.</td></tr>
+<tr><td>Theoretical</td><td>Explain through a theory.</td></tr>
+<tr><td>Persuasive</td><td>Influence attitudes.</td></tr>
+</table>
+
+<div class="tip">
+<strong>Easy memory trick:</strong>
+<br>
+Stipulative = New meaning.
+<br>
+Lexical = Dictionary.
+<br>
+Precising = More exact.
+<br>
+Theoretical = Theory.
+<br>
+Persuasive = Influence feelings.
+</div>
+</div>
+
+<div class="section">
+<h2>3.4. Extensional Definition Techniques</h2>
+
+<p>
+Extensional definition techniques explain a term by showing
+or identifying the members that belong to it.
+</p>
+
+<h3>1. Ostensive or Demonstrative Definition</h3>
+<p>
+This technique explains a term by pointing to an example
+or showing the object directly.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+A teacher points to a tree and says:
+"This is a tree."
+<br>
+The teacher uses demonstration to explain the term.
+</div>
+
+<p><strong>Limitation:</strong> It may be limited by time and space.
+The object must be available to show.</p>
+
+<h3>2. Enumerative Definition</h3>
+<p>
+This technique defines a term by listing individual members
+of the group.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+The students in a small study group are Abebe, Hana, and Bekele.
+<br>
+The members are listed individually.
+</div>
+
+<p>An enumeration may be complete or partial.</p>
+
+<h3>3. Definition by Subclass</h3>
+<p>
+This technique explains a general class by naming its subclasses
+or types.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+Trees include oak trees, eucalyptus trees, olive trees,
+and juniper trees.
+<br>
+Different subclasses are named.
+</div>
+</div>
+
+<div class="section">
+<h2>3.5. Intensional Definition Techniques</h2>
+
+<p>
+Intensional definition techniques explain a term through its
+characteristics or attributes.
+</p>
+
+<h3>1. Synonymous Definition</h3>
+<p>
+A term is explained using another word that has the same
+or nearly the same meaning.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+Obese means fat.
+<br>
+The word "fat" is used to explain "obese."
+</div>
+
+<h3>2. Etymological Definition</h3>
+<p>
+This technique explains a word by describing its historical
+origin or the words from which it developed.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+The word "philosophy" comes from Greek words:
+"Philo" meaning love and "Sophia" meaning wisdom.
+</div>
+
+<h3>3. Operational Definition</h3>
+<p>
+An operational definition explains a term by describing
+the procedure or operation used to identify or measure it.
+</p>
+
+<div class="example">
+<strong>Example:</strong>
+A solution is identified as acidic if it turns blue litmus
+paper red.
+<br>
+The test procedure helps identify the property.
+</div>
+
+<h3>4. Definition by Genus and Difference</h3>
+<p>
+This technique defines something by identifying its general
+class (genus) and the special characteristic (difference)
+that separates it from other members of that class.
+</p>
+
+<div class="example">
+<strong>Example: Ice</strong>
+<br>
+Genus: Water.
+<br>
+Difference: Frozen.
+<br>
+Definition: Ice is frozen water.
+</div>
+
+<div class="example">
+<strong>Another example: Square</strong>
+<br>
+Genus: Quadrilateral.
+<br>
+Difference: Four equal sides and four right angles.
+<br>
+Definition: A square is a quadrilateral with four equal sides
+and four right angles.
+</div>
+
+<div class="tip">
+<strong>Exam tip:</strong> In "Ice is frozen water," water is the
+genus and frozen is the difference.
+</div>
+
+<h3>Summary of Definition Techniques</h3>
+<table>
+<tr><th>Technique</th><th>How it defines</th></tr>
+<tr><td>Ostensive</td><td>Pointing or showing.</td></tr>
+<tr><td>Enumerative</td><td>Listing individual members.</td></tr>
+<tr><td>Subclass</td><td>Naming types or subclasses.</td></tr>
+<tr><td>Synonymous</td><td>Using a similar-meaning word.</td></tr>
+<tr><td>Etymological</td><td>Showing word origin.</td></tr>
+<tr><td>Operational</td><td>Describing a test or procedure.</td></tr>
+<tr><td>Genus and difference</td><td>General class plus special feature.</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>3.6. Case Studies: Apply What You Learned</h2>
+
+<h3>Case 1: The University Classroom</h3>
+<p>
+A teacher says: "Haramaya University is located in Ethiopia."
+What is the main function of this sentence?
+</p>
+<p><strong>Answer:</strong> Cognitive function, because it gives information.</p>
+
+<h3>Case 2: Student Feelings</h3>
+<p>
+A student says: "I am extremely happy because I passed my examination!"
+What is the main function?
+</p>
+<p><strong>Answer:</strong> Emotive function, because the student expresses happiness.</p>
+
+<h3>Case 3: Scholarship Requirements</h3>
+<p>
+A university says that a high CGPA for a scholarship means
+3.50 or above. What type of definition is used?
+</p>
+<p><strong>Answer:</strong> Precising definition, because it makes
+the meaning of "high" more exact.</p>
+
+<h3>Case 4: The Science Laboratory</h3>
+<p>
+A student tests a liquid using blue litmus paper. The paper
+turns red, and the student identifies the liquid as acidic.
+What technique is being used?
+</p>
+<p><strong>Answer:</strong> Operational definition, because the
+student uses a procedure to identify the property.</p>
+
+<h3>Case 5: The Teacher Explains a Word</h3>
+<p>
+A teacher explains the word "philosophy" by discussing its
+Greek origins. Which technique is used?
+</p>
+<p><strong>Answer:</strong> Etymological definition.</p>
+</div>
+
+<div class="section">
+<h2>3.7. Important Examination Notes</h2>
+<ul>
+<li>Cognitive language communicates information.</li>
+<li>Emotive language expresses feelings and attitudes.</li>
+<li>Intension means characteristics of a term.</li>
+<li>Extension means members included in a term.</li>
+<li>Increasing intension adds characteristics.</li>
+<li>Increasing extension adds members.</li>
+<li>Stipulative definitions introduce new meanings.</li>
+<li>Lexical definitions report dictionary meanings.</li>
+<li>Precising definitions reduce vagueness.</li>
+<li>Theoretical definitions explain concepts through theories.</li>
+<li>Persuasive definitions influence attitudes.</li>
+<li>Ostensive definitions use pointing or showing.</li>
+<li>Operational definitions use procedures or tests.</li>
+<li>Genus and difference uses a general class and a special feature.</li>
+</ul>
+</div>
+
+<div class="section" id="quiz">
+<h2>3.8. Chapter 3 Practice Examination</h2>
+<p>
+<strong>Instructions:</strong> Answer all 30 questions.
+Choose one answer (A, B, C, or D) for each question.
+Then click Submit Examination to see your score out of 30.
+Read the explanations to understand your mistakes.
+</p>
+
+<form id="quizForm">
+<div id="questions"></div>
+<button type="button" onclick="submitQuiz()">Submit Examination</button>
+<button type="button" onclick="resetQuiz()" style="background:#64748b;margin-left:8px">Try Again</button>
+</form>
+
+<div id="result" class="result" style="display:none"></div>
+</div>
+
+</div>
+
+<footer>
+<p>Haramaya University Freshman Learning Website</p>
+<p>Learn Today, Succeed Tomorrow!</p>
+</footer>
+
+<script>
+const quiz = [
+{
+q:"1. What is the main purpose of the cognitive function of language?",
+o:["To express anger","To communicate information","To give commands","To express happiness"],
+a:1,
+e:"Cognitive language communicates facts, information, and ideas."
+},
+{
+q:"2. Which sentence mainly expresses emotion?",
+o:["The earth moves around the sun.","Haramaya is in Ethiopia.","I am very happy today!","Water is a liquid."],
+a:2,
+e:"The sentence expresses the speaker's feeling of happiness."
+},
+{
+q:"3. A student says, 'The examination starts at 9:00 AM.' Which function is used?",
+o:["Cognitive","Emotive","Persuasive","Poetic"],
+a:0,
+e:"The sentence gives information about examination time."
+},
+{
+q:"4. What does intensional meaning refer to?",
+o:["The members of a group","The characteristics of a term","The number of words","The spelling of a word"],
+a:1,
+e:"Intension refers to the attributes or characteristics of a term."
+},
+{
+q:"5. What does extensional meaning refer to?",
+o:["The feelings of a speaker","The history of a word","The members included in a term","The grammar of a sentence"],
+a:2,
+e:"Extension refers to the actual members or objects included in a term."
+},
+{
+q:"6. Which sequence shows increasing intension?",
+o:["Person → Student → University student","University student → Student → Person","Animal → Person → Living thing","Student → Person → University student"],
+a:0,
+e:"Each step adds more characteristics and makes the term more specific."
+},
+{
+q:"7. Which sequence shows decreasing intension?",
+o:["Person → Student → University student","Student → University student → First-year student","First-year student → University student → Student","Animal → Dog → Puppy"],
+a:2,
+e:"The sequence removes characteristics, moving from specific to general."
+},
+{
+q:"8. Which sequence shows increasing extension?",
+o:["All students → University students → First-year students","First-year students → University students → All students","People → Students → First-year students","Teachers → University teachers → All teachers"],
+a:1,
+e:"The group becomes larger because more members are included."
+},
+{
+q:"9. What usually happens when intension increases?",
+o:["Extension also always increases","Extension usually decreases","Extension becomes a definition","Nothing changes"],
+a:1,
+e:"More characteristics normally make a term more specific and reduce its extension."
+},
+{
+q:"10. A teacher creates a new word for a classroom activity. What definition is this?",
+o:["Lexical","Theoretical","Stipulative","Persuasive"],
+a:2,
+e:"A stipulative definition introduces a new meaning."
+},
+{
+q:"11. A student checks a dictionary to learn the meaning of 'education'. Which definition is used?",
+o:["Lexical","Operational","Persuasive","Stipulative"],
+a:0,
+e:"A lexical definition reports the established meaning of a word."
+},
+{
+q:"12. A university defines 'high CGPA' as 3.50 or above for a scholarship. Which definition is used?",
+o:["Theoretical","Precising","Etymological","Ostensive"],
+a:1,
+e:"The definition makes the vague term 'high' more exact."
+},
+{
+q:"13. A physics teacher explains heat using a scientific theory. Which definition is this?",
+o:["Persuasive","Lexical","Theoretical","Enumerative"],
+a:2,
+e:"A theoretical definition explains a concept through a theory."
+},
+{
+q:"14. A politician calls a policy 'a wonderful achievement' to influence listeners. Which definition is used?",
+o:["Persuasive","Operational","Lexical","Stipulative"],
+a:0,
+e:"The emotionally positive words attempt to influence attitudes."
+},
+{
+q:"15. Which definition technique uses pointing to an object?",
+o:["Enumerative","Ostensive","Etymological","Synonymous"],
+a:1,
+e:"Ostensive definition explains by pointing to or showing an example."
+},
+{
+q:"16. A teacher lists Abebe, Hana, and Bekele as members of a study group. Which technique is used?",
+o:["Operational","Persuasive","Enumerative","Theoretical"],
+a:2,
+e:"The teacher identifies members by listing them individually."
+},
+{
+q:"17. A teacher explains that trees include oak, eucalyptus, and olive trees. Which technique is used?",
+o:["Definition by subclass","Etymological definition","Operational definition","Synonymous definition"],
+a:0,
+e:"Different subclasses or types of trees are named."
+},
+{
+q:"18. 'Obese means fat.' Which definition technique is used?",
+o:["Ostensive","Synonymous","Operational","Etymological"],
+a:1,
+e:"A synonym or similar-meaning word is used to explain the term."
+},
+{
+q:"19. Explaining the origin of the word philosophy is an example of which technique?",
+o:["Operational","Enumerative","Etymological","Persuasive"],
+a:2,
+e:"Etymological definition explains the historical origin of a word."
+},
+{
+q:"20. A student uses litmus paper to identify an acidic liquid. Which technique is used?",
+o:["Operational","Lexical","Ostensive","Subclass"],
+a:0,
+e:"The property is identified through a test or procedure."
+},
+{
+q:"21. In the definition 'Ice is frozen water', what is the genus?",
+o:["Frozen","Water","Ice","Cold"],
+a:1,
+e:"Water is the general class (genus). Frozen is the distinguishing feature."
+},
+{
+q:"22. In 'Ice is frozen water', what is the difference?",
+o:["Water","Ice","Frozen","Liquid"],
+a:2,
+e:"Frozen is the special characteristic that distinguishes ice from other forms of water."
+},
+{
+q:"23. A student says, 'I am disappointed by this terrible examination.' What is the main language function?",
+o:["Cognitive","Emotive","Enumerative","Operational"],
+a:1,
+e:"The student expresses a personal feeling and attitude."
+},
+{
+q:"24. A university reports that it has 20,000 students. What is the main language function?",
+o:["Emotive","Persuasive","Cognitive","Stipulative"],
+a:2,
+e:"The sentence communicates information."
+},
+{
+q:"25. A teacher says, 'For our project, the word StudyStar means a student who studies every evening.' Which definition is used?",
+o:["Stipulative","Lexical","Theoretical","Precising"],
+a:0,
+e:"The teacher assigns a new meaning to a word for the project."
+},
+{
+q:"26. A student explains 'bachelor' by using the dictionary meaning of the word. Which definition is used?",
+o:["Persuasive","Lexical","Operational","Ostensive"],
+a:1,
+e:"A lexical definition reports the established meaning of a term."
+},
+{
+q:"27. A laboratory teacher says, 'A substance is acidic if it turns blue litmus paper red.' What is the best answer?",
+o:["Etymological definition","Persuasive definition","Operational definition","Enumerative definition"],
+a:2,
+e:"The definition identifies acidity through an observable test."
+},
+{
+q:"28. A teacher explains the word 'philosophy' using its Greek roots, philo and sophia. Which technique is this?",
+o:["Synonymous","Etymological","Ostensive","Enumerative"],
+a:1,
+e:"The teacher explains the historical origin and roots of the word."
+},
+{
+q:"29. A university lists all students who received scholarships. Which technique is used?",
+o:["Enumerative","Operational","Persuasive","Theoretical"],
+a:0,
+e:"The members are identified by listing them."
+},
+{
+q:"30. During a debate, one student calls a policy 'excellent' while another calls it 'disastrous' to influence the audience. What should you identify?",
+o:["Both use only cognitive language","Both use emotive language","Both use operational definitions","Both use etymological definitions"],
+a:1,
+e:"The emotionally charged words express attitudes and try to influence the audience."
+}
+];
+
+const questionsDiv = document.getElementById("questions");
+
+quiz.forEach((item,index)=>{
+    const box=document.createElement("div");
+    box.className="question";
+
+    let html="<strong>"+item.q+"</strong>";
+
+    item.o.forEach((option,i)=>{
+        html+=`
+        <label>
+        <input type="radio" name="q${index}" value="${i}">
+        ${String.fromCharCode(65+i)}. ${option}
+        </label>`;
+    });
+
+    html+=`<div id="ex${index}" class="explanation" style="display:none"></div>`;
+    box.innerHTML=html;
+    questionsDiv.appendChild(box);
+});
+
+function submitQuiz(){
+    let score=0;
+    let unanswered=0;
+
+    quiz.forEach((item,index)=>{
+        const selected=document.querySelector('input[name="q'+index+'"]:checked');
+        const explanation=document.getElementById("ex"+index);
+
+        if(!selected){
+            unanswered++;
+            explanation.innerHTML="<span class='wrong'>Not answered.</span> Correct answer: "+String.fromCharCode(65+item.a)+". "+item.o[item.a]+". "+item.e;
+        }else if(Number(selected.value)===item.a){
+            score++;
+            explanation.innerHTML="<span class='correct'>Correct!</span> "+item.e;
+        }else{
+            explanation.innerHTML="<span class='wrong'>Incorrect.</span> Correct answer: "+String.fromCharCode(65+item.a)+". "+item.o[item.a]+". "+item.e;
+        }
+
+        explanation.style.display="block";
+    });
+
+    const percentage=Math.round(score/quiz.length*100);
+    let message="Keep studying. Read the explanations and try again.";
+
+    if(score>=24) message="Excellent work! You understand this chapter very well.";
+    else if(score>=18) message="Good work! Review the questions you missed.";
+    else if(score>=15) message="Fair result. Keep practicing and reviewing the notes.";
+
+    const result=document.getElementById("result");
+    result.style.display="block";
+    result.innerHTML=`
+    <h2>Your Examination Result</h2>
+    <h3>${score} / 30 marks</h3>
+    <p>Percentage: ${percentage}%</p>
+    <p>Unanswered questions: ${unanswered}</p>
+    <strong>${message}</strong>
+    <p>Correct answers: ${score} | Incorrect or unanswered: ${30-score}</p>
+    `;
+
+    result.scrollIntoView({behavior:"smooth"});
+    document.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.disabled=true;
+    });
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+    document.querySelectorAll('input[type="radio"]').forEach(input=>{
+        input.disabled=false;
+    });
+    document.querySelectorAll(".explanation").forEach(ex=>{
+        ex.style.display="none";
+        ex.innerHTML="";
+    });
+    document.getElementById("result").style.display="none";
+    document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

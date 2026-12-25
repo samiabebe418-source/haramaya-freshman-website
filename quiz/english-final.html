@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Final Exam - Haramaya University</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#08734d;color:white;text-align:center;padding:25px 15px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin:18px 0;border-radius:12px;box-shadow:0 3px 10px #ddd}
+h2{color:#08734d}
+.passage{background:#f0fdf4;padding:18px;border-left:5px solid #08734d;border-radius:7px;line-height:1.8}
+.question{border-bottom:1px solid #ddd;padding:18px 0}
+.question p{font-weight:bold;line-height:1.5}
+label{display:block;padding:10px;margin:7px 0;background:#f8fafc;border:1px solid #ddd;border-radius:6px;cursor:pointer}
+label:hover{background:#ecfdf5}
+button{border:0;padding:12px 20px;border-radius:7px;background:#08734d;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#07563c}
+#progress{height:12px;background:#ddd;border-radius:10px;overflow:hidden;margin:15px 0}
+#bar{height:100%;width:0;background:#08734d}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.feedback{font-size:14px;margin:8px 0;line-height:1.6}
+#result{font-size:20px;font-weight:bold;color:#08734d}
+.small{color:#64748b;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>COMMUNICATIVE ENGLISH SKILLS</h1>
+<p>Haramaya University - Final Examination</p>
+<p>Reading Comprehension and Grammar | 30 Questions</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h2>Examination Instructions</h2>
+<ul>
+<li>Total questions: 30.</li>
+<li>Questions 1–15: Reading comprehension.</li>
+<li>Questions 16–30: Grammar.</li>
+<li>Choose one correct answer for each question.</li>
+<li>Submit your answers to receive your score and explanations.</li>
+</ul>
+<p class="small">Recommended time: 50 minutes.</p>
+<div id="progress"><div id="bar"></div></div>
+<p id="answered">Answered: 0 / 30</p>
+</div>
+
+<div class="card">
+<h2>Part I: Reading Comprehension</h2>
+
+<h3>Passage 1: Technology and Human Development</h3>
+<div class="passage">
+Technology has transformed the way people communicate, learn and work. Digital platforms allow students to access educational materials that may not be available in their immediate surroundings. Similarly, businesses can reach customers in distant markets, while healthcare professionals can use digital systems to improve the management of information.
+
+Nevertheless, technological progress does not automatically produce equal benefits for everyone. People who lack reliable internet access, appropriate devices or digital skills may be excluded from opportunities that others enjoy. This situation is commonly associated with the digital divide. It can reinforce existing inequalities if governments and institutions fail to address it.
+
+Furthermore, the increasing availability of information creates a new responsibility: users must distinguish reliable information from misleading content. The ability to search for information is valuable, but it is not equivalent to the ability to evaluate it. Therefore, digital literacy should include critical thinking, responsible communication and awareness of online risks.
+
+Technology is most beneficial when it serves human needs rather than becoming an end in itself. Its success should consequently be assessed not only through technical innovation but also through its contribution to fairness, knowledge and quality of life.
+</div>
+<div id="passage1"></div>
+
+<h3>Passage 2: Environmental Sustainability</h3>
+<div class="passage">
+Environmental sustainability involves meeting present needs without destroying the ability of future generations to meet their own needs. This principle requires societies to reconsider how they produce goods, consume resources and manage waste.
+
+Economic development often increases the demand for energy, water, land and raw materials. If these resources are used without adequate planning, ecosystems may deteriorate and natural resources may become scarce. However, protecting the environment does not necessarily mean preventing economic development. Investment in renewable energy, efficient technologies and sustainable agriculture can support both economic activity and environmental protection.
+
+Individual behavior also matters. Reducing unnecessary consumption, reusing materials and avoiding waste can contribute to environmental improvement. Yet individual action alone is insufficient when large-scale industrial practices and public policies remain unsustainable.
+
+Effective environmental protection therefore requires cooperation among governments, businesses, researchers and communities. Long-term planning is essential because many environmental consequences develop gradually and may become difficult or expensive to reverse.
+</div>
+<div id="passage2"></div>
+
+<h3>Passage 3: Leadership and Responsibility</h3>
+<div class="passage">
+Leadership is sometimes confused with the possession of authority. However, holding a position does not necessarily mean that a person can inspire others or make sound decisions. Effective leadership depends on responsibility, communication, integrity and the ability to understand different perspectives.
+
+A responsible leader does not simply give instructions. Such a leader listens to others, explains decisions and accepts accountability when mistakes occur. This does not mean avoiding difficult decisions. Rather, it means considering available evidence, evaluating possible consequences and acting in the interests of the group.
+
+Leadership also involves developing the abilities of other people. When leaders encourage participation and share knowledge, organizations become less dependent on a single individual. In contrast, leadership based entirely on personal control may discourage creativity and prevent others from developing confidence.
+
+Ultimately, leadership should be evaluated by its effects on people and institutions, not merely by the status or popularity of the person holding the position.
+</div>
+<div id="passage3"></div>
+</div>
+
+<div class="card">
+<h2>Part II: Advanced Grammar</h2>
+<div id="grammar"></div>
+</div>
+
+<div class="card">
+<button onclick="submitExam()">Submit Examination</button>
+<button onclick="resetExam()">Retake Exam</button>
+<p id="result"></p>
+<div id="details"></div>
+</div>
+
+<p><a href="../subjects/english.html">← Back to English Course</a></p>
+
+</main>
+
+<script>
+const questions = [
+
+{
+q:"What is the central argument of Passage 1?",
+o:[
+"Technology always eliminates inequality",
+"Technology is beneficial only when it is used for entertainment",
+"Technology offers opportunities but requires inclusive access and responsible use",
+"Digital platforms should replace all traditional learning"
+],
+a:2,
+e:"The passage explains both the benefits and risks of technology and emphasizes equal access and digital literacy."
+},
+{
+q:"The expression 'digital divide' refers to:",
+o:[
+"The difference between two computer programs",
+"Inequality in access to digital technology and skills",
+"The separation of people by geographical distance only",
+"The replacement of books by electronic devices"
+],
+a:1,
+e:"The digital divide describes unequal access to technology, internet services and digital skills."
+},
+{
+q:"Why does the author distinguish searching for information from evaluating it?",
+o:[
+"Searching is always unreliable",
+"Information should never be accessed online",
+"Finding information does not guarantee that it is accurate or trustworthy",
+"Evaluation is unnecessary when information is digital"
+],
+a:2,
+e:"Users must assess the reliability of information rather than accepting everything they find."
+},
+{
+q:"The word 'reinforce' in Passage 1 is closest in meaning to:",
+o:["Reduce","Strengthen","Remove","Question"],
+a:1,
+e:"Reinforce means to strengthen or make something more pronounced."
+},
+{
+q:"Which conclusion is most strongly supported by Passage 1?",
+o:[
+"Technical innovation alone guarantees social progress",
+"Digital literacy should include critical evaluation and responsible behavior",
+"People without devices cannot learn",
+"Online information is always misleading"
+],
+a:1,
+e:"The passage directly emphasizes critical thinking, responsible communication and online awareness."
+},
+
+{
+q:"What does environmental sustainability primarily seek to achieve?",
+o:[
+"Stop all economic activity",
+"Meet present needs while preserving future generations' opportunities",
+"Use natural resources as quickly as possible",
+"Replace every natural resource with technology"
+],
+a:1,
+e:"This is the central principle stated in the passage."
+},
+{
+q:"According to Passage 2, why is individual environmental action insufficient by itself?",
+o:[
+"Individuals cannot influence their surroundings",
+"Environmental problems are caused only by households",
+"Large-scale industrial practices and public policies also need to change",
+"Reusing materials increases pollution"
+],
+a:2,
+e:"The passage states that individual action cannot solve the problem while wider systems remain unsustainable."
+},
+{
+q:"The word 'deteriorate' most nearly means:",
+o:["Improve","Become worse","Remain unchanged","Become measurable"],
+a:1,
+e:"Deteriorate means to decline in quality or condition."
+},
+{
+q:"Which statement best represents the author's attitude toward economic development?",
+o:[
+"Economic development and environmental protection can be compatible",
+"Economic development must always be abandoned",
+"Environmental protection is less important than business",
+"Renewable energy has no economic value"
+],
+a:0,
+e:"The passage supports sustainable development through renewable energy and efficient technologies."
+},
+{
+q:"Why does the author emphasize long-term planning?",
+o:[
+"Environmental problems always disappear quickly",
+"Environmental damage may develop gradually and become difficult to reverse",
+"Governments should avoid making immediate decisions",
+"Future generations have no environmental responsibilities"
+],
+a:1,
+e:"Long-term planning is necessary because environmental consequences may accumulate over time."
+},
+
+{
+q:"What is the main distinction between authority and effective leadership in Passage 3?",
+o:[
+"Authority is always harmful",
+"Effective leadership requires more than holding a position",
+"Leaders should avoid responsibility",
+"Popularity is the only measure of leadership"
+],
+a:1,
+e:"The passage distinguishes formal position from the qualities and actions that make leadership effective."
+},
+{
+q:"According to the passage, accepting accountability means:",
+o:[
+"Blaming others whenever mistakes occur",
+"Taking responsibility for decisions and mistakes",
+"Refusing to explain decisions",
+"Allowing others to make every decision"
+],
+a:1,
+e:"Accountability means accepting responsibility for one's actions and decisions."
+},
+{
+q:"Why can leadership based entirely on personal control be harmful?",
+o:[
+"It may discourage creativity and the development of others",
+"It always increases participation",
+"It guarantees independent decision-making",
+"It eliminates organizational responsibility"
+],
+a:0,
+e:"Excessive personal control can prevent people from developing confidence and contributing ideas."
+},
+{
+q:"The word 'integrity' is closest in meaning to:",
+o:["Honesty and strong moral principles","Physical strength","Popularity among friends","Ability to give orders"],
+a:0,
+e:"Integrity refers to honesty and adherence to strong moral principles."
+},
+{
+q:"Which statement can be inferred from Passage 3?",
+o:[
+"A leader must make every decision alone",
+"Developing other people's abilities can strengthen an organization",
+"Leadership is determined only by job title",
+"Listening to others makes leaders weak"
+],
+a:1,
+e:"The passage explains that sharing knowledge and encouraging participation make organizations less dependent on one individual."
+},
+
+{
+q:"By next June, she _____ at the university for four years.",
+o:["will study","will have been studying","has studied","had studied"],
+a:1,
+e:"Future perfect continuous describes an activity continuing up to a particular future time."
+},
+{
+q:"If the government had invested earlier, the road _____ in better condition now.",
+o:["will be","would be","would have been","is"],
+a:1,
+e:"This is a mixed conditional: a past condition with a present result."
+},
+{
+q:"The report _____ before the committee makes its final decision.",
+o:["must submit","must be submitted","must have submitting","must submitted"],
+a:1,
+e:"The passive form after must is must + be + past participle."
+},
+{
+q:"Choose the correct reported speech: She said, 'I will finish the project tomorrow.'",
+o:[
+"She said that she will finish the project tomorrow.",
+"She said that she would finish the project the following day.",
+"She said that I would finish the project yesterday.",
+"She says that she finished the project tomorrow."
+],
+a:1,
+e:"Will changes to would, and tomorrow changes to the following day in standard reported speech."
+},
+{
+q:"Neither the quality of the books nor the number of copies _____ satisfactory.",
+o:["were","are","was","have been"],
+a:2,
+e:"With neither...nor, the verb agrees with the nearer subject. 'Number' is singular."
+},
+{
+q:"The researcher, together with her assistants, _____ collecting data.",
+o:["are","were","is","have"],
+a:2,
+e:"The main subject is 'researcher', which is singular. The phrase 'together with her assistants' does not change the subject."
+},
+{
+q:"Choose the correct sentence.",
+o:[
+"Had I known about the meeting, I would attend.",
+"Had I known about the meeting, I would have attended.",
+"If I would have known, I attended.",
+"If I know about the meeting, I would have attended."
+],
+a:1,
+e:"This is an inverted third conditional: Had + subject + past participle, would have + past participle."
+},
+{
+q:"The building _____ roof was damaged has been repaired.",
+o:["who","which","whose","whom"],
+a:2,
+e:"Whose indicates possession and can refer to things as well as people."
+},
+{
+q:"No sooner _____ the announcement than the students began discussing it.",
+o:["the lecturer made","had the lecturer made","the lecturer had make","did the lecturer made"],
+a:1,
+e:"The correct inverted structure is 'No sooner had + subject + past participle + than'."
+},
+{
+q:"Choose the correct form: I would rather you _____ the truth now.",
+o:["tell","told","will tell","have told"],
+a:1,
+e:"Would rather + subject is commonly followed by the past simple to express a preference about the present or future."
+},
+{
+q:"The proposal was rejected, _____ surprised the researchers.",
+o:["that","what","which","who"],
+a:2,
+e:"Which can refer to the whole preceding clause."
+},
+{
+q:"Choose the sentence with correct parallel structure.",
+o:[
+"The course requires reading, writing and to analyze.",
+"The course requires reading, writing and analyzing.",
+"The course requires to read, writing and analysis.",
+"The course requires reading, to write and analysis."
+],
+a:1,
+e:"Parallel structure requires the same grammatical form in a series: reading, writing and analyzing."
+},
+{
+q:"Scarcely had the visitors entered the hall _____ the lights went out.",
+o:["than","when","then","while"],
+a:1,
+e:"The correct conjunction after scarcely is when."
+},
+{
+q:"The lecturer recommended that every student _____ the revised guidelines.",
+o:["reads","read","reading","has read"],
+a:1,
+e:"After recommend that, formal English uses the base form of the verb in the subjunctive."
+},
+{
+q:"Choose the grammatically correct sentence.",
+o:[
+"Despite he was tired, he continued studying.",
+"Although being tired, but he continued studying.",
+"Although he was tired, he continued studying.",
+"Despite of being tired, he continued studying."
+],
+a:2,
+e:"Although is followed by a clause. Do not add 'but' to the same although construction."
+}
+];
+
+function renderGroup(items,target){
+const container=document.getElementById(target);
+items.forEach((q,index)=>{
+const number=questions.indexOf(q)+1;
+const div=document.createElement("div");
+div.className="question";
+div.id="q"+number;
+div.innerHTML=`
+<p>${number}. ${q.q}</p>
+${q.o.map((option,i)=>`
+<label id="q${number}o${i}">
+<input type="radio" name="q${number}" value="${i}">
+${String.fromCharCode(65+i)}. ${option}
+</label>`).join("")}
+<div class="feedback" id="f${number}"></div>`;
+container.appendChild(div);
+});
+}
+
+renderGroup(questions.slice(0,5),"passage1");
+renderGroup(questions.slice(5,10),"passage2");
+renderGroup(questions.slice(10,15),"passage3");
+renderGroup(questions.slice(15),"grammar");
+
+document.addEventListener("change",function(event){
+if(event.target.matches('input[type="radio"]'))updateProgress();
+});
+
+function updateProgress(){
+let count=0;
+questions.forEach((q,i)=>{
+if(document.querySelector(`input[name="q${i+1}"]:checked`))count++;
+});
+document.getElementById("answered").textContent=`Answered: ${count} / 30`;
+document.getElementById("bar").style.width=(count/30*100)+"%";
+}
+
+function submitExam(){
+let score=0;
+let answered=0;
+
+questions.forEach((q,i)=>{
+const number=i+1;
+const selected=document.querySelector(`input[name="q${number}"]:checked`);
+const feedback=document.getElementById("f"+number);
+
+q.o.forEach((option,j)=>{
+const label=document.getElementById(`q${number}o${j}`);
+label.classList.remove("correct","wrong");
+if(j===q.a)label.classList.add("correct");
+});
+
+if(selected){
+answered++;
+if(Number(selected.value)===q.a){
+score++;
+feedback.innerHTML="<strong>Correct!</strong> "+q.e;
+}else{
+feedback.innerHTML="<strong>Incorrect.</strong> Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;
+document.getElementById(`q${number}o${selected.value}`).classList.add("wrong");
+}
+}else{
+feedback.innerHTML="<strong>Not answered.</strong> Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;
+}
+});
+
+const percent=Math.round(score/30*100);
+let grade=percent>=90?"Excellent":percent>=80?"Very Good":percent>=70?"Good":percent>=60?"Satisfactory":"Needs Improvement";
+
+document.getElementById("result").innerHTML=
+`Your Score: ${score} / 30 (${percent}%)<br>Grade: ${grade}<br>Answered: ${answered} / 30`;
+
+document.getElementById("details").innerHTML=
+"<p>Green options show the correct answers. Red options show your incorrect selections.</p>";
+
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetExam(){
+if(!confirm("Are you sure you want to retake the examination?"))return;
+
+document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+document.querySelectorAll(".feedback").forEach(el=>el.innerHTML="");
+document.querySelectorAll("label").forEach(el=>el.classList.remove("correct","wrong"));
+document.getElementById("result").innerHTML="";
+document.getElementById("details").innerHTML="";
+updateProgress();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

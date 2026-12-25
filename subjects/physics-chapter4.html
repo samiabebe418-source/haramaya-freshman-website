@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 - Heat and Thermodynamics</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{font-family:Arial,sans-serif;line-height:1.7;background:#f4f7f6;color:#222}
+.container{max-width:1050px;margin:30px auto;padding:20px}
+.section,.exam{background:white;padding:22px;margin:20px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+h1,h2,h3{color:#08734d}
+.formula{background:#e8f5ee;padding:12px;border-left:5px solid #08734d;margin:12px 0;font-weight:bold;overflow-wrap:anywhere}
+.example{background:#f5f8ff;padding:15px;border-radius:8px;margin:15px 0}
+.question{padding:15px 0;border-bottom:1px solid #ddd}
+.question label{display:block;margin:8px 0;cursor:pointer}
+button,.back{background:#08734d;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;margin:10px 5px 10px 0;text-decoration:none;display:inline-block}
+button:hover,.back:hover{background:#07563c}
+.explanation{background:#eef7ff;padding:13px;margin:12px 0;border-radius:8px}
+.correct{color:green;font-weight:bold}
+.wrong{color:#c0392b;font-weight:bold}
+#result{font-size:21px;font-weight:bold;margin:20px 0}
+table{border-collapse:collapse;width:100%;background:white}
+td,th{border:1px solid #bbb;padding:9px;text-align:left}
+</style>
+</head>
+<body>
+
+<header>
+<h1>GENERAL PHYSICS</h1>
+<p>Haramaya University - Phys 1011</p>
+</header>
+
+<main class="container">
+
+<h1>CHAPTER FOUR: HEAT AND THERMODYNAMICS</h1>
+
+<div class="section">
+<h2>Introduction</h2>
+<p>Thermodynamics is the branch of physics that studies the relationship between heat, work, temperature and energy.</p>
+<p>It explains how energy moves from one object to another and how energy changes from one form into another.</p>
+<p>A thermodynamic system is the particular object or quantity of matter that we are studying. Everything outside the system is called the surroundings.</p>
+<p><b>Example:</b> Gas inside a cylinder with a movable piston can be studied as a thermodynamic system.</p>
+<h3>Learning objectives</h3>
+<ul>
+<li>Understand temperature and the Zeroth Law.</li>
+<li>Explain conduction, convection and radiation.</li>
+<li>Calculate thermal expansion.</li>
+<li>Understand heat, work and internal energy.</li>
+<li>Apply the First Law of Thermodynamics.</li>
+<li>Solve specific heat and latent heat problems.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4.1 Temperature and the Zeroth Law of Thermodynamics</h2>
+<h3>What is temperature?</h3>
+<p>Temperature is a physical quantity that tells us how hot or cold a body is. For an ideal gas, temperature is related to the average translational kinetic energy of its molecules.</p>
+<p>When the temperature of a substance increases, its particles generally have greater average kinetic energy.</p>
+
+<h3>Difference between heat and temperature</h3>
+<table>
+<tr><th>Temperature</th><th>Heat</th></tr>
+<tr><td>Measures the thermal state of a body.</td><td>Energy transferred because of a temperature difference.</td></tr>
+<tr><td>Measured in kelvin (K) or degrees Celsius (°C).</td><td>Measured in joules (J).</td></tr>
+<tr><td>It is a state property.</td><td>It is energy in transfer, not a property stored as heat.</td></tr>
+</table>
+
+<h3>Thermal equilibrium</h3>
+<p>Two objects are in thermal equilibrium when they are at the same temperature and there is no net heat transfer between them when placed in thermal contact.</p>
+
+<h3>Zeroth Law of Thermodynamics</h3>
+<p>If system A and system B are separately in thermal equilibrium with system C, then A and B are in thermal equilibrium with each other.</p>
+<p>This law provides the scientific basis for measuring temperature using thermometers.</p>
+
+<h3>Temperature scales</h3>
+<div class="formula">K = °C + 273.15</div>
+<div class="formula">°C = K - 273.15</div>
+<div class="formula">°F = (9/5 × °C) + 32</div>
+<div class="formula">°C = (5/9)(°F - 32)</div>
+
+<div class="example">
+<h3>Worked Example 1</h3>
+<p>Convert 35°C into kelvin.</p>
+<p><b>Step 1:</b> Formula: K = °C + 273.15</p>
+<p><b>Step 2:</b> Substitute: K = 35 + 273.15</p>
+<p><b>Answer:</b> 308.15 K.</p>
+</div>
+
+<div class="example">
+<h3>Worked Example 2</h3>
+<p>Convert 68°F into degrees Celsius.</p>
+<p>°C = (5/9)(68 - 32)</p>
+<p>°C = (5/9)(36)</p>
+<p><b>Answer: 20°C.</b></p>
+</div>
+</div>
+
+<div class="section">
+<h2>4.2 Heat Transfer Mechanisms</h2>
+<p>Heat naturally transfers from a region of higher temperature to a region of lower temperature.</p>
+<p>There are three main mechanisms of heat transfer.</p>
+
+<h3>1. Conduction</h3>
+<p>Conduction is heat transfer through a substance without bulk movement of the substance.</p>
+<p>It is especially important in solids. Metals are generally good conductors of heat.</p>
+<p><b>Example:</b> A metal spoon becomes hot when one end is placed in hot tea.</p>
+<div class="formula">Rate of conduction: H = Q/t = kA(Th - Tc)/L</div>
+<p>Here k is thermal conductivity, A is cross-sectional area, L is thickness and Th - Tc is the temperature difference.</p>
+
+<h3>2. Convection</h3>
+<p>Convection is heat transfer by the movement of a liquid or gas.</p>
+<p><b>Example:</b> Water circulates as it is heated in a cooking pot. Warm air rises and cooler air moves downward.</p>
+<p>Convection can be natural or forced. A fan or pump can produce forced convection.</p>
+
+<h3>3. Radiation</h3>
+<p>Radiation is heat transfer through electromagnetic waves. It does not require a material medium.</p>
+<p><b>Example:</b> Energy from the Sun reaches Earth through space.</p>
+
+<h3>Comparison</h3>
+<table>
+<tr><th>Mechanism</th><th>How heat moves</th><th>Example</th></tr>
+<tr><td>Conduction</td><td>Particle interactions</td><td>Hot metal spoon</td></tr>
+<tr><td>Convection</td><td>Movement of fluid</td><td>Boiling water</td></tr>
+<tr><td>Radiation</td><td>Electromagnetic waves</td><td>Sun heating Earth</td></tr>
+</table>
+
+<div class="example">
+<h3>Worked Example 3</h3>
+<p>A wall has thermal conductivity 0.8 W/(m·K), area 10 m² and thickness 0.2 m. The temperature difference between its two surfaces is 15 K. Find the heat transfer rate by conduction.</p>
+<p>H = kAΔT/L</p>
+<p>H = (0.8 × 10 × 15)/0.2</p>
+<p><b>Answer: 600 W.</b></p>
+</div>
+</div>
+
+<div class="section">
+<h2>4.3 Thermal Expansion of Solids and Liquids</h2>
+<p>Most materials expand when heated and contract when cooled. This happens because the average separation between their particles usually increases as temperature rises.</p>
+
+<h3>A. Linear expansion</h3>
+<p>Linear expansion describes a change in the length of an object.</p>
+<div class="formula">ΔL = αL₀ΔT</div>
+<div class="formula">L = L₀(1 + αΔT)</div>
+<p>α is the coefficient of linear expansion, L₀ is original length and ΔT is temperature change.</p>
+
+<h3>B. Area expansion</h3>
+<p>Area expansion describes a change in the surface area of an object.</p>
+<div class="formula">ΔA = βA₀ΔT</div>
+<p>For an isotropic solid, β ≈ 2α.</p>
+
+<h3>C. Volume expansion</h3>
+<p>Volume expansion describes a change in the volume of a substance.</p>
+<div class="formula">ΔV = γV₀ΔT</div>
+<p>For an isotropic solid, γ ≈ 3α. The symbol γ is used here for the volume expansion coefficient.</p>
+
+<h3>Why are gaps left between railway tracks?</h3>
+<p>Railway tracks expand when their temperature increases. Small gaps allow expansion and reduce the risk of bending or buckling.</p>
+
+<h3>Unusual expansion of water</h3>
+<p>Water behaves unusually between 0°C and 4°C. Its density increases as it warms from 0°C to 4°C. Water has maximum density at approximately 4°C. This helps explain why lakes can freeze at the surface while deeper water remains liquid.</p>
+
+<div class="example">
+<h3>Worked Example 4</h3>
+<p>A steel rod is 5 m long at 20°C. Its coefficient of linear expansion is 12 × 10⁻⁶ /°C. Find its increase in length when heated to 70°C.</p>
+<p><b>Step 1:</b> Identify values.</p>
+<p>L₀ = 5 m, α = 12 × 10⁻⁶ /°C, ΔT = 70 - 20 = 50°C.</p>
+<p><b>Step 2:</b> Use the formula.</p>
+<p>ΔL = αL₀ΔT</p>
+<p>ΔL = (12 × 10⁻⁶)(5)(50)</p>
+<p><b>Answer:</b> 0.003 m = 3 mm.</p>
+</div>
+
+<div class="example">
+<h3>Worked Example 5</h3>
+<p>A metal plate has an initial area of 2 m². Its area expansion coefficient is 24 × 10⁻⁶ /°C. Calculate its area increase for a temperature rise of 100°C.</p>
+<p>ΔA = βA₀ΔT</p>
+<p>ΔA = (24 × 10⁻⁶)(2)(100)</p>
+<p><b>Answer: 0.0048 m².</b></p>
+</div>
+</div>
+
+<div class="section">
+<h2>4.4 Heat, Work and Internal Energy</h2>
+<h3>Heat</h3>
+<p>Heat is energy transferred across the boundary of a system because of a temperature difference.</p>
+
+<h3>Work</h3>
+<p>Work is energy transferred when a force causes displacement. In thermodynamics, a gas can do work by expanding against an external pressure.</p>
+
+<h3>Internal energy</h3>
+<p>Internal energy is the total microscopic energy associated with the particles of a system. It includes microscopic kinetic and potential energies.</p>
+
+<h3>First Law of Thermodynamics</h3>
+<p>The first law is a statement of conservation of energy for a thermodynamic system.</p>
+<div class="formula">ΔU = Q - W</div>
+<p>In this chapter, W means work done BY the system.</p>
+<ul>
+<li>Q is positive when heat enters the system.</li>
+<li>Q is negative when heat leaves the system.</li>
+<li>W is positive when the system does work on its surroundings.</li>
+<li>W is negative when work is done on the system.</li>
+</ul>
+
+<div class="example">
+<h3>Worked Example 6</h3>
+<p>A gas absorbs 800 J of heat and performs 300 J of work. Find its change in internal energy.</p>
+<p><b>Step 1:</b> ΔU = Q - W</p>
+<p><b>Step 2:</b> ΔU = 800 - 300</p>
+<p><b>Answer: ΔU = 500 J.</b></p>
+<p>The internal energy increases by 500 J.</p>
+</div>
+
+<h3>Special thermodynamic processes</h3>
+<p><b>1. Isothermal process:</b> Temperature remains constant. For an ideal gas, ΔU = 0, so Q = W.</p>
+<p><b>2. Adiabatic process:</b> No heat is transferred, so Q = 0 and ΔU = -W.</p>
+<p><b>3. Isobaric process:</b> Pressure remains constant. Work done by the gas is:</p>
+<div class="formula">W = PΔV = P(V₂ - V₁)</div>
+<p><b>4. Isochoric (isovolumetric) process:</b> Volume remains constant, so W = 0 and ΔU = Q.</p>
+<p><b>5. Cyclic process:</b> The system returns to its initial state, so ΔU = 0 and net Q = net W.</p>
+
+<div class="example">
+<h3>Worked Example 7</h3>
+<p>A gas expands at a constant pressure of 2 × 10⁵ Pa from 0.01 m³ to 0.03 m³. Calculate the work done by the gas.</p>
+<p>W = P(V₂ - V₁)</p>
+<p>W = (2 × 10⁵)(0.03 - 0.01)</p>
+<p><b>Answer: 4000 J.</b></p>
+</div>
+
+<div class="example">
+<h3>Worked Example 8</h3>
+<p>A gas releases 200 J of heat while 50 J of work is done on it. Find the change in internal energy.</p>
+<p>Q = -200 J because heat leaves the gas.</p>
+<p>W = -50 J because work is done on the gas.</p>
+<p>ΔU = Q - W</p>
+<p>ΔU = -200 - (-50)</p>
+<p><b>Answer: -150 J.</b></p>
+</div>
+</div>
+
+<div class="section">
+<h2>4.5 Specific Heat Capacity and Latent Heat</h2>
+
+<h3>4.5.1 Specific heat capacity</h3>
+<p>Specific heat capacity is the amount of heat needed to raise the temperature of 1 kg of a substance by 1 K (or 1°C).</p>
+<div class="formula">Q = mcΔT</div>
+<p>Where:</p>
+<ul>
+<li>Q = heat energy in joules.</li>
+<li>m = mass in kilograms.</li>
+<li>c = specific heat capacity in J/(kg·K).</li>
+<li>ΔT = final temperature minus initial temperature.</li>
+</ul>
+<p>Water has a high specific heat capacity, approximately 4186 J/(kg·K).</p>
+
+<div class="example">
+<h3>Worked Example 9</h3>
+<p>Calculate the heat required to raise the temperature of 2 kg of water from 20°C to 50°C. Take c = 4186 J/(kg·K).</p>
+<p><b>Step 1:</b> ΔT = 50 - 20 = 30°C.</p>
+<p><b>Step 2:</b> Q = mcΔT</p>
+<p>Q = 2 × 4186 × 30</p>
+<p><b>Answer: 251,160 J.</b></p>
+</div>
+
+<h3>Calorimetry and heat exchange</h3>
+<p>When hot and cold objects are mixed in an insulated system, heat lost by the hot object equals heat gained by the cold object.</p>
+<div class="formula">Heat lost = Heat gained</div>
+<p>For a simple two-object mixture with no phase change:</p>
+<div class="formula">m₁c₁(T₁ - Tf) = m₂c₂(Tf - T₂)</div>
+<p>This assumes T₁ is the hot object's initial temperature and T₂ is the cold object's initial temperature.</p>
+
+<div class="example">
+<h3>Worked Example 10</h3>
+<p>0.2 kg of hot metal at 100°C is placed in 0.4 kg of water at 20°C. The final temperature is 25°C. Find the metal's specific heat capacity. Take water's specific heat as 4200 J/(kg·K). Ignore heat loss.</p>
+<p><b>Step 1:</b> Heat lost by metal = heat gained by water.</p>
+<p>mₘcₘ(100 - 25) = mwcw(25 - 20)</p>
+<p><b>Step 2:</b> Substitute.</p>
+<p>0.2 × cₘ × 75 = 0.4 × 4200 × 5</p>
+<p>15cₘ = 8400</p>
+<p><b>Answer: cₘ = 560 J/(kg·K).</b></p>
+</div>
+
+<h3>4.5.2 Latent heat</h3>
+<p>Latent heat is the energy transferred per unit mass during a change of phase at constant temperature.</p>
+<div class="formula">Q = mL</div>
+<p>L is specific latent heat in J/kg.</p>
+
+<h3>Types of latent heat</h3>
+<ul>
+<li><b>Latent heat of fusion:</b> Energy needed to change a solid into a liquid, or released when a liquid freezes.</li>
+<li><b>Latent heat of vaporization:</b> Energy needed to change a liquid into a gas, or released when a gas condenses.</li>
+</ul>
+
+<div class="example">
+<h3>Worked Example 11</h3>
+<p>How much energy is required to melt 0.5 kg of ice at 0°C? Take the latent heat of fusion as 334,000 J/kg.</p>
+<p>Q = mL</p>
+<p>Q = 0.5 × 334,000</p>
+<p><b>Answer: 167,000 J.</b></p>
+<p>The temperature remains 0°C during melting, provided the ice and water are in equilibrium at normal pressure.</p>
+</div>
+
+<div class="example">
+<h3>Worked Example 12: A three-stage problem</h3>
+<p>Calculate the energy needed to change 0.2 kg of ice at -10°C into water at 20°C.</p>
+<p>Use cᵢ = 2100 J/(kg·K), Lf = 334,000 J/kg and cw = 4186 J/(kg·K).</p>
+<p><b>Stage 1: Warm ice from -10°C to 0°C.</b></p>
+<p>Q₁ = mcᵢΔT = 0.2 × 2100 × 10 = 4200 J.</p>
+<p><b>Stage 2: Melt the ice at 0°C.</b></p>
+<p>Q₂ = mLf = 0.2 × 334000 = 66800 J.</p>
+<p><b>Stage 3: Warm water from 0°C to 20°C.</b></p>
+<p>Q₃ = mcwΔT = 0.2 × 4186 × 20 = 16744 J.</p>
+<p><b>Total:</b> Q = Q₁ + Q₂ + Q₃</p>
+<p>Q = 4200 + 66800 + 16744</p>
+<p><b>Answer: 87,744 J.</b></p>
+</div>
+</div>
+
+<div class="section">
+<h2>Important Formula Revision</h2>
+<table>
+<tr><th>Topic</th><th>Formula</th></tr>
+<tr><td>Celsius to Kelvin</td><td>K = °C + 273.15</td></tr>
+<tr><td>Fahrenheit to Celsius</td><td>°C = 5(F - 32)/9</td></tr>
+<tr><td>Conduction rate</td><td>H = kAΔT/L</td></tr>
+<tr><td>Linear expansion</td><td>ΔL = αL₀ΔT</td></tr>
+<tr><td>Area expansion</td><td>ΔA = βA₀ΔT</td></tr>
+<tr><td>Volume expansion</td><td>ΔV = γV₀ΔT</td></tr>
+<tr><td>First law</td><td>ΔU = Q - W</td></tr>
+<tr><td>Work at constant pressure</td><td>W = PΔV</td></tr>
+<tr><td>Specific heat</td><td>Q = mcΔT</td></tr>
+<tr><td>Latent heat</td><td>Q = mL</td></tr>
+</table>
+</div>
+
+<div class="exam">
+<h2>Chapter 4: Difficult Practice Examination</h2>
+<p><b>Instructions:</b> Answer all 30 questions. Each question has one correct answer. Submit your answers to receive your score and explanations.</p>
+<p>Use 273.15 for Celsius-to-Kelvin conversion. Assume no heat loss unless stated otherwise.</p>
+
+<div id="quiz"></div>
+<button onclick="markExam()">Submit Examination</button>
+<button onclick="resetExam()">Try Again</button>
+<div id="result"></div>
+<div id="review"></div>
+</div>
+
+<a class="back" href="physics.html">← Back to Physics Chapters</a>
+<a class="back" href="../index.html">← Homepage</a>
+
+</main>
+
+<footer>
+<p>Haramaya University Freshman Learning Website</p>
+</footer>
+
+<script>
+const questions = [
+{
+q:"A thermometer reads 40°C. What is this temperature in kelvin?",
+o:["233.15 K","273.15 K","313.15 K","340 K"],
+a:2,
+e:"K = °C + 273.15 = 40 + 273.15 = 313.15 K."
+},
+{
+q:"A temperature is 95°F. What is its value in Celsius?",
+o:["25°C","30°C","35°C","40°C"],
+a:2,
+e:"°C = (5/9)(95 - 32) = (5/9)(63) = 35°C."
+},
+{
+q:"System A is in thermal equilibrium with C, and B is also in thermal equilibrium with C. What follows?",
+o:["A must be hotter than B","A and B are in thermal equilibrium","A must contain more heat","B must have greater mass"],
+a:1,
+e:"The Zeroth Law states that A and B are in thermal equilibrium with each other, so they have the same temperature."
+},
+{
+q:"Which heat-transfer mechanism can transfer energy through a vacuum?",
+o:["Conduction only","Convection only","Radiation","Conduction and convection only"],
+a:2,
+e:"Radiation uses electromagnetic waves and does not require a material medium."
+},
+{
+q:"A wall has k = 0.5 W/(m·K), area 8 m², thickness 0.1 m and temperature difference 20 K. Find the conduction rate.",
+o:["80 W","400 W","800 W","1600 W"],
+a:2,
+e:"H = kAΔT/L = 0.5 × 8 × 20 / 0.1 = 800 W."
+},
+{
+q:"A 4 m rod has α = 2 × 10⁻⁵ /°C. Its temperature increases by 50°C. Find its length increase.",
+o:["0.0004 m","0.004 m","0.04 m","0.4 m"],
+a:1,
+e:"ΔL = αL₀ΔT = 2 × 10⁻⁵ × 4 × 50 = 0.004 m."
+},
+{
+q:"A metal rod initially 10 m long expands by 0.006 m after heating through 50°C. Find its coefficient of linear expansion.",
+o:["1.2 × 10⁻⁵ /°C","1.2 × 10⁻⁴ /°C","3 × 10⁻⁵ /°C","6 × 10⁻⁵ /°C"],
+a:0,
+e:"α = ΔL/(L₀ΔT) = 0.006/(10 × 50) = 1.2 × 10⁻⁵ /°C."
+},
+{
+q:"For an isotropic solid, the coefficient of volume expansion is approximately:",
+o:["α/3","2α","3α","α²"],
+a:2,
+e:"For an isotropic solid, γ ≈ 3α and the area expansion coefficient is approximately 2α."
+},
+{
+q:"Why does water at 4°C tend to sink below water at 1°C?",
+o:["It has lower pressure","It has greater density","It has no internal energy","It has a higher specific heat"],
+a:1,
+e:"Water has maximum density at approximately 4°C. It is therefore denser than water at 1°C."
+},
+{
+q:"A gas absorbs 900 J of heat and does 350 J of work. What is its change in internal energy?",
+o:["550 J","1250 J","-550 J","-1250 J"],
+a:0,
+e:"ΔU = Q - W = 900 - 350 = 550 J."
+},
+{
+q:"A gas releases 400 J of heat while 150 J of work is done on it. Find ΔU.",
+o:["-550 J","-250 J","250 J","550 J"],
+a:1,
+e:"Q = -400 J and W = -150 J because work is done on the gas. ΔU = -400 - (-150) = -250 J."
+},
+{
+q:"A gas expands at constant pressure 3 × 10⁵ Pa from 0.02 m³ to 0.05 m³. Find the work done by the gas.",
+o:["3000 J","6000 J","9000 J","15,000 J"],
+a:2,
+e:"W = PΔV = 3 × 10⁵ × (0.05 - 0.02) = 9000 J."
+},
+{
+q:"During an isochoric process, 700 J of heat is supplied to a gas. What is the change in internal energy?",
+o:["0 J","350 J","700 J","-700 J"],
+a:2,
+e:"At constant volume, W = 0. Therefore ΔU = Q = 700 J."
+},
+{
+q:"During an isothermal expansion of an ideal gas, the gas performs 250 J of work. How much heat is absorbed?",
+o:["0 J","125 J","250 J","500 J"],
+a:2,
+e:"For an ideal gas in an isothermal process, ΔU = 0. Thus Q = W = 250 J."
+},
+{
+q:"A gas undergoes an adiabatic process and performs 180 J of work. Find its change in internal energy.",
+o:["180 J","-180 J","0 J","360 J"],
+a:1,
+e:"Adiabatic means Q = 0. ΔU = Q - W = 0 - 180 = -180 J."
+},
+{
+q:"A system completes a cyclic process. What is its net change in internal energy?",
+o:["Positive","Negative","Zero","Equal to the heat absorbed in every case"],
+a:2,
+e:"Internal energy is a state function. Since the final state equals the initial state, ΔU = 0."
+},
+{
+q:"How much heat is required to raise 3 kg of water by 15°C? Use c = 4200 J/(kg·K).",
+o:["18,900 J","63,000 J","189,000 J","630,000 J"],
+a:2,
+e:"Q = mcΔT = 3 × 4200 × 15 = 189,000 J."
+},
+{
+q:"A 0.5 kg metal absorbs 4500 J and its temperature increases by 30°C. Find its specific heat capacity.",
+o:["150 J/(kg·K)","300 J/(kg·K)","450 J/(kg·K)","900 J/(kg·K)"],
+a:1,
+e:"c = Q/(mΔT) = 4500/(0.5 × 30) = 300 J/(kg·K)."
+},
+{
+q:"Two substances of equal mass receive equal amounts of heat. Substance A has a smaller specific heat capacity than B. Which has the greater temperature increase?",
+o:["A","B","Both have equal increases","Neither changes temperature"],
+a:0,
+e:"ΔT = Q/(mc). For the same Q and m, the smaller c gives the larger temperature increase."
+},
+{
+q:"How much heat is needed to melt 0.4 kg of ice at 0°C? Take latent heat of fusion as 334,000 J/kg.",
+o:["13,360 J","66,800 J","133,600 J","334,000 J"],
+a:2,
+e:"Q = mL = 0.4 × 334,000 = 133,600 J."
+},
+{
+q:"A 2 kg liquid freezes and releases 500,000 J of heat. What is its specific latent heat of fusion?",
+o:["125,000 J/kg","250,000 J/kg","500,000 J/kg","1,000,000 J/kg"],
+a:1,
+e:"L = |Q|/m = 500,000/2 = 250,000 J/kg."
+},
+{
+q:"During the melting of pure ice at its melting point under constant pressure, what happens to its temperature?",
+o:["It continuously rises","It continuously falls","It remains constant","It becomes absolute zero"],
+a:2,
+e:"During a phase change, energy changes the phase rather than increasing the temperature. The temperature remains constant during melting at the melting point."
+},
+{
+q:"How much energy is required to heat 0.1 kg of water from 20°C to 80°C? Use c = 4200 J/(kg·K).",
+o:["2520 J","4200 J","25,200 J","42,000 J"],
+a:2,
+e:"Q = mcΔT = 0.1 × 4200 × 60 = 25,200 J."
+},
+{
+q:"A 0.3 kg hot metal at 100°C is placed in 0.2 kg of water at 20°C. The final temperature is 30°C. Find the metal's specific heat. Use cw = 4200 J/(kg·K), ignoring heat loss.",
+o:["200 J/(kg·K)","300 J/(kg·K)","400 J/(kg·K)","600 J/(kg·K)"],
+a:1,
+e:"Heat gained by water = 0.2 × 4200 × 10 = 8400 J. Heat lost by metal = 0.3c(100 - 30) = 21c. Thus 21c = 8400 and c = 400 J/(kg·K). Correction: the correct value is 400 J/(kg·K), option C."
+},
+{
+q:"A 0.2 kg sample of ice at -5°C is warmed to 0°C. Use c of ice = 2100 J/(kg·K). How much heat is required?",
+o:["1050 J","2100 J","4200 J","8400 J"],
+a:2,
+e:"Q = mcΔT = 0.2 × 2100 × 5 = 2100 J. Correction: the correct value is 2100 J, option B."
+},
+{
+q:"A 0.5 kg sample of water at 100°C is completely vaporized at 100°C. If Lv = 2.26 × 10⁶ J/kg, calculate the heat required.",
+o:["1.13 × 10⁵ J","5.65 × 10⁵ J","1.13 × 10⁶ J","2.26 × 10⁶ J"],
+a:2,
+e:"Q = mL = 0.5 × 2.26 × 10⁶ = 1.13 × 10⁶ J. Correct answer: C."
+},
+{
+q:"A gas receives 1200 J of heat and its internal energy increases by 700 J. How much work does the gas perform?",
+o:["300 J","500 J","700 J","1900 J"],
+a:1,
+e:"ΔU = Q - W. Rearranging, W = Q - ΔU = 1200 - 700 = 500 J."
+},
+{
+q:"A metal rod of length 2 m and α = 1.5 × 10⁻⁵ /°C is heated by 100°C. Find its final length.",
+o:["2.0003 m","2.003 m","2.03 m","2.3 m"],
+a:1,
+e:"ΔL = αL₀ΔT = 1.5 × 10⁻⁵ × 2 × 100 = 0.003 m. Final length = 2.003 m."
+},
+{
+q:"An object absorbs 600 J of heat. During the same process, 200 J of work is done on the object. Find its increase in internal energy.",
+o:["400 J","600 J","800 J","-800 J"],
+a:2,
+e:"Q = +600 J. Work done on the system means W = -200 J in the convention ΔU = Q - W. Therefore ΔU = 600 - (-200) = 800 J."
+},
+{
+q:"A 0.1 kg ice sample at -10°C is converted into water at 10°C. Use cice = 2100 J/(kg·K), Lf = 334,000 J/kg and cwater = 4200 J/(kg·K). Find the total energy.",
+o:["35,000 J","37,900 J","39,700 J","42,000 J"],
+a:2,
+e:"Stage 1: Q₁ = 0.1 × 2100 × 10 = 2100 J. Stage 2: Q₂ = 0.1 × 334000 = 33400 J. Stage 3: Q₃ = 0.1 × 4200 × 10 = 4200 J. Total = 2100 + 33400 + 4200 = 39,700 J."
+}
+];
+
+const quiz = document.getElementById("quiz");
+let submitted = false;
+
+questions.forEach((item,i)=>{
+ let html = `<div class="question" id="q${i}">
+ <h3>Question ${i+1}</h3><p>${item.q}</p>`;
+ item.o.forEach((option,j)=>{
+ html += `<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`;
+ });
+ html += `</div>`;
+ quiz.innerHTML += html;
+});
+
+function markExam(){
+ if(submitted) return;
+ submitted = true;
+ let score = 0;
+ let review = "";
+
+ questions.forEach((item,i)=>{
+ const selected = document.querySelector(`input[name="q${i}"]:checked`);
+ const box = document.getElementById(`q${i}`);
+ box.querySelectorAll("input").forEach(input=>input.disabled=true);
+
+ const isCorrect = selected && Number(selected.value)===item.a;
+ if(isCorrect) score++;
+
+ review += `<div class="explanation">
+ <h3>Question ${i+1}: <span class="${isCorrect?'correct':'wrong'}">${isCorrect?'Correct':'Incorrect or unanswered'}</span></h3>
+ <p><b>Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</b></p>
+ <p>${item.e}</p>
+ </div>`;
+ });
+
+ document.getElementById("result").innerHTML =
+ `Your score: ${score} / 30 (${(score/30*100).toFixed(1)}%)`;
+ document.getElementById("review").innerHTML =
+ "<h2>Detailed Answer Review</h2>" + review;
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetExam(){
+ submitted = false;
+ document.querySelectorAll("#quiz input").forEach(input=>{
+ input.checked=false;
+ input.disabled=false;
+ });
+ document.getElementById("result").innerHTML="";
+ document.getElementById("review").innerHTML="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

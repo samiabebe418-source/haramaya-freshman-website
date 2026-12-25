@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6 - Electromagnetism and Electronics</title>
+
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#263445;margin:0;line-height:1.7}
+header{background:#123b63;color:white;text-align:center;padding:30px 15px}
+.container{max-width:1000px;margin:25px auto;padding:20px}
+section{background:white;padding:22px;margin:20px 0;border-radius:10px;box-shadow:0 3px 8px #00000010}
+h2,h3{color:#123b63}
+h3{margin-top:25px}
+.formula{background:#eaf3ff;padding:12px;border-left:4px solid #1769aa;margin:12px 0;font-weight:bold}
+.example{background:#f0fdf4;padding:14px;border-left:4px solid #16834a;margin:12px 0}
+.note{background:#fff7df;padding:12px;border-left:4px solid #e5a000}
+button{background:#087a55;color:white;border:0;padding:12px 20px;border-radius:6px;cursor:pointer;font-size:16px;margin:8px 5px 8px 0}
+button:hover{background:#065f46}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+.question p{font-weight:bold}
+.option{display:block;margin:8px 0;font-weight:normal}
+#result{font-size:20px;font-weight:bold;margin-top:20px}
+.correct{color:green}
+.wrong{color:#c62828}
+.explanation{background:#f3f6fa;padding:10px;margin-top:8px;border-radius:5px}
+.back{color:#123b63;font-weight:bold;text-decoration:none}
+footer{background:#123b63;color:white;text-align:center;padding:18px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Chapter 6: Electromagnetism and Electronics</h1>
+<p>General Physics - Haramaya University</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="physics.html">← Back to Physics Chapters</a>
+
+<section>
+<h2>Learning Objectives</h2>
+<p>After studying this chapter, you should be able to:</p>
+<ul>
+<li>Explain electric charge and Coulomb's law.</li>
+<li>Understand electric fields and electric potential.</li>
+<li>Calculate current, resistance and voltage using Ohm's law.</li>
+<li>Understand series and parallel circuits.</li>
+<li>Apply Kirchhoff's rules.</li>
+<li>Explain magnetic fields and magnetic flux.</li>
+<li>Understand electromagnetic induction.</li>
+<li>Distinguish conductors, insulators and semiconductors.</li>
+<li>Explain diodes and transistors.</li>
+</ul>
+</section>
+
+<section>
+<h2>6.1 Electricity</h2>
+
+<h3>6.1.1 Properties of Electric Charge</h3>
+<p>Electric charge is a basic property of matter. It is carried by particles such as protons and electrons.</p>
+
+<ul>
+<li><b>Positive charge:</b> associated with protons.</li>
+<li><b>Negative charge:</b> associated with electrons.</li>
+<li><b>Neutral object:</b> has equal amounts of positive and negative charge.</li>
+</ul>
+
+<p>There are three important properties of electric charge:</p>
+<ol>
+<li><b>Attraction and repulsion:</b> unlike charges attract, while like charges repel.</li>
+<li><b>Conservation:</b> electric charge cannot be created or destroyed in an isolated system; it can be transferred.</li>
+<li><b>Quantization:</b> charge exists in multiples of the elementary charge.</li>
+</ol>
+
+<div class="formula">
+q = ne
+</div>
+<p>Where q is total charge, n is an integer and e = 1.6 × 10⁻¹⁹ C.</p>
+
+<p>The SI unit of electric charge is the coulomb (C).</p>
+
+<h3>6.1.2 Electric Force and Coulomb's Law</h3>
+<p>Coulomb's law describes the electric force between two stationary point charges.</p>
+
+<div class="formula">
+F = k |q₁q₂| / r²
+</div>
+
+<ul>
+<li>F = electric force in newtons (N)</li>
+<li>q₁ and q₂ = electric charges in coulombs (C)</li>
+<li>r = distance between the charges in metres (m)</li>
+<li>k = 9 × 10⁹ N m²/C² (approximately)</li>
+</ul>
+
+<p>The force is attractive for opposite charges and repulsive for similar charges.</p>
+
+<div class="example">
+<b>Worked Example 1</b>
+<p>Two charges of 2 μC and 3 μC are separated by 0.3 m. Find the magnitude of the electric force.</p>
+<p><b>Step 1:</b> Write the given values.</p>
+<p>q₁ = 2 × 10⁻⁶ C</p>
+<p>q₂ = 3 × 10⁻⁶ C</p>
+<p>r = 0.3 m</p>
+<p><b>Step 2:</b> Use Coulomb's law.</p>
+<p>F = k|q₁q₂|/r²</p>
+<p><b>Step 3:</b> Substitute.</p>
+<p>F = (9 × 10⁹)(2 × 10⁻⁶)(3 × 10⁻⁶)/(0.3)²</p>
+<p><b>Answer:</b> F = 0.6 N.</p>
+</div>
+
+<h3>6.1.3 Electric Field</h3>
+<p>An electric field is a region where an electric charge experiences an electric force.</p>
+
+<div class="formula">
+E = F/q
+</div>
+
+<p>For a point charge:</p>
+<div class="formula">
+E = k|Q|/r²
+</div>
+
+<p>The SI unit of electric field is N/C.</p>
+<ul>
+<li>Electric field direction is away from a positive charge.</li>
+<li>Electric field direction is toward a negative charge.</li>
+<li>Electric field lines never cross one another.</li>
+<li>Closer field lines represent a stronger electric field.</li>
+</ul>
+
+<div class="example">
+<b>Worked Example 2</b>
+<p>A charge of 2 × 10⁻⁶ C experiences a force of 0.04 N. Find the electric field.</p>
+<p>E = F/q</p>
+<p>E = 0.04/(2 × 10⁻⁶)</p>
+<p><b>Answer:</b> E = 20,000 N/C.</p>
+</div>
+
+<h3>6.1.4 Electric Potential</h3>
+<p>Electric potential is electric potential energy per unit charge. Potential difference is measured in volts (V).</p>
+
+<div class="formula">
+V = W/q
+</div>
+
+<p>Where W is work done in joules and q is charge in coulombs.</p>
+
+<div class="example">
+<b>Worked Example 3</b>
+<p>If 20 J of work is done to move a charge of 4 C, calculate the potential difference.</p>
+<p>V = W/q = 20/4</p>
+<p><b>Answer:</b> V = 5 V.</p>
+</div>
+
+<h2>6.2 Current, Resistance and Ohm's Law</h2>
+
+<h3>Electric Current</h3>
+<p>Electric current is the rate of flow of electric charge through a conductor.</p>
+
+<div class="formula">
+I = Q/t
+</div>
+
+<p>Its SI unit is the ampere (A).</p>
+
+<h3>Resistance</h3>
+<p>Resistance is the opposition offered by a material to the flow of electric current. Its unit is the ohm (Ω).</p>
+
+<h3>Ohm's Law</h3>
+<p>At constant physical conditions, the current through an ohmic conductor is proportional to the potential difference across it.</p>
+
+<div class="formula">
+V = IR
+</div>
+
+<p>Where V is voltage, I is current and R is resistance.</p>
+
+<div class="example">
+<b>Worked Example 4</b>
+<p>A resistor has a resistance of 5 Ω and a current of 2 A flows through it. Find the voltage.</p>
+<p>V = IR</p>
+<p>V = 2 × 5</p>
+<p><b>Answer:</b> V = 10 V.</p>
+</div>
+
+<h3>Resistivity</h3>
+<p>The resistance of a uniform wire depends on its length, cross-sectional area and material.</p>
+
+<div class="formula">
+R = ρL/A
+</div>
+
+<p>Where ρ is resistivity, L is length and A is cross-sectional area.</p>
+
+<h3>6.2.1 Series Combination of Resistors</h3>
+<p>Resistors are in series when they are connected one after another in a single path.</p>
+<ul>
+<li>The same current flows through each resistor.</li>
+<li>The total voltage is shared between the resistors.</li>
+<li>Total resistance is the sum of individual resistances.</li>
+</ul>
+
+<div class="formula">
+Rₜ = R₁ + R₂ + R₃ + ...
+</div>
+
+<div class="example">
+<b>Worked Example 5</b>
+<p>Three resistors of 2 Ω, 3 Ω and 5 Ω are connected in series.</p>
+<p>Rₜ = 2 + 3 + 5</p>
+<p><b>Answer:</b> Rₜ = 10 Ω.</p>
+</div>
+
+<h3>6.2.2 Parallel Combination of Resistors</h3>
+<p>Resistors are in parallel when they are connected across the same two points.</p>
+<ul>
+<li>The voltage across each resistor is the same.</li>
+<li>The total current is divided among the branches.</li>
+</ul>
+
+<div class="formula">
+1/Rₜ = 1/R₁ + 1/R₂ + 1/R₃ + ...
+</div>
+
+<div class="example">
+<b>Worked Example 6</b>
+<p>Two resistors of 6 Ω and 3 Ω are connected in parallel.</p>
+<p>1/Rₜ = 1/6 + 1/3</p>
+<p>1/Rₜ = 1/6 + 2/6 = 3/6</p>
+<p><b>Answer:</b> Rₜ = 2 Ω.</p>
+</div>
+
+<h3>Electric Power</h3>
+<p>Electric power is the rate at which electrical energy is transferred or used.</p>
+
+<div class="formula">
+P = VI
+</div>
+<div class="formula">
+P = I²R &nbsp;&nbsp; and &nbsp;&nbsp; P = V²/R
+</div>
+
+<p>The SI unit of power is the watt (W).</p>
+
+<h3>6.2.3 Electromotive Force (EMF)</h3>
+<p>Electromotive force is the energy supplied by a source per unit charge. Its unit is the volt.</p>
+<p>For a battery with internal resistance r supplying current I to an external resistance R:</p>
+
+<div class="formula">
+ε = I(R + r)
+</div>
+
+<p>Terminal voltage while the battery supplies current is:</p>
+<div class="formula">
+V = ε - Ir
+</div>
+
+<h3>6.2.4 Kirchhoff's Rules</h3>
+<p>Kirchhoff's rules help us analyze complicated electrical circuits.</p>
+
+<p><b>1. Junction Rule:</b> The total current entering a junction equals the total current leaving it.</p>
+
+<div class="formula">
+Σ I entering = Σ I leaving
+</div>
+
+<p><b>2. Loop Rule:</b> The algebraic sum of all potential differences around a closed loop is zero.</p>
+
+<div class="formula">
+Σ V = 0
+</div>
+
+<div class="example">
+<b>Worked Example 7</b>
+<p>A current of 5 A enters a junction. Two currents leave it. One is 2 A. Find the other current.</p>
+<p>Entering current = leaving currents</p>
+<p>5 = 2 + I</p>
+<p><b>Answer:</b> I = 3 A.</p>
+</div>
+
+<h2>6.3 Magnetism</h2>
+
+<h3>6.3.1 Magnetic Field</h3>
+<p>A magnetic field is a region where magnetic materials or moving electric charges experience magnetic effects.</p>
+
+<p>Magnets have two poles:</p>
+<ul>
+<li>North pole</li>
+<li>South pole</li>
+</ul>
+
+<p>Like poles repel and unlike poles attract.</p>
+
+<p>A moving charge in a magnetic field experiences a force:</p>
+
+<div class="formula">
+F = qvB sin θ
+</div>
+
+<p>Where q is charge, v is speed, B is magnetic field strength and θ is the angle between velocity and magnetic field.</p>
+
+<p>The SI unit of magnetic field is the tesla (T).</p>
+
+<h3>Magnetic Flux</h3>
+<p>Magnetic flux describes the magnetic field passing through a given area.</p>
+
+<div class="formula">
+Φ = BA cos θ
+</div>
+
+<p>Here θ is the angle between the magnetic field and the normal (perpendicular direction) to the surface. The SI unit is the weber (Wb).</p>
+
+<h3>6.3.2 Electromagnetic Induction</h3>
+<p>Electromagnetic induction is the production of an induced electromotive force when magnetic flux through a circuit changes.</p>
+
+<p><b>Faraday's Law:</b> The magnitude of induced EMF is proportional to the rate of change of magnetic flux.</p>
+
+<div class="formula">
+ε = -N(ΔΦ/Δt)
+</div>
+
+<p>N is the number of turns in the coil. The negative sign represents Lenz's law.</p>
+
+<p><b>Lenz's Law:</b> The induced current flows in a direction that opposes the change in magnetic flux that produces it.</p>
+
+<div class="example">
+<b>Worked Example 8</b>
+<p>A coil has 100 turns. The magnetic flux through each turn changes by 0.02 Wb in 0.5 seconds. Find the magnitude of the induced EMF.</p>
+<p>ε = N × ΔΦ/Δt</p>
+<p>ε = 100 × 0.02/0.5</p>
+<p><b>Answer:</b> ε = 4 V.</p>
+</div>
+
+<p>Applications include electric generators and transformers.</p>
+
+<h2>6.4 Electronics</h2>
+
+<h3>6.4.1 Conductors, Insulators and Semiconductors</h3>
+
+<p><b>Conductors:</b> Materials that allow electric current to flow easily. Examples include copper, silver and aluminium.</p>
+
+<p><b>Insulators:</b> Materials that strongly resist the flow of electric current. Examples include rubber, glass and plastic.</p>
+
+<p><b>Semiconductors:</b> Materials whose electrical conductivity lies between that of conductors and insulators. Examples include silicon and germanium.</p>
+
+<h3>Intrinsic and Extrinsic Semiconductors</h3>
+<ul>
+<li><b>Intrinsic semiconductor:</b> A pure semiconductor without intentionally added impurities.</li>
+<li><b>Extrinsic semiconductor:</b> A semiconductor whose conductivity is increased by adding impurities. This process is called doping.</li>
+<li><b>N-type:</b> Doping produces electrons as the majority charge carriers.</li>
+<li><b>P-type:</b> Doping produces holes as the majority charge carriers.</li>
+</ul>
+
+<h3>6.4.2 Diodes</h3>
+<p>A diode is a semiconductor device that mainly allows current to flow in one direction.</p>
+
+<ul>
+<li><b>Forward bias:</b> The diode conducts current readily when connected with the correct polarity.</li>
+<li><b>Reverse bias:</b> The diode normally allows only a very small leakage current.</li>
+</ul>
+
+<p>A rectifier uses diodes to convert alternating current (AC) into direct current (DC).</p>
+
+<h3>6.4.3 Transistors</h3>
+<p>A transistor is a semiconductor device used for switching and amplifying electrical signals.</p>
+
+<p>Two common bipolar junction transistor types are:</p>
+<ul>
+<li>NPN transistor</li>
+<li>PNP transistor</li>
+</ul>
+
+<p>Common applications include computers, radios, televisions and electronic control circuits.</p>
+
+<div class="note">
+<b>Important:</b> Understand the difference between a diode and a transistor. A diode mainly controls current direction, while a transistor can act as an electronic switch or amplifier.
+</div>
+</section>
+
+<section>
+<h2>Chapter 6: Formula Revision</h2>
+<table style="width:100%;border-collapse:collapse">
+<tr><th style="text-align:left;border-bottom:1px solid #ccc;padding:8px">Topic</th><th style="text-align:left;border-bottom:1px solid #ccc;padding:8px">Formula</th></tr>
+<tr><td>Quantized charge</td><td>q = ne</td></tr>
+<tr><td>Coulomb's law</td><td>F = k|q₁q₂|/r²</td></tr>
+<tr><td>Electric field</td><td>E = F/q</td></tr>
+<tr><td>Point charge field</td><td>E = k|Q|/r²</td></tr>
+<tr><td>Potential difference</td><td>V = W/q</td></tr>
+<tr><td>Current</td><td>I = Q/t</td></tr>
+<tr><td>Ohm's law</td><td>V = IR</td></tr>
+<tr><td>Wire resistance</td><td>R = ρL/A</td></tr>
+<tr><td>Series resistance</td><td>Rₜ = R₁ + R₂ + ...</td></tr>
+<tr><td>Parallel resistance</td><td>1/Rₜ = 1/R₁ + 1/R₂ + ...</td></tr>
+<tr><td>Electric power</td><td>P = VI</td></tr>
+<tr><td>Magnetic force</td><td>F = qvB sin θ</td></tr>
+<tr><td>Magnetic flux</td><td>Φ = BA cos θ</td></tr>
+<tr><td>Induced EMF</td><td>ε = -N(ΔΦ/Δt)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Chapter 6 Practice Examination</h2>
+<p><b>Instructions:</b> Answer all 30 questions. Select one answer for each question. Then click <b>Submit Answers</b> to see your score and explanations.</p>
+
+<form id="quiz"></form>
+
+<button type="button" onclick="markQuiz()">Submit Answers</button>
+<button type="button" onclick="resetQuiz()">Reset Examination</button>
+
+<div id="result"></div>
+<div id="review"></div>
+</section>
+
+<section>
+<h2>Chapter Summary</h2>
+<ul>
+<li>Electric charges can be positive or negative. Like charges repel and unlike charges attract.</li>
+<li>Coulomb's law calculates the electric force between point charges.</li>
+<li>An electric field is force per unit positive test charge.</li>
+<li>Ohm's law connects voltage, current and resistance.</li>
+<li>Resistors can be connected in series or parallel.</li>
+<li>Kirchhoff's rules are based on conservation of charge and energy.</li>
+<li>Magnetic fields exert forces on moving charges.</li>
+<li>Changing magnetic flux can induce an EMF according to Faraday's law.</li>
+<li>Semiconductors are important materials used to make diodes and transistors.</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<p>Haramaya University - Freshman Learning Website</p>
+</footer>
+
+<script>
+const questions = [
+{
+q:"What are the two types of electric charge?",
+o:["North and south","Positive and negative","Large and small","Strong and weak"],
+a:1,
+e:"Electric charges are positive and negative."
+},
+{
+q:"What happens when two similar electric charges are brought together?",
+o:["They attract","They repel","They disappear","They become neutral"],
+a:1,
+e:"Like charges repel each other."
+},
+{
+q:"What is the SI unit of electric charge?",
+o:["Ampere","Volt","Coulomb","Ohm"],
+a:2,
+e:"Electric charge is measured in coulombs (C)."
+},
+{
+q:"Which law describes the force between two stationary point charges?",
+o:["Newton's law","Ohm's law","Faraday's law","Coulomb's law"],
+a:3,
+e:"Coulomb's law describes the electrostatic force between point charges."
+},
+{
+q:"If the distance between two point charges is doubled, the force becomes:",
+o:["Twice as large","Four times as large","Half as large","One-quarter as large"],
+a:3,
+e:"Coulomb's force is inversely proportional to the square of distance."
+},
+{
+q:"Electric field strength is defined as:",
+o:["Force per unit charge","Charge per unit time","Work per unit time","Energy per unit mass"],
+a:0,
+e:"Electric field E = F/q."
+},
+{
+q:"The direction of the electric field is defined by the force on:",
+o:["A negative charge","A positive test charge","A neutron","A magnet"],
+a:1,
+e:"Electric field direction is the direction of force on a positive test charge."
+},
+{
+q:"Electric field lines around a positive point charge point:",
+o:["Inward","Outward","Sideways only","In circles"],
+a:1,
+e:"Field lines point away from positive charges."
+},
+{
+q:"The SI unit of potential difference is:",
+o:["Coulomb","Ampere","Volt","Tesla"],
+a:2,
+e:"Potential difference is measured in volts."
+},
+{
+q:"Electric current is the rate of flow of:",
+o:["Mass","Electric charge","Temperature","Magnetic flux"],
+a:1,
+e:"Current is charge flowing per unit time."
+},
+{
+q:"Which formula represents Ohm's law?",
+o:["V = IR","F = ma","P = mgh","Q = mcΔT"],
+a:0,
+e:"Ohm's law is V = IR."
+},
+{
+q:"A 4 Ω resistor carries a current of 3 A. What is its voltage?",
+o:["7 V","12 V","1.33 V","24 V"],
+a:1,
+e:"V = IR = 4 × 3 = 12 V."
+},
+{
+q:"What is the SI unit of resistance?",
+o:["Watt","Tesla","Ohm","Weber"],
+a:2,
+e:"Resistance is measured in ohms (Ω)."
+},
+{
+q:"In a series circuit, which quantity is the same through every resistor?",
+o:["Voltage","Current","Resistance","Power"],
+a:1,
+e:"The same current flows through all components in series."
+},
+{
+q:"Two resistors of 4 Ω and 6 Ω are in series. Their equivalent resistance is:",
+o:["2 Ω","10 Ω","24 Ω","1.5 Ω"],
+a:1,
+e:"Series resistance = 4 + 6 = 10 Ω."
+},
+{
+q:"In a parallel circuit, which quantity is the same across every branch?",
+o:["Current","Resistance","Voltage","Power"],
+a:2,
+e:"Every parallel branch has the same potential difference."
+},
+{
+q:"Two resistors of 6 Ω and 3 Ω are connected in parallel. Their equivalent resistance is:",
+o:["9 Ω","3 Ω","2 Ω","18 Ω"],
+a:2,
+e:"1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω."
+},
+{
+q:"Which formula calculates electrical power?",
+o:["P = VI","P = V/I","P = I/V","P = Q/t"],
+a:0,
+e:"Electrical power P = VI."
+},
+{
+q:"Kirchhoff's junction rule is based on conservation of:",
+o:["Energy","Charge","Mass","Temperature"],
+a:1,
+e:"The total current entering a junction equals the total current leaving."
+},
+{
+q:"Kirchhoff's loop rule is based on conservation of:",
+o:["Energy","Charge only","Mass","Magnetic poles"],
+a:0,
+e:"The algebraic sum of potential changes around a closed loop is zero."
+},
+{
+q:"A magnet has which two poles?",
+o:["Positive and negative","East and west","North and south","Top and bottom"],
+a:2,
+e:"A magnet has north and south poles."
+},
+{
+q:"The SI unit of magnetic field strength is:",
+o:["Weber","Tesla","Volt","Coulomb"],
+a:1,
+e:"Magnetic field strength is measured in tesla (T)."
+},
+{
+q:"Magnetic flux through a flat surface in a uniform field is:",
+o:["Φ = BA cos θ","Φ = IR","Φ = q/t","Φ = F/q"],
+a:0,
+e:"Magnetic flux is Φ = BA cos θ, where θ is measured from the surface normal."
+},
+{
+q:"Electromagnetic induction occurs when:",
+o:["A resistor becomes hot","Magnetic flux changes","A charge becomes neutral","A magnet is stationary with no flux change"],
+a:1,
+e:"A changing magnetic flux induces an EMF."
+},
+{
+q:"Which law states that induced EMF is proportional to the rate of change of magnetic flux?",
+o:["Coulomb's law","Newton's law","Faraday's law","Ohm's law"],
+a:2,
+e:"Faraday's law describes the magnitude of induced EMF."
+},
+{
+q:"Lenz's law says that induced current opposes:",
+o:["The change that produces it","All electric charges","Gravity","The resistance of a wire"],
+a:0,
+e:"The induced current opposes the change in magnetic flux producing it."
+},
+{
+q:"Which of the following is a good electrical conductor?",
+o:["Rubber","Glass","Copper","Plastic"],
+a:2,
+e:"Copper allows electric current to flow easily."
+},
+{
+q:"Which of these is a semiconductor?",
+o:["Silicon","Wood","Rubber","Glass"],
+a:0,
+e:"Silicon is a commonly used semiconductor."
+},
+{
+q:"A diode mainly allows current to flow:",
+o:["Equally in both directions","In one direction","Only through air","Without a voltage"],
+a:1,
+e:"A diode conducts readily in forward bias and poorly in reverse bias."
+},
+{
+q:"A transistor can be used as:",
+o:["An amplifier and switch","A permanent magnet only","An insulator only","A battery"],
+a:0,
+e:"Transistors are commonly used for switching and signal amplification."
+}
+];
+
+function showQuestions(){
+const quiz = document.getElementById("quiz");
+quiz.innerHTML = "";
+
+questions.forEach((q,i)=>{
+const div = document.createElement("div");
+div.className = "question";
+
+let html = `<p>${i+1}. ${q.q}</p>`;
+
+q.o.forEach((option,j)=>{
+html += `
+<label class="option">
+<input type="radio" name="q${i}" value="${j}">
+${String.fromCharCode(65+j)}. ${option}
+</label>`;
+});
+
+div.innerHTML = html;
+quiz.appendChild(div);
+});
+}
+
+function markQuiz(){
+let score = 0;
+let unanswered = [];
+
+questions.forEach((q,i)=>{
+const selected = document.querySelector(`input[name="q${i}"]:checked`);
+if(!selected) unanswered.push(i+1);
+});
+
+if(unanswered.length > 0){
+document.getElementById("result").innerHTML =
+`Please answer all questions. You have not answered: ${unanswered.join(", ")}.`;
+document.getElementById("review").innerHTML = "";
+return;
+}
+
+let review = "";
+
+questions.forEach((q,i)=>{
+const selected = Number(document.querySelector(`input[name="q${i}"]:checked`).value);
+const correct = selected === q.a;
+
+if(correct) score++;
+
+review += `
+<div class="question">
+<p>${i+1}. ${q.q}</p>
+<p class="${correct ? "correct" : "wrong"}">
+${correct ? "Correct!" : "Incorrect."}
+</p>
+<p>Your answer: ${q.o[selected]}</p>
+<p>Correct answer: <b>${q.o[q.a]}</b></p>
+<div class="explanation">${q.e}</div>
+</div>`;
+});
+
+const percentage = Math.round(score/questions.length*100);
+
+document.getElementById("result").innerHTML =
+`Your Score: ${score} / 30 (${percentage}%)`;
+
+document.getElementById("review").innerHTML =
+`<h3>Answer Review and Explanations</h3>${review}`;
+
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetQuiz(){
+document.getElementById("quiz").reset();
+document.getElementById("result").innerHTML = "";
+document.getElementById("review").innerHTML = "";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+showQuestions();
+</script>
+
+</body>
+</html>

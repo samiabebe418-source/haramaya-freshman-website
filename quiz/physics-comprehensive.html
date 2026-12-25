@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Comprehensive Exam - Haramaya University</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#123b63;color:white;text-align:center;padding:25px 15px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.info,.question,.result{background:white;padding:22px;margin-bottom:18px;border-radius:10px;box-shadow:0 3px 9px #0001}
+.info{border-left:5px solid #087f5b}
+.question h3{color:#123b63;line-height:1.5}
+.option{display:block;padding:12px;margin:9px 0;background:#f1f5f9;border-radius:7px;cursor:pointer}
+.option:hover{background:#e0e7ff}
+.option input{margin-right:10px}
+.correct{background:#dcfce7;border:1px solid #16a34a}
+.incorrect{background:#fee2e2;border:1px solid #dc2626}
+.explanation{display:none;margin-top:12px;padding:12px;background:#eff6ff;border-left:4px solid #2563eb;line-height:1.6}
+button,.back{display:inline-block;border:none;padding:13px 22px;border-radius:7px;background:#087f5b;color:white;font-size:16px;cursor:pointer;text-decoration:none;margin:8px 5px 8px 0}
+button:hover,.back:hover{background:#065f46}
+.reset{background:#dc2626}
+.reset:hover{background:#991b1b}
+.progress-box{background:#dbeafe;height:12px;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{background:#087f5b;width:0%;height:100%;transition:width .3s}
+.result{display:none;text-align:center;border-top:5px solid #087f5b}
+.result h2{color:#087f5b}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:600px){.container{padding:10px}.question,.info{padding:15px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Haramaya University</h1>
+<h2>General Physics - Comprehensive Examination</h2>
+<p>Chapters 1–7 | Full Course Assessment</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+<h3>Examination Instructions</h3>
+<p><b>Total questions:</b> 50</p>
+<p><b>Total marks:</b> 50</p>
+<p><b>Question type:</b> Multiple Choice</p>
+<p><b>Coverage:</b> All seven Physics chapters</p>
+<p>Choose one answer for each question. Submit your examination to receive your score, correct answers and explanations.</p>
+<p id="answered">Answered: 0 / 50</p>
+<div class="progress-box">
+<div class="progress" id="progress"></div>
+</div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="info">
+<button onclick="submitExam()">Submit Examination</button>
+<button class="reset" onclick="resetExam()">Reset Exam</button>
+<a class="back" href="../subjects/physics.html">Back to Physics</a>
+</div>
+
+<div class="result" id="result">
+<h2>Comprehensive Exam Result</h2>
+<h1 id="score"></h1>
+<p id="percentage"></p>
+<h3 id="grade"></h3>
+<p id="message"></p>
+</div>
+
+</div>
+
+<footer>
+Haramaya University | Freshman Learning Website
+</footer>
+
+<script>
+
+const questions = [
+
+/* CHAPTER 1: PRELIMINARIES */
+
+{
+q:"1. Which of the following is a derived SI quantity?",
+o:["Length","Mass","Time","Force"],
+a:3,
+e:"Force is derived from Newton's second law, F = ma. Its SI unit is kg m/s²."
+},
+
+{
+q:"2. The dimensions of pressure are:",
+o:["MLT⁻²","ML⁻¹T⁻²","ML²T⁻²","M⁻¹LT⁻²"],
+a:1,
+e:"Pressure = Force/Area. Dimensions = (MLT⁻²)/L² = ML⁻¹T⁻²."
+},
+
+{
+q:"3. Two vectors have magnitudes 5 N and 12 N and are perpendicular. What is the magnitude of their resultant?",
+o:["7 N","13 N","17 N","60 N"],
+a:1,
+e:"R = √(5² + 12²) = √169 = 13 N."
+},
+
+{
+q:"4. A measured quantity is written as (50.0 ± 0.5) cm. What is its percentage uncertainty?",
+o:["0.1%","0.5%","1%","5%"],
+a:2,
+e:"Percentage uncertainty = (0.5/50.0) × 100 = 1%."
+},
+
+{
+q:"5. A student calculates the area of a rectangle using length 4.0 cm and width 3.0 cm. If each measurement has a 2% uncertainty, what is the approximate percentage uncertainty in the area?",
+o:["2%","4%","6%","8%"],
+a:1,
+e:"For multiplication, percentage uncertainties add: 2% + 2% = 4%."
+},
+
+{
+q:"6. A vector has components Ax = 8 m and Ay = 6 m. What angle does it make with the positive x-axis?",
+o:["30°","36.9°","45°","53.1°"],
+a:3,
+e:"tan θ = Ay/Ax = 6/8 = 0.75. Therefore θ ≈ 36.9°. The correct answer is B."
+},
+
+/* CHAPTER 2: KINEMATICS AND DYNAMICS */
+
+{
+q:"7. A car increases its velocity uniformly from 10 m/s to 30 m/s in 5 seconds. What distance does it travel?",
+o:["50 m","75 m","100 m","150 m"],
+a:2,
+e:"Average velocity = (10 + 30)/2 = 20 m/s. Distance = 20 × 5 = 100 m."
+},
+
+{
+q:"8. A particle moves with initial velocity 5 m/s and acceleration 3 m/s². What is its velocity after 4 seconds?",
+o:["12 m/s","15 m/s","17 m/s","20 m/s"],
+a:2,
+e:"v = u + at = 5 + (3 × 4) = 17 m/s."
+},
+
+{
+q:"9. A stone is dropped from rest from a height of 80 m. Taking g = 10 m/s², how long does it take to reach the ground?",
+o:["2 s","4 s","6 s","8 s"],
+a:1,
+e:"s = ½gt². Thus 80 = 5t², t² = 16 and t = 4 s."
+},
+
+{
+q:"10. A projectile is launched at 20 m/s at 30° above the horizontal. Taking g = 10 m/s², what is its maximum height?",
+o:["5 m","10 m","15 m","20 m"],
+a:1,
+e:"H = u²sin²θ/(2g) = 400(0.5)²/20 = 5 m. The correct answer is A."
+},
+
+{
+q:"11. A 10 kg object experiences a net force of 40 N. What is its acceleration?",
+o:["2 m/s²","4 m/s²","10 m/s²","400 m/s²"],
+a:1,
+e:"Newton's second law: a = F/m = 40/10 = 4 m/s²."
+},
+
+{
+q:"12. A 5 kg block is pulled with a horizontal force of 30 N. Friction opposes motion with 10 N. What is its acceleration?",
+o:["2 m/s²","4 m/s²","6 m/s²","8 m/s²"],
+a:1,
+e:"Net force = 30 − 10 = 20 N. Acceleration = 20/5 = 4 m/s²."
+},
+
+{
+q:"13. A 60 kg person is in an elevator accelerating downward at 2 m/s². Taking g = 10 m/s², what is the apparent weight?",
+o:["120 N","360 N","480 N","600 N"],
+a:2,
+e:"For downward acceleration, N = m(g − a) = 60(10 − 2) = 480 N."
+},
+
+{
+q:"14. A 2 kg object moving at 8 m/s collides with a stationary 6 kg object. They stick together. Find their final velocity.",
+o:["1 m/s","2 m/s","4 m/s","8 m/s"],
+a:1,
+e:"Conservation of momentum: (2 × 8) + (6 × 0) = (2 + 6)v. Thus v = 16/8 = 2 m/s."
+},
+
+{
+q:"15. A 4 kg body moves at 5 m/s in a circle of radius 2 m. What is its centripetal force?",
+o:["20 N","40 N","50 N","100 N"],
+a:2,
+e:"Fc = mv²/r = 4 × 25/2 = 50 N."
+},
+
+{
+q:"16. A 3 kg object is lifted vertically through 4 m. Taking g = 10 m/s², what is the increase in potential energy?",
+o:["12 J","30 J","60 J","120 J"],
+a:3,
+e:"ΔU = mgh = 3 × 10 × 4 = 120 J."
+},
+
+/* CHAPTER 3: FLUID MECHANICS */
+
+{
+q:"17. A liquid has density 900 kg/m³. Find the gauge pressure at a depth of 4 m. Take g = 10 m/s².",
+o:["3,600 Pa","9,000 Pa","36,000 Pa","90,000 Pa"],
+a:2,
+e:"P = ρgh = 900 × 10 × 4 = 36,000 Pa."
+},
+
+{
+q:"18. An object weighs 150 N in air and 90 N when submerged in water. What is the buoyant force?",
+o:["40 N","60 N","90 N","240 N"],
+a:1,
+e:"Buoyant force = weight in air − apparent weight = 150 − 90 = 60 N."
+},
+
+{
+q:"19. A floating object has 40% of its volume above the water surface. What is the ratio of its density to water density?",
+o:["0.4","0.5","0.6","1.4"],
+a:2,
+e:"The submerged fraction is 60%. Density ratio = submerged fraction = 0.6."
+},
+
+{
+q:"20. Water flows through a pipe with cross-sectional area 8 cm² at 2 m/s. It enters a section with area 4 cm². Find the new speed.",
+o:["1 m/s","2 m/s","4 m/s","8 m/s"],
+a:2,
+e:"A1v1 = A2v2. v2 = (8 × 2)/4 = 4 m/s."
+},
+
+{
+q:"21. In a horizontal pipe, water speed increases from 2 m/s to 6 m/s. What is the pressure decrease? Density of water = 1000 kg/m³.",
+o:["8,000 Pa","12,000 Pa","16,000 Pa","20,000 Pa"],
+a:2,
+e:"P1 − P2 = ½ρ(v2² − v1²) = 500(36 − 4) = 16,000 Pa."
+},
+
+/* CHAPTER 4: HEAT AND THERMODYNAMICS */
+
+{
+q:"22. Convert 27°C into Kelvin.",
+o:["246 K","273 K","300 K","310 K"],
+a:2,
+e:"T(K) = T(°C) + 273 = 27 + 273 = 300 K."
+},
+
+{
+q:"23. How much heat is required to raise 3 kg of water from 20°C to 50°C? Take c = 4200 J/kg°C.",
+o:["126,000 J","252,000 J","378,000 J","420,000 J"],
+a:2,
+e:"Q = mcΔT = 3 × 4200 × 30 = 378,000 J."
+},
+
+{
+q:"24. A 0.5 kg substance absorbs 100,000 J of heat while melting at constant temperature. What is its specific latent heat of fusion?",
+o:["50,000 J/kg","100,000 J/kg","200,000 J/kg","500,000 J/kg"],
+a:2,
+e:"L = Q/m = 100,000/0.5 = 200,000 J/kg."
+},
+
+{
+q:"25. A gas absorbs 800 J of heat and performs 300 J of work. What is the change in internal energy?",
+o:["−1100 J","−500 J","500 J","1100 J"],
+a:2,
+e:"First law: ΔU = Q − W = 800 − 300 = 500 J."
+},
+
+{
+q:"26. An ideal gas expands isothermally. Which quantity remains constant?",
+o:["Pressure","Volume","Temperature","Density"],
+a:2,
+e:"An isothermal process occurs at constant temperature. Pressure and volume may change."
+},
+
+{
+q:"27. A Carnot engine operates between 600 K and 300 K. What is its maximum theoretical efficiency?",
+o:["25%","40%","50%","75%"],
+a:2,
+e:"η = 1 − Tc/Th = 1 − 300/600 = 0.5 = 50%."
+},
+
+/* CHAPTER 5: OSCILLATIONS, WAVES AND OPTICS */
+
+{
+q:"28. A simple harmonic oscillator has angular frequency 4 rad/s. What is its period?",
+o:["π/4 s","π/2 s","2π s","4π s"],
+a:1,
+e:"T = 2π/ω = 2π/4 = π/2 seconds."
+},
+
+{
+q:"29. A wave has frequency 50 Hz and wavelength 4 m. Find its speed.",
+o:["12.5 m/s","46 m/s","100 m/s","200 m/s"],
+a:3,
+e:"v = fλ = 50 × 4 = 200 m/s."
+},
+
+{
+q:"30. A sound wave travels at 340 m/s and has a frequency of 680 Hz. What is its wavelength?",
+o:["0.25 m","0.5 m","1 m","2 m"],
+a:1,
+e:"λ = v/f = 340/680 = 0.5 m."
+},
+
+{
+q:"31. A converging lens has focal length 20 cm. An object is placed 30 cm from it. Where is the image formed?",
+o:["12 cm","30 cm","60 cm","90 cm"],
+a:2,
+e:"1/f = 1/u + 1/v. 1/v = 1/20 − 1/30 = 1/60. Therefore v = 60 cm."
+},
+
+{
+q:"32. An object is placed beyond 2F of a convex lens. What is the nature of its image?",
+o:["Virtual, upright and enlarged","Real, inverted and diminished","Real, upright and enlarged","Virtual, inverted and diminished"],
+a:1,
+e:"For an object beyond 2F, a convex lens forms a real, inverted and diminished image between F and 2F."
+},
+
+{
+q:"33. Two identical waves meet exactly out of phase. What happens at the point of overlap?",
+o:["Constructive interference","Destructive interference","Refraction","Diffraction"],
+a:1,
+e:"Waves exactly 180° out of phase undergo destructive interference. For equal amplitudes, they cancel at that point."
+},
+
+/* CHAPTER 6: ELECTROMAGNETISM AND ELECTRONICS */
+
+{
+q:"34. Two charges of 3 μC and 2 μC are separated by 0.3 m in vacuum. Find the electrostatic force. Take k = 9 × 10⁹ N m²/C².",
+o:["0.2 N","0.4 N","0.6 N","0.9 N"],
+a:2,
+e:"F = kq1q2/r² = (9 × 10⁹)(3 × 10⁻⁶)(2 × 10⁻⁶)/(0.3)² = 0.6 N."
+},
+
+{
+q:"35. An electric field of 500 N/C acts on a charge of 4 μC. Find the force.",
+o:["0.0002 N","0.002 N","0.02 N","2 N"],
+a:1,
+e:"F = qE = (4 × 10⁻⁶)(500) = 0.002 N."
+},
+
+{
+q:"36. A 24 V source is connected to a 6 Ω resistor. What is the current?",
+o:["2 A","3 A","4 A","6 A"],
+a:2,
+e:"I = V/R = 24/6 = 4 A."
+},
+
+{
+q:"37. Three resistors of 2 Ω, 3 Ω and 5 Ω are connected in series. What is the equivalent resistance?",
+o:["1 Ω","5 Ω","10 Ω","30 Ω"],
+a:2,
+e:"For series resistors, Rtotal = 2 + 3 + 5 = 10 Ω."
+},
+
+{
+q:"38. Two resistors of 4 Ω and 12 Ω are connected in parallel. What is the equivalent resistance?",
+o:["2 Ω","3 Ω","4 Ω","16 Ω"],
+a:1,
+e:"1/R = 1/4 + 1/12 = 4/12 = 1/3. Therefore R = 3 Ω."
+},
+
+{
+q:"39. A 5 Ω resistor carries a current of 3 A for 10 seconds. How much electrical energy is converted into heat?",
+o:["45 J","150 J","300 J","450 J"],
+a:3,
+e:"E = I²Rt = 3² × 5 × 10 = 450 J."
+},
+
+{
+q:"40. A 0.4 m wire carries 5 A perpendicular to a magnetic field of 0.3 T. Find the magnetic force.",
+o:["0.06 N","0.3 N","0.6 N","6 N"],
+a:2,
+e:"F = BIL = 0.3 × 5 × 0.4 = 0.6 N."
+},
+
+{
+q:"41. A transformer has 1000 primary turns and 200 secondary turns. If the primary voltage is 240 V, find the secondary voltage.",
+o:["24 V","48 V","120 V","480 V"],
+a:1,
+e:"Vs/Vp = Ns/Np. Vs = 240 × 200/1000 = 48 V."
+},
+
+{
+q:"42. Which statement about electromagnetic induction is correct?",
+o:["It requires a stationary magnetic flux","It occurs when magnetic flux linked with a circuit changes","It only occurs in insulating materials","It violates conservation of energy"],
+a:1,
+e:"Faraday's law states that a changing magnetic flux induces an electromotive force."
+},
+
+{
+q:"43. A diode is forward biased. What happens under normal operating conditions?",
+o:["It blocks all current","It allows current to flow readily","It becomes an ideal battery","It produces a magnetic field without current"],
+a:1,
+e:"A forward-biased diode conducts when its applied voltage is sufficient to overcome its forward voltage drop."
+},
+
+/* CHAPTER 7: CROSS-CUTTING APPLICATIONS */
+
+{
+q:"44. Which radiation is commonly used in medical X-ray imaging?",
+o:["Alpha particles","Beta particles","X-rays","Sound waves"],
+a:2,
+e:"X-rays can pass through soft tissue and are absorbed differently by denser structures, allowing medical images to be produced."
+},
+
+{
+q:"45. A radioactive sample has an initial mass of 160 g. Its half-life is 5 years. How much remains after 15 years?",
+o:["10 g","20 g","40 g","80 g"],
+a:1,
+e:"15 years is three half-lives. Remaining mass = 160 × (1/2)³ = 20 g."
+},
+
+{
+q:"46. Which instrument is most suitable for measuring temperature without direct contact?",
+o:["Thermometer containing liquid","Infrared thermometer","Ammeter","Barometer"],
+a:1,
+e:"An infrared thermometer detects thermal radiation emitted by an object and estimates its temperature without touching it."
+},
+
+{
+q:"47. Which physical principle is most important in the operation of a hydraulic irrigation system?",
+o:["Pascal's principle","Archimedes' principle only","Ohm's law","The photoelectric effect"],
+a:0,
+e:"Pascal's principle describes how pressure applied to an enclosed fluid is transmitted throughout the fluid. It is used in hydraulic systems."
+},
+
+{
+q:"48. A solar panel receives 1000 W of solar energy and produces 180 W of electrical power. What is its efficiency?",
+o:["12%","18%","20%","82%"],
+a:1,
+e:"Efficiency = (180/1000) × 100 = 18%."
+},
+
+{
+q:"49. Which physical technique can be used to estimate the age of ancient organic archaeological remains?",
+o:["Ultrasound imaging","Carbon-14 dating","Electrical resistance measurement","Ordinary thermometry"],
+a:1,
+e:"Carbon-14 dating estimates the age of once-living materials by measuring the remaining radioactive carbon-14."
+},
+
+{
+q:"50. A medical radiation source is used in a treatment facility. Which practice is most appropriate for reducing unnecessary radiation exposure?",
+o:["Increase exposure time","Move closer to the source","Use suitable shielding and minimize exposure time","Remove all protective equipment"],
+a:2,
+e:"Radiation protection commonly follows the principles of minimizing exposure time, maximizing distance and using appropriate shielding."
+}
+
+];
+
+let submitted = false;
+
+function renderQuiz() {
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        let html = `
+        <div class="question" id="question${index}">
+            <h3>${q.q}</h3>`;
+
+        q.o.forEach((option, i) => {
+            html += `
+            <label class="option" id="option${index}_${i}">
+                <input type="radio" name="q${index}"
+                value="${i}" onchange="updateProgress()">
+                ${String.fromCharCode(65+i)}. ${option}
+            </label>`;
+        });
+
+        html += `
+            <div class="explanation" id="explanation${index}">
+                <b>Explanation:</b> ${q.e}
+            </div>
+        </div>`;
+
+        quiz.innerHTML += html;
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((q, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("answered").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) return;
+
+    let answered = 0;
+    let score = 0;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (selected) {
+            answered++;
+            if (Number(selected.value) === q.a) score++;
+        }
+    });
+
+    if (answered < questions.length) {
+        if (!confirm(
+            `You answered ${answered} of ${questions.length} questions. Submit anyway?`
+        )) return;
+    }
+
+    submitted = true;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        q.o.forEach((option, i) => {
+            const label = document.getElementById(`option${index}_${i}`);
+            label.querySelector("input").disabled = true;
+
+            if (i === q.a) {
+                label.classList.add("correct");
+            }
+
+            if (selected && Number(selected.value) === i && i !== q.a) {
+                label.classList.add("incorrect");
+            }
+        });
+
+        document.getElementById(`explanation${index}`).style.display = "block";
+    });
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    let grade, message;
+
+    if (percentage >= 90) {
+        grade = "Excellent";
+        message = "Outstanding! You have mastered most of the course.";
+    } else if (percentage >= 80) {
+        grade = "Very Good";
+        message = "You have a strong understanding of Physics.";
+    } else if (percentage >= 70) {
+        grade = "Good";
+        message = "Good performance. Keep practicing.";
+    } else if (percentage >= 50) {
+        grade = "Pass";
+        message = "You passed. Review the questions you missed.";
+    } else {
+        grade = "Needs Improvement";
+        message = "Review your course notes and explanations, then try again.";
+    }
+
+    document.getElementById("grade").textContent = `Grade: ${grade}`;
+    document.getElementById("message").textContent = message;
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function resetExam() {
+    if (!confirm("Are you sure you want to reset the examination?")) return;
+
+    submitted = false;
+    document.getElementById("result").style.display = "none";
+
+    renderQuiz();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+renderQuiz();
+
+</script>
+
+</body>
+</html>

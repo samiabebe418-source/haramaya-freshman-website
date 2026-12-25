@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Mid Exam | Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6f3;
+    color: #26352c;
+    line-height: 1.6;
+}
+
+header {
+    background: #075b35;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin-bottom: 7px;
+}
+
+header p {
+    color: #e0eee5;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.exam-info {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.exam-info h2 {
+    color: #075b35;
+    margin-bottom: 10px;
+}
+
+.progress-container {
+    background: #dce7df;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-bar {
+    background: #159957;
+    width: 0%;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.question {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border-left: 5px solid #087443;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.question h3 {
+    color: #075b35;
+    margin-bottom: 15px;
+}
+
+.option {
+    display: block;
+    padding: 10px 12px;
+    margin: 9px 0;
+    background: #f3f7f4;
+    border: 1px solid #dce7df;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #e4f2e9;
+}
+
+.option input {
+    margin-right: 9px;
+}
+
+.correct {
+    background: #d9f5e2 !important;
+    border-color: #159957 !important;
+}
+
+.incorrect {
+    background: #ffe0e0 !important;
+    border-color: #d33 !important;
+}
+
+.explanation {
+    display: none;
+    background: #edf7f0;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #159957;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.submit-btn {
+    background: #087443;
+    color: white;
+}
+
+.reset-btn {
+    background: #dce7df;
+    color: #26352c;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+#result {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+#result h2 {
+    color: #075b35;
+    margin-bottom: 10px;
+}
+
+.score {
+    font-size: 30px;
+    font-weight: bold;
+    color: #087443;
+    margin: 10px;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 10px 0 25px;
+    color: #075b35;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    background: #075b35;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .question {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HARAMAYA UNIVERSITY</h1>
+    <p>Mathematics - Mid Examination</p>
+    <p>Chapters 1 and 2 | 30 Challenging Questions</p>
+</header>
+
+<div class="container">
+
+<a href="mathematics.html" class="back-link">← Back to Mathematics Exams</a>
+
+<div class="exam-info">
+    <h2>Mid Exam Instructions</h2>
+    <p><strong>Subject:</strong> Mathematics</p>
+    <p><strong>Chapters:</strong> Chapter 1 and Chapter 2</p>
+    <p><strong>Total Questions:</strong> 30</p>
+    <p><strong>Total Marks:</strong> 30</p>
+    <p><strong>Instructions:</strong> Select one answer for every question. Submit your answers to see your score and explanations.</p>
+
+    <p id="progressText">Answered: 0 / 30</p>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="buttons">
+    <button class="submit-btn" onclick="submitExam()">Submit Exam</button>
+    <button class="reset-btn" onclick="resetExam()">Reset Exam</button>
+</div>
+
+<div id="result">
+    <h2>Examination Result</h2>
+    <div class="score" id="score"></div>
+    <p id="percentage"></p>
+    <p id="feedback"></p>
+</div>
+
+<a href="mathematics.html" class="back-link">← Return to Mathematics</a>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>Mathematics Mid Examination</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+q: "If p is false and q is true, what is the truth value of (p → q) ↔ (¬q → ¬p)?",
+options: ["True", "False", "Both true and false", "Cannot be determined"],
+answer: 0,
+explanation: "p → q is true because a false proposition implies any proposition. ¬q → ¬p is also true because false implies true. Therefore, the biconditional is true."
+},
+
+{
+q: "Which expression is logically equivalent to ¬(p ∧ (q ∨ r))?",
+options: [
+"¬p ∧ (¬q ∨ ¬r)",
+"¬p ∨ (¬q ∧ ¬r)",
+"p ∨ (q ∧ r)",
+"¬p ∨ ¬q ∨ ¬r"
+],
+answer: 1,
+explanation: "By De Morgan's laws: ¬(p ∧ (q ∨ r)) = ¬p ∨ ¬(q ∨ r) = ¬p ∨ (¬q ∧ ¬r)."
+},
+
+{
+q: "Which of the following propositions is always true?",
+options: [
+"(p ∧ q) → p",
+"p → (p ∧ q)",
+"p ∧ ¬p",
+"p ↔ ¬p"
+],
+answer: 0,
+explanation: "If p ∧ q is true, p must be true. Therefore, (p ∧ q) → p is a tautology."
+},
+
+{
+q: "The negation of 'Every student passed the examination' is:",
+options: [
+"Every student failed",
+"No student passed",
+"At least one student did not pass",
+"At least one student passed"
+],
+answer: 2,
+explanation: "The negation of ∀x P(x) is ∃x ¬P(x). Therefore, at least one student did not pass."
+},
+
+{
+q: "If p → q and q → r are both true, which conclusion must be true?",
+options: [
+"r → p",
+"p → r",
+"q → p",
+"r → q"
+],
+answer: 1,
+explanation: "By hypothetical syllogism, p → q and q → r imply p → r."
+},
+
+{
+q: "Which statement is equivalent to the implication p → q?",
+options: [
+"p ∧ q",
+"¬p ∨ q",
+"p ∨ ¬q",
+"¬p ∧ q"
+],
+answer: 1,
+explanation: "The standard logical equivalence is p → q ≡ ¬p ∨ q."
+},
+
+{
+q: "Let A = {1,2,3,4,5} and B = {2,4,6,8}. What is A ∩ B?",
+options: [
+"{1,3,5}",
+"{2,4}",
+"{1,2,3,4,5,6,8}",
+"{6,8}"
+],
+answer: 1,
+explanation: "The intersection contains elements common to both sets. These are 2 and 4."
+},
+
+{
+q: "If n(A) = 20, n(B) = 15 and n(A ∩ B) = 7, find n(A ∪ B).",
+options: ["28", "35", "42", "22"],
+answer: 0,
+explanation: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 20 + 15 − 7 = 28."
+},
+
+{
+q: "If A ⊆ B, which statement must be true?",
+options: [
+"A ∩ B = ∅",
+"A ∪ B = A",
+"A ∩ B = A",
+"B ⊆ A"
+],
+answer: 2,
+explanation: "When every element of A belongs to B, the intersection of A and B is A."
+},
+
+{
+q: "A set has 5 elements. How many proper subsets does it have?",
+options: ["32", "31", "25", "16"],
+answer: 1,
+explanation: "A set with n elements has 2ⁿ subsets. Proper subsets exclude the set itself, so 2⁵ − 1 = 31."
+},
+
+{
+q: "Which argument form is valid? Premises: p → q, ¬q. Conclusion:",
+options: [
+"p",
+"¬p",
+"q",
+"¬p → q"
+],
+answer: 1,
+explanation: "This is modus tollens: from p → q and ¬q, we conclude ¬p."
+},
+
+{
+q: "If A = {a,b,c} and B = {1,2}, how many elements are in A × B?",
+options: ["5", "6", "8", "9"],
+answer: 1,
+explanation: "The Cartesian product has n(A) × n(B) = 3 × 2 = 6 ordered pairs."
+},
+
+{
+q: "Which of the following is a contradiction?",
+options: [
+"p ∨ ¬p",
+"p ∧ ¬p",
+"p → p",
+"(p ∧ q) → p"
+],
+answer: 1,
+explanation: "A contradiction is always false. A proposition and its negation cannot both be true."
+},
+
+{
+q: "If U = {1,2,3,4,5,6,7} and A = {2,4,6}, find A complement.",
+options: [
+"{1,3,5,7}",
+"{2,4,6}",
+"{1,2,3,4}",
+"{4,5,6,7}"
+],
+answer: 0,
+explanation: "The complement contains elements in the universal set that are not in A."
+},
+
+{
+q: "Which statement about the set of integers Z is correct?",
+options: [
+"Every integer is positive",
+"Z is a subset of the rational numbers",
+"Every rational number is an integer",
+"Z contains no zero"
+],
+answer: 1,
+explanation: "Every integer n can be written as n/1, so every integer is rational."
+},
+
+{
+q: "Which of the following numbers is irrational?",
+options: [
+"0.25",
+"√49",
+"√2",
+"3/7"
+],
+answer: 2,
+explanation: "√2 cannot be expressed as a ratio of two integers. It is irrational."
+},
+
+{
+q: "If a = 2 and b = 3, calculate (a + b)² − a² − b².",
+options: ["6", "9", "12", "15"],
+answer: 2,
+explanation: "(a+b)² − a² − b² = 2ab = 2(2)(3) = 12."
+},
+
+{
+q: "Which statement correctly describes mathematical induction?",
+options: [
+"It proves a statement for only one integer",
+"It requires a base case and an inductive step",
+"It works only for negative integers",
+"It does not require a base case"
+],
+answer: 1,
+explanation: "Mathematical induction requires proving the base case and showing that P(k) implies P(k+1)."
+},
+
+{
+q: "For n ≥ 1, what is the sum 1 + 2 + 3 + ... + n?",
+options: [
+"n²",
+"n(n+1)/2",
+"n(n−1)/2",
+"2n"
+],
+answer: 1,
+explanation: "The standard formula for the sum of the first n positive integers is n(n+1)/2."
+},
+
+{
+q: "Simplify i⁴⁷, where i² = −1.",
+options: ["1", "−1", "i", "−i"],
+answer: 3,
+explanation: "Powers of i repeat every four powers. 47 divided by 4 leaves remainder 3, so i⁴⁷ = i³ = −i."
+},
+
+{
+q: "Find the modulus of z = 3 − 4i.",
+options: ["3", "4", "5", "7"],
+answer: 2,
+explanation: "|z| = √(3² + (−4)²) = √25 = 5."
+},
+
+{
+q: "If z = 2 + 3i, what is its complex conjugate?",
+options: [
+"−2 + 3i",
+"2 − 3i",
+"−2 − 3i",
+"3 + 2i"
+],
+answer: 1,
+explanation: "The conjugate of a + bi is a − bi. Therefore, the conjugate is 2 − 3i."
+},
+
+{
+q: "Calculate (2 + 3i)(1 − 2i).",
+options: [
+"8 − i",
+"8 + i",
+"−4 − i",
+"−4 + i"
+],
+answer: 0,
+explanation: "2 − 4i + 3i − 6i² = 2 − i + 6 = 8 − i."
+},
+
+{
+q: "Simplify (1 + i)².",
+options: [
+"2",
+"2i",
+"−2",
+"1 + 2i"
+],
+answer: 1,
+explanation: "(1+i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i."
+},
+
+{
+q: "What is the multiplicative inverse of z = 1 + i?",
+options: [
+"(1+i)/2",
+"(1−i)/2",
+"1−i",
+"2/(1−i)"
+],
+answer: 1,
+explanation: "1/(1+i) × (1−i)/(1−i) = (1−i)/2."
+},
+
+{
+q: "Which of the following is the polar form of a complex number with modulus r and argument θ?",
+options: [
+"r(cos θ + i sin θ)",
+"r(sin θ + i cos θ)",
+"r(cos θ − i sin θ)",
+"r(cos θ × sin θ)"
+],
+answer: 0,
+explanation: "The polar form of a complex number is z = r(cos θ + i sin θ)."
+},
+
+{
+q: "If z = 1 + √3 i, what is its principal argument?",
+options: [
+"π/6",
+"π/4",
+"π/3",
+"π/2"
+],
+answer: 2,
+explanation: "The real and imaginary parts are positive. tan θ = √3/1 = √3, so θ = π/3."
+},
+
+{
+q: "Which of the following is a rational number?",
+options: [
+"√3",
+"π",
+"0.125",
+"√5"
+],
+answer: 2,
+explanation: "0.125 = 125/1000 = 1/8, which is rational."
+},
+
+{
+q: "If z = 4 − 3i, calculate z × its conjugate.",
+options: ["7", "12", "25", "−25"],
+answer: 2,
+explanation: "(4−3i)(4+3i) = 16 − 9i² = 16 + 9 = 25."
+},
+
+{
+q: "Which statement is true for every real number x?",
+options: [
+"x² < 0",
+"x² ≥ 0",
+"x² = x",
+"x² > 0"
+],
+answer: 1,
+explanation: "The square of every real number is nonnegative. It equals zero when x = 0 and is positive otherwise."
+}
+
+];
+
+let submitted = false;
+
+function loadQuestions() {
+    const quiz = document.getElementById("quiz");
+
+    quiz.innerHTML = questions.map((question, index) => `
+        <div class="question" id="question-${index}">
+            <h3>Question ${index + 1}</h3>
+            <p>${question.q}</p>
+
+            <div class="options">
+                ${question.options.map((option, optionIndex) => `
+                    <label class="option" id="option-${index}-${optionIndex}">
+                        <input
+                            type="radio"
+                            name="question-${index}"
+                            value="${optionIndex}"
+                            onchange="updateProgress()">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `).join("")}
+            </div>
+
+            <div class="explanation" id="explanation-${index}">
+                <strong>Correct answer:</strong>
+                <span id="correct-answer-${index}"></span>
+                <br>
+                <strong>Explanation:</strong>
+                ${question.explanation}
+            </div>
+        </div>
+    `).join("");
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="question-${index}"]:checked`
+        );
+
+        if (selected) answered++;
+    });
+
+    document.getElementById("progressText").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) {
+        alert("You have already submitted this examination. Reset it to try again.");
+        return;
+    }
+
+    const unanswered = questions.filter((question, index) =>
+        !document.querySelector(`input[name="question-${index}"]:checked`)
+    ).length;
+
+    if (unanswered > 0) {
+        const confirmSubmit = confirm(
+            `You have ${unanswered} unanswered question(s). Do you still want to submit?`
+        );
+
+        if (!confirmSubmit) return;
+    }
+
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="question-${index}"]:checked`
+        );
+
+        const correctOption = document.getElementById(
+            `option-${index}-${question.answer}`
+        );
+
+        correctOption.classList.add("correct");
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `option-${index}-${selectedAnswer}`
+                ).classList.add("incorrect");
+            }
+        }
+
+        document.getElementById(
+            `correct-answer-${index}`
+        ).textContent =
+            String.fromCharCode(65 + question.answer) + ". " +
+            question.options[question.answer];
+
+        document.getElementById(
+            `explanation-${index}`
+        ).style.display = "block";
+    });
+
+    submitted = true;
+
+    document.querySelectorAll("input[type=radio]").forEach(input => {
+        input.disabled = true;
+    });
+
+    const percentage = (score / questions.length) * 100;
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Your result: ${percentage.toFixed(1)}%`;
+
+    let feedback = "";
+
+    if (percentage >= 90) {
+        feedback = "Excellent! You have a very strong understanding of the topics.";
+    } else if (percentage >= 75) {
+        feedback = "Very good! Keep practicing to improve further.";
+    } else if (percentage >= 50) {
+        feedback = "Good effort. Review the explanations and practice again.";
+    } else {
+        feedback = "You need more practice. Study the chapters again and retry.";
+    }
+
+    document.getElementById("feedback").textContent = feedback;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressText").textContent =
+        `Exam completed: ${questions.length} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    const confirmReset = confirm(
+        "Are you sure you want to reset the examination?"
+    );
+
+    if (confirmReset) {
+        submitted = false;
+
+        document.getElementById("result").style.display = "none";
+
+        loadQuestions();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+}
+
+loadQuestions();
+
+</script>
+
+</body>
+</html>

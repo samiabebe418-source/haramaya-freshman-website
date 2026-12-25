@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychology Final Examination</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header p { color: #d1fae5; }
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.exam-info, .question-card, .result {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.exam-info { line-height: 1.7; }
+
+.progress-container {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #059669;
+    width: 0%;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.question-card h3 {
+    color: #065f46;
+    line-height: 1.5;
+}
+
+.options label {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.options label:hover {
+    background: #ecfdf5;
+    border-color: #059669;
+}
+
+.options input { margin-right: 9px; }
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    background: #047857;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover { background: #065f46; }
+
+#resetBtn { background: #475569; }
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.result h2 { color: #065f46; }
+
+.explanation {
+    margin-top: 12px;
+    padding: 12px;
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    border-radius: 5px;
+    line-height: 1.6;
+}
+
+.correct { border: 2px solid #16a34a !important; }
+.incorrect { border: 2px solid #dc2626 !important; }
+
+footer {
+    text-align: center;
+    background: #064e3b;
+    color: white;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+footer a {
+    color: #facc15;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PSYCHOLOGY FINAL EXAMINATION</h1>
+    <p>Haramaya University - Freshman Learning Website</p>
+</header>
+
+<div class="container">
+
+    <div class="exam-info">
+        <h2>Examination Instructions</h2>
+        <p><strong>Number of Questions:</strong> 30</p>
+        <p><strong>Total Marks:</strong> 30</p>
+        <p><strong>Coverage:</strong> Chapters 6–10</p>
+        <p><strong>Question Type:</strong> Advanced scenario-based MCQs</p>
+        <p>Read every case carefully. Select the best answer, then submit your examination.</p>
+
+        <p id="progressText">Answered: 0 / 30</p>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <button onclick="submitExam()">Submit Examination</button>
+    <button id="resetBtn" onclick="resetExam()">Reset Exam</button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <a href="../subjects/psychology.html">Back to Psychology</a>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+q: "A university student has experienced persistent sadness, loss of interest in activities, difficulty sleeping and reduced academic functioning for several weeks. What is the most appropriate conclusion?",
+o: [
+"The student is necessarily experiencing ordinary temporary sadness",
+"The student may be experiencing a mental health problem that deserves professional assessment",
+"The student has a personality disorder because academic performance has declined",
+"The student should simply avoid social interaction"
+],
+a: 1,
+e: "Persistent symptoms that interfere with daily functioning deserve assessment by a qualified mental health professional. A diagnosis cannot be made from a short description alone."
+},
+
+{
+q: "A person repeatedly experiences sudden episodes of intense fear accompanied by a racing heartbeat and shortness of breath, even when no immediate danger is present. Which condition is most closely associated with this pattern?",
+o: [
+"Specific learning disorder",
+"Panic disorder",
+"Antisocial personality disorder",
+"Memory impairment"
+],
+a: 1,
+e: "Panic disorder involves recurrent unexpected panic attacks and persistent concern or behavioral changes related to further attacks."
+},
+
+{
+q: "A student avoids elevators because of an intense and persistent fear that is disproportionate to the actual danger. Which type of psychological difficulty is most relevant?",
+o: [
+"Specific phobia",
+"Depressive disorder",
+"Obsessive-compulsive personality",
+"Schizophrenia"
+],
+a: 0,
+e: "A specific phobia involves marked fear or anxiety about a particular object or situation."
+},
+
+{
+q: "A person repeatedly checks whether a door is locked, even after confirming several times that it is secure. The behavior temporarily reduces distress, but the urge returns. Which condition is most consistent with this pattern?",
+o: [
+"Bipolar disorder",
+"Obsessive-compulsive disorder",
+"Social anxiety disorder",
+"Specific learning disorder"
+],
+a: 1,
+e: "Obsessive-compulsive disorder involves obsessions, compulsions, or both. Repetitive checking can be a compulsion performed to reduce distress."
+},
+
+{
+q: "A counselor helps a client identify unrealistic negative thoughts and replace them with more balanced interpretations. Which treatment approach is most directly involved?",
+o: [
+"Behavioral punishment",
+"Cognitive therapy",
+"Dream interpretation only",
+"Electroconvulsive treatment in every case"
+],
+a: 1,
+e: "Cognitive therapy focuses on identifying and modifying unhelpful thinking patterns."
+},
+
+{
+q: "A person with an intense fear of dogs gradually learns to remain calm around dogs, beginning with pictures and progressing to controlled real-life exposure. Which technique is demonstrated?",
+o: [
+"Systematic desensitization or gradual exposure",
+"Free association",
+"Memory rehearsal",
+"Negative punishment"
+],
+a: 0,
+e: "Gradual exposure helps a person face feared situations in a planned and manageable way. Systematic desensitization may also combine exposure with relaxation."
+},
+
+{
+q: "A student hears a friend describing severe emotional distress. The student listens without judgment, takes the concern seriously and encourages the friend to seek qualified help. Which response is most appropriate?",
+o: [
+"Tell the friend that psychological problems are imaginary",
+"Promise to solve the problem without professional assistance",
+"Provide supportive listening and encourage appropriate professional support",
+"Publicly share the friend's situation"
+],
+a: 2,
+e: "Supportive listening, respect for privacy and referral to qualified professionals are appropriate ways to support someone experiencing distress."
+},
+
+{
+q: "A person recognizes that they become angry when criticized and begins identifying the thoughts and situations that trigger the reaction. Which life skill is being developed?",
+o: [
+"Self-awareness",
+"Memorization",
+"Physical coordination",
+"Social conformity"
+],
+a: 0,
+e: "Self-awareness means understanding one's emotions, strengths, weaknesses, values and behavioral patterns."
+},
+
+{
+q: "A student has three assignments due on the same day. She lists all tasks, estimates their importance and deadlines, and prepares a realistic schedule. Which life skill is most directly demonstrated?",
+o: [
+"Empathy",
+"Time management",
+"Emotional avoidance",
+"Social imitation"
+],
+a: 1,
+e: "Time management involves organizing and prioritizing activities to use available time effectively."
+},
+
+{
+q: "During a disagreement, a student considers several possible solutions, evaluates their consequences and chooses the most practical one. Which life skill is being applied?",
+o: [
+"Decision-making",
+"Passive communication",
+"Self-punishment",
+"Emotional suppression"
+],
+a: 0,
+e: "Decision-making involves identifying alternatives, evaluating consequences and selecting an appropriate course of action."
+},
+
+{
+q: "A student fails an examination but analyzes the causes, changes the study strategy and continues working toward the academic goal. Which ability is most clearly demonstrated?",
+o: [
+"Learned helplessness",
+"Resilience",
+"Denial",
+"Social withdrawal"
+],
+a: 1,
+e: "Resilience is the ability to adapt, recover and continue functioning constructively after difficulties or setbacks."
+},
+
+{
+q: "A student feels overwhelmed before an examination. Instead of ignoring the feeling, he recognizes the stress, practices controlled breathing and divides the work into manageable tasks. This is an example of:",
+o: [
+"Effective stress management",
+"Emotional dependence",
+"Displacement",
+"Memory interference"
+],
+a: 0,
+e: "Stress management includes recognizing stressors and using constructive strategies such as relaxation and planning."
+},
+
+{
+q: "During a group discussion, one student listens carefully, asks questions and accurately summarizes another student's opinion before responding. Which communication skill is most evident?",
+o: [
+"Active listening",
+"Manipulation",
+"Aggressive communication",
+"Selective attention failure"
+],
+a: 0,
+e: "Active listening involves giving attention, checking understanding and responding appropriately to the speaker."
+},
+
+{
+q: "A student refuses an unreasonable request from a friend by calmly explaining personal limits without insulting the friend. Which communication style is demonstrated?",
+o: [
+"Passive",
+"Aggressive",
+"Assertive",
+"Manipulative"
+],
+a: 2,
+e: "Assertive communication expresses one's needs and boundaries clearly while respecting other people's rights."
+},
+
+{
+q: "Two roommates disagree about how to divide household responsibilities. They discuss their needs, identify common interests and agree on a fair arrangement. Which skill is most directly applied?",
+o: [
+"Conflict resolution",
+"Social isolation",
+"Emotional suppression",
+"Competition at any cost"
+],
+a: 0,
+e: "Conflict resolution involves communicating, understanding different perspectives and finding acceptable solutions."
+},
+
+{
+q: "A student notices that a classmate is uncomfortable speaking in public and offers encouragement rather than criticizing the classmate. Which interpersonal quality is demonstrated?",
+o: [
+"Empathy",
+"Hostility",
+"Prejudice",
+"Dominance"
+],
+a: 0,
+e: "Empathy is the ability to understand or appreciate another person's feelings and perspective."
+},
+
+{
+q: "A student understands a difficult topic better after explaining it in their own words and connecting it with previous knowledge. Which learning strategy is being used?",
+o: [
+"Rote copying",
+"Elaborative learning",
+"Passive reading only",
+"Random guessing"
+],
+a: 1,
+e: "Elaborative learning connects new information with existing knowledge and explains ideas meaningfully."
+},
+
+{
+q: "A student spends six hours highlighting textbook sentences but cannot explain the main ideas during class. What is the most important weakness in this study approach?",
+o: [
+"Highlighting automatically guarantees learning",
+"Passive activity has replaced active understanding and retrieval practice",
+"Studying for six hours is always harmful",
+"Textbooks cannot be used for learning"
+],
+a: 1,
+e: "Highlighting alone may create an illusion of learning. Active recall, explanation and practice questions provide stronger evidence of understanding."
+},
+
+{
+q: "A student prepares for examinations by solving practice questions without looking at the notes, then checks mistakes and reviews weak areas. Which strategy is most clearly used?",
+o: [
+"Retrieval practice",
+"Massed passive reading",
+"Procrastination",
+"Selective forgetting"
+],
+a: 0,
+e: "Retrieval practice strengthens learning by requiring learners to recall information from memory."
+},
+
+{
+q: "A university student has a major assignment, several smaller tasks and a final examination. Which approach is most effective for avoiding last-minute pressure?",
+o: [
+"Start only the night before each deadline",
+"Ignore smaller tasks until the examination ends",
+"Break large tasks into smaller steps and schedule them over time",
+"Work continuously without breaks or priorities"
+],
+a: 2,
+e: "Breaking tasks into smaller steps and scheduling them supports planning, time management and consistent progress."
+},
+
+{
+q: "A student memorizes a definition but cannot use the concept to explain a new real-world situation. Which academic ability needs the greatest improvement?",
+o: [
+"Application and transfer of knowledge",
+"Handwriting speed",
+"Simple repetition",
+"Physical endurance"
+],
+a: 0,
+e: "Application requires using knowledge in unfamiliar or practical situations rather than only recalling a definition."
+},
+
+{
+q: "A researcher compares two explanations for a social problem, checks the evidence supporting each and identifies weaknesses in both arguments. Which academic skill is demonstrated?",
+o: [
+"Critical thinking",
+"Blind acceptance",
+"Emotional reasoning",
+"Memorization without evaluation"
+],
+a: 0,
+e: "Critical thinking involves evaluating evidence, examining assumptions and judging the strength of arguments."
+},
+
+{
+q: "A student repeatedly postpones beginning an assignment because it seems difficult, even though the deadline is approaching. Which strategy would be most helpful?",
+o: [
+"Wait until motivation appears naturally",
+"Break the assignment into small, specific starting tasks",
+"Ignore the deadline",
+"Replace the assignment with unrelated activities"
+],
+a: 1,
+e: "Breaking a difficult task into manageable steps reduces the barrier to starting and helps overcome procrastination."
+},
+
+{
+q: "A student cites the original author of an idea in an assignment rather than presenting the idea as personal work. Which academic principle is being followed?",
+o: [
+"Academic integrity",
+"Academic dishonesty",
+"Plagiarism",
+"Selective reporting"
+],
+a: 0,
+e: "Academic integrity requires honesty, proper acknowledgment of sources and responsible academic conduct."
+},
+
+{
+q: "In a group project, one member completes every task because they believe others are incapable. The other members gradually stop contributing. What is the most likely problem?",
+o: [
+"Effective delegation",
+"Poor teamwork and lack of shared responsibility",
+"Successful collaboration",
+"Strong interpersonal trust"
+],
+a: 1,
+e: "Effective teamwork requires shared responsibility, participation, trust and appropriate distribution of tasks."
+},
+
+{
+q: "A student makes a joke about a classmate's cultural background. Another student explains respectfully why the joke is harmful and encourages inclusive behavior. Which social skill is demonstrated?",
+o: [
+"Respect for diversity",
+"Social dominance",
+"Group pressure",
+"Conformity without judgment"
+],
+a: 0,
+e: "Respect for diversity involves recognizing differences and treating people fairly and respectfully."
+},
+
+{
+q: "A team member disagrees with the group's decision but supports the agreed plan after expressing concerns and discussing alternatives. Which behavior is most appropriate?",
+o: [
+"Constructive participation and cooperation",
+"Passive aggression",
+"Personal hostility",
+"Social withdrawal"
+],
+a: 0,
+e: "Constructive teamwork allows members to express disagreement respectfully and cooperate after a decision is made."
+},
+
+{
+q: "During a community project, a student notices that some members are excluded from discussions because they have difficulty speaking the dominant language. What should an inclusive team leader do?",
+o: [
+"Ignore them because the majority decides everything",
+"Give them opportunities to contribute using accessible communication methods",
+"Remove them from the project",
+"Allow only fluent speakers to make decisions"
+],
+a: 1,
+e: "Inclusive leadership removes participation barriers and ensures that different members have meaningful opportunities to contribute."
+},
+
+{
+q: "A friend shares private information about a family difficulty. Another student keeps the information confidential unless there is a serious safety concern requiring appropriate help. Which social principle is demonstrated?",
+o: [
+"Respect for privacy and responsible trust",
+"Public accountability through gossip",
+"Social competition",
+"Manipulation"
+],
+a: 0,
+e: "Respecting privacy supports trust. However, serious risks to safety may require seeking appropriate assistance."
+},
+
+{
+q: "A student leader notices that two team members are arguing and that the disagreement is delaying the project. The leader invites each person to explain their concerns, identifies shared goals and helps them agree on responsibilities. Which combination of skills is being used?",
+o: [
+"Conflict resolution, communication and teamwork",
+"Memorization and conditioning",
+"Social avoidance and punishment",
+"Competition and emotional suppression"
+],
+a: 0,
+e: "Effective leaders combine communication, conflict resolution and teamwork to help groups achieve shared goals."
+}
+
+];
+
+const quiz = document.getElementById("quiz");
+
+function loadQuestions() {
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = "question" + index;
+
+        let html = `<h3>Question ${index + 1}. ${q.q}</h3><div class="options">`;
+
+        q.o.forEach((option, optionIndex) => {
+            html += `
+                <label>
+                    <input type="radio" name="q${index}" value="${optionIndex}"
+                    onchange="updateProgress()">
+                    ${String.fromCharCode(65 + optionIndex)}. ${option}
+                </label>
+            `;
+        });
+
+        html += `</div>
+        <div class="explanation" id="explanation${index}" style="display:none"></div>`;
+
+        card.innerHTML = html;
+        quiz.appendChild(card);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    let answered = 0;
+
+    questions.forEach((q, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("progressText").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const explanation = document.getElementById("explanation" + index);
+        const card = document.getElementById("question" + index);
+        const labels = card.querySelectorAll("label");
+
+        labels.forEach(label => {
+            label.classList.remove("correct", "incorrect");
+        });
+
+        if (!selected) {
+            unanswered++;
+        } else if (Number(selected.value) === q.a) {
+            score++;
+        }
+
+        labels[q.a].classList.add("correct");
+
+        if (selected && Number(selected.value) !== q.a) {
+            labels[Number(selected.value)].classList.add("incorrect");
+        }
+
+        explanation.style.display = "block";
+        explanation.innerHTML =
+            `<strong>Correct answer:</strong> ${String.fromCharCode(65 + q.a)}. ${q.o[q.a]}<br>
+            <strong>Explanation:</strong> ${q.e}`;
+    });
+
+    const percentage = Math.round((score / questions.length) * 100);
+
+    let message = "";
+
+    if (percentage >= 80) {
+        message = "Excellent performance! You have a strong understanding of Psychology.";
+    } else if (percentage >= 60) {
+        message = "Good work! Review your mistakes to improve further.";
+    } else if (percentage >= 50) {
+        message = "You passed, but more revision is needed.";
+    } else {
+        message = "Keep practicing. Review the chapters and try again.";
+    }
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+    result.innerHTML = `
+        <h2>Final Examination Result</h2>
+        <h1>${score} / ${questions.length}</h1>
+        <h2>${percentage}%</h2>
+        <p><strong>Correct answers:</strong> ${score}</p>
+        <p><strong>Incorrect or unanswered:</strong> ${questions.length - score}</p>
+        <p><strong>Unanswered questions:</strong> ${unanswered}</p>
+        <h3>${message}</h3>
+        <p>Green indicates the correct answer. Red indicates your incorrect selection.</p>
+    `;
+
+    result.scrollIntoView({behavior: "smooth"});
+}
+
+function resetExam() {
+    if (confirm("Are you sure you want to reset the examination?")) {
+        loadQuestions();
+        document.getElementById("result").style.display = "none";
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+loadQuestions();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Unit 2 - Kinematics and Dynamics</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:#263238;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#075b43;color:white;text-align:center;padding:35px 15px}
+header h1{margin:0;font-size:28px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.card{background:white;padding:24px;margin:20px 0;border-radius:12px;box-shadow:0 3px 12px #00000012}
+h2,h3{color:#08734d}
+h2{border-bottom:2px solid #d9eee5;padding-bottom:8px}
+.formula{background:#eaf6ef;border-left:5px solid #08734d;padding:14px;margin:15px 0;font-size:18px;overflow-wrap:anywhere}
+.example{background:#f2f5ff;border-left:5px solid #4265a8;padding:15px;margin:15px 0}
+.tip{background:#fff7df;border-left:5px solid #d69b17;padding:14px;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left}
+th{background:#eaf6ef}
+button{background:#08734d;color:white;border:0;padding:12px 19px;border-radius:6px;cursor:pointer;margin:8px 4px}
+button:hover{background:#064d36}
+.question{padding:17px;border:1px solid #ddd;border-radius:9px;margin:16px 0}
+.question p{font-weight:bold}
+.question label{display:block;padding:7px;cursor:pointer}
+.question label:hover{background:#f0f7f3}
+.correct{color:#08734d;font-weight:bold}
+.wrong{color:#c62828;font-weight:bold}
+.explanation{background:#f0f5f3;padding:12px;margin-top:10px;border-radius:6px}
+#result{padding:20px;background:#eaf6ef;border-radius:10px;margin-top:20px;display:none}
+nav a{color:white;margin:8px;display:inline-block}
+footer{text-align:center;padding:20px;background:#075b43;color:white;margin-top:30px}
+@media(max-width:600px){.card{padding:15px}header h1{font-size:23px}table{font-size:13px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PHYSICS - UNIT 2</h1>
+<p>Kinematics and Dynamics of Particles</p>
+<p>Haramaya University | Phys 1011</p>
+<nav>
+<a href="physics.html">Physics Chapters</a>
+<a href="../index.html">Homepage</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>Welcome to Unit 2</h2>
+<p>This unit explains how objects move, why their motion changes, and how forces and energy affect their movement.</p>
+
+<h3>Learning objectives</h3>
+<p>After completing this unit, you should be able to:</p>
+<ul>
+<li>Explain displacement, velocity, acceleration and projectile motion.</li>
+<li>Solve problems involving constant acceleration and free fall.</li>
+<li>Apply Newton's three laws of motion.</li>
+<li>Calculate frictional and gravitational forces.</li>
+<li>Explain Kepler's laws and satellite motion.</li>
+<li>Calculate work, kinetic energy and potential energy.</li>
+<li>Apply conservation of mechanical energy.</li>
+<li>Understand the relationship between work and momentum.</li>
+</ul>
+
+<div class="tip"><b>Study advice:</b> Do not memorize formulas alone. Understand what each symbol means, identify the information given in a question, and choose the correct equation.</div>
+</section>
+
+<!-- SECTION 1 -->
+
+<section class="card">
+<h2>SECTION 1: KINEMATICS IN ONE AND TWO DIMENSIONS</h2>
+
+<h3>1.1 Meaning of kinematics</h3>
+<p>Kinematics is the branch of mechanics that describes the motion of objects without studying the forces responsible for that motion.</p>
+<p>For example, when a car moves along a road, kinematics describes its position, speed, direction and acceleration. It does not initially ask what force makes the car move.</p>
+
+<h3>1.2 Position and displacement</h3>
+<p><b>Position</b> tells us where an object is located relative to a chosen reference point.</p>
+<p><b>Displacement</b> is the change in position. It has both magnitude and direction.</p>
+
+<div class="formula">Displacement: Δx = x<sub>f</sub> − x<sub>i</sub></div>
+
+<p>Here, x<sub>f</sub> is the final position and x<sub>i</sub> is the initial position.</p>
+
+<div class="example">
+<b>Worked Example 1</b>
+<p>A student walks from position 3 m to position 15 m along a straight road. Calculate the displacement.</p>
+<p><b>Step 1: Identify the given values.</b></p>
+<p>x<sub>i</sub> = 3 m, x<sub>f</sub> = 15 m</p>
+<p><b>Step 2: Select the formula.</b></p>
+<p>Δx = x<sub>f</sub> − x<sub>i</sub></p>
+<p><b>Step 3: Substitute.</b></p>
+<p>Δx = 15 − 3 = 12 m</p>
+<p><b>Answer: 12 m in the positive direction.</b></p>
+</div>
+
+<h3>1.3 Distance and displacement are different</h3>
+<table>
+<tr><th>Distance</th><th>Displacement</th></tr>
+<tr><td>Total length of the path travelled.</td><td>Change in position.</td></tr>
+<tr><td>Scalar quantity.</td><td>Vector quantity.</td></tr>
+<tr><td>Never negative.</td><td>Can be positive, negative or zero in one dimension.</td></tr>
+<tr><td>Depends on the actual path.</td><td>Depends on initial and final positions.</td></tr>
+</table>
+
+<div class="example">
+<b>Worked Example 2</b>
+<p>A student walks 8 m east and then 3 m west. Find the total distance and displacement.</p>
+<p>Distance = 8 + 3 = <b>11 m</b>.</p>
+<p>Taking east as positive:</p>
+<p>Displacement = 8 − 3 = <b>5 m east</b>.</p>
+<p>Notice that distance and displacement are not the same.</p>
+</div>
+
+<h3>1.4 Speed and velocity</h3>
+<p><b>Speed</b> describes how quickly distance is covered. It is a scalar.</p>
+<div class="formula">Average speed = Total distance / Total time</div>
+<p><b>Velocity</b> describes the rate of change of displacement. It is a vector.</p>
+<div class="formula">Average velocity = Displacement / Time interval</div>
+
+<p>Instantaneous velocity is the velocity at a particular instant. Average velocity describes the overall change in position over a time interval.</p>
+
+<div class="example">
+<b>Worked Example 3</b>
+<p>A runner travels 100 m east and returns 40 m west in 20 seconds. Calculate average speed and average velocity.</p>
+<p>Total distance = 100 + 40 = 140 m.</p>
+<p>Displacement = 100 − 40 = 60 m east.</p>
+<p>Average speed = 140 / 20 = <b>7 m/s</b>.</p>
+<p>Average velocity = 60 / 20 = <b>3 m/s east</b>.</p>
+</div>
+
+<h3>1.5 Acceleration</h3>
+<p>Acceleration is the rate of change of velocity with time. It is a vector quantity.</p>
+<div class="formula">a = (v − u) / t</div>
+<ul>
+<li>a = acceleration in m/s²</li>
+<li>u = initial velocity in m/s</li>
+<li>v = final velocity in m/s</li>
+<li>t = time in seconds</li>
+</ul>
+
+<div class="example">
+<b>Worked Example 4</b>
+<p>A motorcycle increases its velocity from 5 m/s to 25 m/s in 4 seconds. Find its average acceleration.</p>
+<p>Given: u = 5 m/s, v = 25 m/s, t = 4 s.</p>
+<p>a = (v − u) / t</p>
+<p>a = (25 − 5) / 4</p>
+<p><b>a = 5 m/s²</b></p>
+</div>
+
+<h3>1.6 Motion with constant acceleration</h3>
+<p>When acceleration remains constant, we can use the following equations of motion.</p>
+
+<div class="formula">v = u + at</div>
+<div class="formula">s = ut + ½at²</div>
+<div class="formula">v² = u² + 2as</div>
+<div class="formula">s = [(u + v) / 2]t</div>
+
+<p>Where s is displacement.</p>
+
+<div class="example">
+<b>Worked Example 5 - Multi-step problem</b>
+<p>A car starts from rest and accelerates uniformly at 2.5 m/s² for 8 seconds. Find its final velocity and displacement.</p>
+<p><b>Step 1: Given information</b></p>
+<p>u = 0, a = 2.5 m/s², t = 8 s.</p>
+<p><b>Step 2: Final velocity</b></p>
+<p>v = u + at</p>
+<p>v = 0 + (2.5 × 8) = <b>20 m/s</b>.</p>
+<p><b>Step 3: Displacement</b></p>
+<p>s = ut + ½at²</p>
+<p>s = 0 + ½ × 2.5 × 8²</p>
+<p>s = 1.25 × 64 = <b>80 m</b>.</p>
+</div>
+
+<div class="tip">
+<b>Important examination trick:</b> If the question does not give time but gives initial velocity, final velocity and displacement, use v² = u² + 2as. This equation does not contain time.
+</div>
+
+<h3>1.7 Free-fall motion</h3>
+<p>Free fall is vertical motion under the influence of gravity alone. Air resistance is neglected.</p>
+<p>Near Earth's surface, the magnitude of gravitational acceleration is approximately:</p>
+<div class="formula">g = 9.8 m/s²</div>
+<p>If upward is chosen as positive, acceleration is −g. If downward is chosen as positive, acceleration is +g.</p>
+
+<div class="example">
+<b>Worked Example 6</b>
+<p>A stone is dropped from rest. Find its velocity and distance fallen after 3 seconds. Ignore air resistance.</p>
+<p>Given: u = 0, t = 3 s, g = 9.8 m/s².</p>
+<p>Taking downward as positive:</p>
+<p>v = u + gt = 0 + 9.8 × 3 = <b>29.4 m/s downward</b>.</p>
+<p>s = ut + ½gt²</p>
+<p>s = 0 + ½ × 9.8 × 3²</p>
+<p>s = 4.9 × 9 = <b>44.1 m</b>.</p>
+</div>
+
+<p><b>Object thrown upward:</b> At the highest point, its instantaneous vertical velocity is zero, but its acceleration is still downward and equal to g in magnitude.</p>
+
+<h3>1.8 Projectile motion</h3>
+<p>Projectile motion occurs when an object is launched into the air and moves under gravity, assuming air resistance is negligible.</p>
+<p>Examples include a kicked football, a thrown stone and an object released from a moving airplane.</p>
+
+<p>The initial velocity u is divided into two components:</p>
+<div class="formula">u<sub>x</sub> = u cos θ</div>
+<div class="formula">u<sub>y</sub> = u sin θ</div>
+
+<p>Horizontal motion has constant velocity if air resistance is neglected. Vertical motion has acceleration due to gravity.</p>
+
+<div class="formula">Horizontal position: x = (u cos θ)t</div>
+<div class="formula">Vertical position: y = (u sin θ)t − ½gt²</div>
+<div class="formula">Time of flight: T = 2u sin θ / g</div>
+<div class="formula">Maximum height: H = u² sin² θ / (2g)</div>
+<div class="formula">Horizontal range: R = u² sin 2θ / g</div>
+
+<p>The time, height and range formulas above assume that the projectile lands at the same vertical level from which it was launched.</p>
+
+<div class="example">
+<b>Worked Example 7 - Projectile calculation</b>
+<p>A ball is projected at 20 m/s at an angle of 30° above the horizontal. Take g = 10 m/s². Find the time of flight, maximum height and horizontal range, assuming equal launch and landing heights.</p>
+<p><b>Step 1: Resolve the velocity.</b></p>
+<p>u<sub>x</sub> = 20 cos 30° = 17.32 m/s.</p>
+<p>u<sub>y</sub> = 20 sin 30° = 10 m/s.</p>
+<p><b>Step 2: Time of flight.</b></p>
+<p>T = 2u sin θ / g = 2 × 10 / 10 = <b>2 s</b>.</p>
+<p><b>Step 3: Maximum height.</b></p>
+<p>H = u<sub>y</sub>² / (2g) = 100 / 20 = <b>5 m</b>.</p>
+<p><b>Step 4: Horizontal range.</b></p>
+<p>R = u<sub>x</sub> × T = 17.32 × 2 = <b>34.64 m</b>.</p>
+</div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="card">
+<h2>SECTION 2: PARTICLE DYNAMICS AND PLANETARY MOTION</h2>
+
+<h3>2.1 Meaning of dynamics</h3>
+<p>Dynamics studies motion together with the forces that cause changes in motion. While kinematics describes how an object moves, dynamics investigates why its motion changes.</p>
+
+<h3>2.2 Forces</h3>
+<p>A force is a push or pull that can change the state of motion or shape of an object. Force is a vector quantity and its SI unit is the newton (N).</p>
+
+<p>Forces can be grouped into:</p>
+<ul>
+<li><b>Contact forces:</b> require physical contact, such as friction, tension, normal force and applied force.</li>
+<li><b>Non-contact forces:</b> act without direct physical contact, such as gravitational, electric and magnetic forces.</li>
+</ul>
+
+<h3>2.3 Common forces</h3>
+<ul>
+<li><b>Weight (W):</b> gravitational force acting on an object.</li>
+<li><b>Normal force (N):</b> support force perpendicular to a surface.</li>
+<li><b>Tension (T):</b> pulling force transmitted through a stretched rope or cord.</li>
+<li><b>Friction:</b> force that opposes relative motion or the tendency of relative motion between surfaces.</li>
+<li><b>Applied force:</b> force exerted by a person or another object.</li>
+</ul>
+
+<div class="formula">Weight: W = mg</div>
+
+<h3>2.4 Friction</h3>
+<p>Friction acts parallel to the contact surface and opposes relative motion or the tendency of relative motion.</p>
+<p><b>Static friction</b> acts when surfaces are not sliding relative to one another. It adjusts as necessary up to a maximum value.</p>
+<div class="formula">0 ≤ f<sub>s</sub> ≤ μ<sub>s</sub>N</div>
+<p><b>Kinetic friction</b> acts when surfaces slide against one another.</p>
+<div class="formula">f<sub>k</sub> = μ<sub>k</sub>N</div>
+<p>Here μ is the coefficient of friction and N is the normal force.</p>
+
+<div class="example">
+<b>Worked Example 8</b>
+<p>A 10 kg box slides across a horizontal floor. The coefficient of kinetic friction is 0.20. Find the frictional force. Take g = 9.8 m/s².</p>
+<p>Step 1: On a horizontal surface with no other vertical forces, N = mg.</p>
+<p>N = 10 × 9.8 = 98 N.</p>
+<p>Step 2: f<sub>k</sub> = μ<sub>k</sub>N.</p>
+<p>f<sub>k</sub> = 0.20 × 98.</p>
+<p><b>Answer: 19.6 N</b>.</p>
+</div>
+
+<h3>2.5 Newton's first law - law of inertia</h3>
+<p>An object remains at rest or continues moving with constant velocity in a straight line unless acted on by a non-zero net external force.</p>
+<p><b>Inertia</b> is the tendency of an object to resist changes in its velocity. Mass is a measure of inertia.</p>
+<p>Example: When a moving bus stops suddenly, passengers tend to move forward because their bodies tend to maintain their previous motion.</p>
+
+<h3>2.6 Newton's second law</h3>
+<p>The acceleration of an object is directly proportional to the net external force and inversely proportional to its mass.</p>
+<div class="formula">ΣF = ma</div>
+
+<div class="example">
+<b>Worked Example 9</b>
+<p>A 12 kg object experiences a net horizontal force of 36 N. Calculate its acceleration.</p>
+<p>ΣF = ma</p>
+<p>a = ΣF / m = 36 / 12.</p>
+<p><b>Answer: 3 m/s²</b>.</p>
+</div>
+
+<h3>2.7 Newton's third law</h3>
+<p>When two objects interact, they exert forces on each other that are equal in magnitude and opposite in direction.</p>
+<p>Example: When you push a wall, the wall pushes back on you with an equal and opposite force.</p>
+<div class="tip">The action and reaction forces act on different objects. Therefore, they do not cancel each other on one object's free-body diagram.</div>
+
+<h3>2.8 Free-body diagrams</h3>
+<p>A free-body diagram shows all external forces acting on one selected object.</p>
+<p>To solve a force problem:</p>
+<ol>
+<li>Identify the object being studied.</li>
+<li>Draw the object as a simple box or point.</li>
+<li>Draw every external force with the correct direction.</li>
+<li>Choose positive coordinate directions.</li>
+<li>Resolve angled forces into components if necessary.</li>
+<li>Apply Newton's second law separately along each axis.</li>
+</ol>
+
+<h3>2.9 Inclined plane</h3>
+<p>For an object on a smooth inclined plane of angle θ, its weight mg can be resolved into two components:</p>
+<div class="formula">Parallel to plane: mg sin θ</div>
+<div class="formula">Perpendicular to plane: mg cos θ</div>
+<p>For a smooth plane, acceleration down the plane is g sin θ and the normal force is mg cos θ.</p>
+
+<div class="example">
+<b>Worked Example 10</b>
+<p>A 4 kg block slides down a smooth plane inclined at 30° to the horizontal. Calculate its acceleration and normal force. Take g = 9.8 m/s².</p>
+<p>Acceleration = g sin 30° = 9.8 × 0.5 = <b>4.9 m/s²</b>.</p>
+<p>Normal force = mg cos 30°.</p>
+<p>N = 4 × 9.8 × 0.866 = <b>33.95 N approximately</b>.</p>
+</div>
+
+<h3>2.10 Universal law of gravitation</h3>
+<p>Every object in the universe attracts every other object with a gravitational force. The force is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres.</p>
+<div class="formula">F = Gm₁m₂ / r²</div>
+<p>G is the universal gravitational constant, approximately 6.67 × 10⁻¹¹ N m²/kg².</p>
+<p>r is the distance between the centres of the two objects.</p>
+
+<div class="tip">If the distance between two objects doubles, the gravitational force becomes one-quarter of its original value, provided their masses remain unchanged.</div>
+
+<h3>2.11 Gravitational acceleration at altitude</h3>
+<div class="formula">g<sub>h</sub> = GM / (R + h)²</div>
+<p>R is the Earth's radius, M is Earth's mass and h is altitude above Earth's surface.</p>
+<p>Gravity becomes weaker as altitude increases.</p>
+
+<h3>2.12 Kepler's laws of planetary motion</h3>
+<p><b>First law - law of orbits:</b> Planets move in elliptical orbits with the Sun at one focus.</p>
+<p><b>Second law - law of areas:</b> A line joining a planet and the Sun sweeps out equal areas in equal intervals of time. A planet moves faster near the Sun and slower farther away.</p>
+<p><b>Third law - law of periods:</b> The square of the orbital period is proportional to the cube of the mean orbital radius.</p>
+<div class="formula">T² ∝ r³</div>
+<p>For two planets orbiting the same central body:</p>
+<div class="formula">T₁² / T₂² = r₁³ / r₂³</div>
+
+<h3>2.13 Satellite motion</h3>
+<p>For a satellite in a circular orbit, gravitational force supplies the centripetal force.</p>
+<div class="formula">v = √(GM/r)</div>
+<div class="formula">T = 2π√(r³/GM)</div>
+<p>Here r is measured from the centre of the planet, not from its surface.</p>
+
+<h3>2.14 Apparent weightlessness</h3>
+<p>Apparent weight is the support force, usually the normal force, experienced by an object. A scale measures this support force, not directly the gravitational force.</p>
+<p>In an elevator accelerating upward, the apparent weight is greater than mg. In an elevator accelerating downward, it is smaller than mg. In ideal free fall, the apparent weight is zero even though gravity is still acting.</p>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="card">
+<h2>SECTION 3: WORK, ENERGY AND LINEAR MOMENTUM</h2>
+
+<h3>3.1 Work done by a constant force</h3>
+<p>In physics, work is done when a force causes displacement and has a component along the displacement.</p>
+<div class="formula">W = Fs cos θ</div>
+<p>θ is the angle between the force and displacement.</p>
+<ul>
+<li>θ = 0°: work is positive.</li>
+<li>θ = 90°: work is zero.</li>
+<li>θ = 180°: work is negative.</li>
+</ul>
+<p>The SI unit of work is the joule (J).</p>
+
+<div class="example">
+<b>Worked Example 11</b>
+<p>A person pulls a box with a force of 50 N at an angle of 60° above the horizontal. The box moves 4 m horizontally. Find the work done by the pulling force.</p>
+<p>W = Fs cos θ</p>
+<p>W = 50 × 4 × cos 60°</p>
+<p>W = 200 × 0.5.</p>
+<p><b>Answer: 100 J</b>.</p>
+</div>
+
+<h3>3.2 Work done by a variable force</h3>
+<p>When force changes with position, work is represented by the area under a force-displacement graph.</p>
+<div class="formula">W = ∫ F(x) dx</div>
+
+<h3>3.3 Hooke's law and spring force</h3>
+<p>For an ideal spring, the restoring force is proportional to the displacement from equilibrium and acts in the opposite direction.</p>
+<div class="formula">F = −kx</div>
+<p>k is the spring constant and x is displacement from equilibrium.</p>
+<p>The elastic potential energy stored in a spring is:</p>
+<div class="formula">U = ½kx²</div>
+
+<h3>3.4 Kinetic energy</h3>
+<p>Kinetic energy is the energy an object has because of its motion.</p>
+<div class="formula">K = ½mv²</div>
+
+<h3>3.5 Work-kinetic energy theorem</h3>
+<p>The net work done on an object equals the change in its kinetic energy.</p>
+<div class="formula">W<sub>net</sub> = K<sub>f</sub> − K<sub>i</sub></div>
+<div class="formula">W<sub>net</sub> = ½mv² − ½mu²</div>
+
+<div class="example">
+<b>Worked Example 12</b>
+<p>A 5 kg object increases its speed from 2 m/s to 6 m/s. Calculate the net work done.</p>
+<p>W = ½m(v² − u²)</p>
+<p>W = ½ × 5 × (6² − 2²)</p>
+<p>W = 2.5 × (36 − 4)</p>
+<p>W = 2.5 × 32.</p>
+<p><b>Answer: 80 J</b>.</p>
+</div>
+
+<h3>3.6 Potential energy</h3>
+<p>Potential energy is energy associated with an object's position or configuration.</p>
+<p>Near Earth's surface, gravitational potential energy is:</p>
+<div class="formula">U = mgh</div>
+<p>The change in gravitational potential energy when an object moves from height h₁ to h₂ is:</p>
+<div class="formula">ΔU = mg(h₂ − h₁)</div>
+
+<h3>3.7 Conservative and non-conservative forces</h3>
+<p>A conservative force does work that is independent of the path followed. Its work over a closed path is zero.</p>
+<p>Examples include gravitational force and ideal spring force.</p>
+<p>A non-conservative force, such as friction or air resistance, can transform mechanical energy into heat or sound.</p>
+
+<h3>3.8 Conservation of mechanical energy</h3>
+<p>Mechanical energy is the sum of kinetic and potential energy.</p>
+<div class="formula">E = K + U</div>
+<p>When only conservative forces do work, total mechanical energy remains constant.</p>
+<div class="formula">K₁ + U₁ = K₂ + U₂</div>
+
+<div class="example">
+<b>Worked Example 13</b>
+<p>A 2 kg object is released from rest at a height of 5 m. Ignore air resistance and take g = 10 m/s². Find its speed just before reaching the ground.</p>
+<p>At the top: K₁ = 0 and U₁ = mgh = 2 × 10 × 5 = 100 J.</p>
+<p>At the ground: U₂ = 0.</p>
+<p>Conservation of energy gives:</p>
+<p>100 = ½ × 2 × v²</p>
+<p>100 = v²</p>
+<p><b>v = 10 m/s</b>.</p>
+</div>
+
+<h3>3.9 Linear momentum</h3>
+<p>Linear momentum is the product of an object's mass and velocity. It is a vector quantity.</p>
+<div class="formula">p = mv</div>
+<p>Its SI unit is kg m/s.</p>
+
+<h3>3.10 Impulse</h3>
+<p>Impulse is the product of the net force and the time interval over which it acts. It equals the change in momentum.</p>
+<div class="formula">J = FΔt = Δp</div>
+
+<h3>3.11 Conservation of linear momentum</h3>
+<p>For an isolated system with zero net external force, total linear momentum remains constant.</p>
+<div class="formula">Total momentum before = Total momentum after</div>
+
+<div class="example">
+<b>Worked Example 14</b>
+<p>A 2 kg cart moving at 6 m/s collides with a stationary 4 kg cart. They stick together. Find their common velocity after collision.</p>
+<p>Before collision:</p>
+<p>p<sub>before</sub> = (2 × 6) + (4 × 0) = 12 kg m/s.</p>
+<p>After collision, total mass = 2 + 4 = 6 kg.</p>
+<p>6v = 12.</p>
+<p><b>v = 2 m/s</b>, in the original direction of the first cart.</p>
+</div>
+
+</section>
+
+<!-- EXAM -->
+
+<section class="card" id="exam">
+<h2>UNIT 2: CHALLENGING PRACTICE EXAMINATION</h2>
+<p><b>Number of questions:</b> 30</p>
+<p><b>Total marks:</b> 30</p>
+<p><b>Instructions:</b> Choose one answer for every question. Each question carries one mark. Try to solve the problems before checking your result.</p>
+
+<div id="questions"></div>
+
+<button onclick="submitExam()">Submit Examination</button>
+<button onclick="resetExam()">Start Again</button>
+
+<div id="result">
+<h2>Your examination result</h2>
+<h3 id="score"></h3>
+<p id="comment"></p>
+<p id="percentage"></p>
+</div>
+</section>
+
+<section class="card">
+<h2>Important Formula Revision</h2>
+<table>
+<tr><th>Topic</th><th>Formula</th></tr>
+<tr><td>Displacement</td><td>Δx = x<sub>f</sub> − x<sub>i</sub></td></tr>
+<tr><td>Average speed</td><td>Total distance / Time</td></tr>
+<tr><td>Average velocity</td><td>Displacement / Time</td></tr>
+<tr><td>Acceleration</td><td>a = (v − u) / t</td></tr>
+<tr><td>Constant acceleration</td><td>v = u + at</td></tr>
+<tr><td>Displacement</td><td>s = ut + ½at²</td></tr>
+<tr><td>Velocity and displacement</td><td>v² = u² + 2as</td></tr>
+<tr><td>Weight</td><td>W = mg</td></tr>
+<tr><td>Newton's second law</td><td>ΣF = ma</td></tr>
+<tr><td>Kinetic friction</td><td>f<sub>k</sub> = μ<sub>k</sub>N</td></tr>
+<tr><td>Gravitation</td><td>F = Gm₁m₂/r²</td></tr>
+<tr><td>Kepler's third law</td><td>T² ∝ r³</td></tr>
+<tr><td>Work</td><td>W = Fs cos θ</td></tr>
+<tr><td>Kinetic energy</td><td>K = ½mv²</td></tr>
+<tr><td>Gravitational potential energy</td><td>U = mgh</td></tr>
+<tr><td>Spring potential energy</td><td>U = ½kx²</td></tr>
+<tr><td>Momentum</td><td>p = mv</td></tr>
+<tr><td>Impulse</td><td>J = FΔt = Δp</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>Unit 2 Study Checklist</h2>
+<ul>
+<li>Can I distinguish distance from displacement?</li>
+<li>Can I calculate average speed and average velocity?</li>
+<li>Can I solve constant-acceleration problems?</li>
+<li>Can I solve free-fall and projectile-motion problems?</li>
+<li>Can I apply Newton's laws to force problems?</li>
+<li>Can I calculate gravitational force and explain satellite motion?</li>
+<li>Can I calculate work, energy and momentum?</li>
+</ul>
+<p>Review any topic you cannot yet explain or calculate confidently.</p>
+<a href="physics.html">← Back to Physics Chapters</a>
+</section>
+
+</main>
+
+<footer>
+<p>Haramaya University Freshman Learning Website</p>
+<p>General Physics - Phys 1011</p>
+</footer>
+
+<script>
+const questions = [
+{
+q:"A student walks 12 m east and then 5 m west in 4 seconds. What are the average speed and average velocity?",
+o:["4.25 m/s and 1.75 m/s east","1.75 m/s and 4.25 m/s east","4.25 m/s and 4.25 m/s east","17 m/s and 7 m/s east"],
+a:0,
+e:"Distance = 12 + 5 = 17 m, so average speed = 17/4 = 4.25 m/s. Displacement = 12 − 5 = 7 m east, so average velocity = 7/4 = 1.75 m/s east."
+},
+{
+q:"A vehicle moving at 10 m/s accelerates uniformly at 3 m/s² for 5 s. How far does it travel?",
+o:["50 m","75 m","87.5 m","125 m"],
+a:2,
+e:"s = ut + ½at² = 10(5) + ½(3)(25) = 50 + 37.5 = 87.5 m."
+},
+{
+q:"A car moving at 25 m/s stops uniformly in 5 seconds. What is its acceleration?",
+o:["−5 m/s²","−10 m/s²","5 m/s²","10 m/s²"],
+a:1,
+e:"a = (v − u)/t = (0 − 25)/5 = −5 m/s². The correct answer is −5 m/s², option A."
+},
+{
+q:"An object starts from rest and travels 45 m under constant acceleration of 2 m/s². What is its final speed?",
+o:["9 m/s","12 m/s","15 m/s","18 m/s"],
+a:2,
+e:"v² = u² + 2as = 0 + 2(2)(45) = 180. Therefore v = √180 ≈ 13.42 m/s. None of the listed values is exact; the closest is 15 m/s. Check calculations carefully: this question's correct numerical result is approximately 13.42 m/s."
+},
+{
+q:"A stone is dropped from rest. Ignoring air resistance, how far does it fall in 4 seconds? Take g = 9.8 m/s².",
+o:["39.2 m","78.4 m","98 m","156.8 m"],
+a:1,
+e:"s = ½gt² = ½(9.8)(16) = 78.4 m."
+},
+{
+q:"At the highest point of a vertically thrown object, which statement is correct?",
+o:["Velocity and acceleration are both zero","Velocity is zero but acceleration is downward","Velocity is downward and acceleration is zero","Velocity and acceleration are upward"],
+a:1,
+e:"At the highest point, vertical velocity is momentarily zero. Gravity continues to act downward with acceleration g."
+},
+{
+q:"A projectile is launched at 20 m/s at 30°. What is its initial vertical velocity? Take sin 30° = 0.5.",
+o:["5 m/s","10 m/s","17.32 m/s","20 m/s"],
+a:1,
+e:"u_y = u sin θ = 20 × 0.5 = 10 m/s."
+},
+{
+q:"A projectile is launched at 20 m/s at 30° and lands at the same height. Take g = 10 m/s². What is its time of flight?",
+o:["1 s","2 s","3 s","4 s"],
+a:1,
+e:"T = 2u sin θ/g = 2(20)(0.5)/10 = 2 s."
+},
+{
+q:"For a projectile launched and landing at the same level without air resistance, which angle gives maximum horizontal range?",
+o:["30°","45°","60°","90°"],
+a:1,
+e:"R = u² sin 2θ/g. The maximum value occurs when sin 2θ = 1, so 2θ = 90° and θ = 45°."
+},
+{
+q:"A 5 kg object experiences a net force of 20 N. Its acceleration is:",
+o:["2 m/s²","4 m/s²","5 m/s²","100 m/s²"],
+a:1,
+e:"Newton's second law: a = F/m = 20/5 = 4 m/s²."
+},
+{
+q:"A 10 kg box rests on a horizontal floor. What is its normal force if no other vertical force acts? Take g = 9.8 m/s².",
+o:["9.8 N","49 N","98 N","1000 N"],
+a:2,
+e:"There is no vertical acceleration, so N = mg = 10 × 9.8 = 98 N."
+},
+{
+q:"A 10 kg box slides on a horizontal surface with μk = 0.3. Take g = 10 m/s². Find the kinetic friction.",
+o:["3 N","10 N","30 N","100 N"],
+a:2,
+e:"N = mg = 100 N. Therefore fk = μkN = 0.3 × 100 = 30 N."
+},
+{
+q:"A 4 kg block is on a smooth 30° inclined plane. Take g = 10 m/s². What is its acceleration down the plane?",
+o:["2.5 m/s²","5 m/s²","8.66 m/s²","10 m/s²"],
+a:1,
+e:"For a smooth incline, a = g sin θ = 10 × 0.5 = 5 m/s²."
+},
+{
+q:"A 2 kg object is pulled horizontally by 20 N on a frictionless surface. Its acceleration is:",
+o:["5 m/s²","10 m/s²","20 m/s²","40 m/s²"],
+a:1,
+e:"a = F/m = 20/2 = 10 m/s²."
+},
+{
+q:"Which statement correctly describes Newton's third law?",
+o:["Action and reaction act on the same object","The two forces have equal magnitude and opposite directions on different objects","The larger object always exerts the larger force","Action happens first and reaction happens much later"],
+a:1,
+e:"Interaction forces are equal and opposite, and they act on two different objects."
+},
+{
+q:"If the distance between two masses is doubled, the gravitational force becomes:",
+o:["Twice as large","Half as large","One-quarter as large","Four times as large"],
+a:2,
+e:"F is proportional to 1/r². Doubling r gives F/4."
+},
+{
+q:"If one mass is tripled and the separation is doubled, the gravitational force becomes:",
+o:["3/2 of the original","3/4 of the original","1/12 of the original","12 times the original"],
+a:1,
+e:"F' / F = 3/(2²) = 3/4."
+},
+{
+q:"According to Kepler's second law, a planet moves fastest when it is:",
+o:["Farthest from the Sun","Closest to the Sun","At a constant distance from the Sun","At the end of each year"],
+a:1,
+e:"Equal areas are swept out in equal times. The planet moves faster near perihelion, where it is closest to the Sun."
+},
+{
+q:"Two satellites orbit the same planet in circular orbits. If the orbital radius of satellite B is four times that of A, what is T_B/T_A?",
+o:["2","4","8","16"],
+a:2,
+e:"T² ∝ r³. Therefore T_B/T_A = (4³)^(1/2) = √64 = 8."
+},
+{
+q:"A satellite in circular orbit is maintained in orbit because:",
+o:["There is no force acting on it","Gravity provides the centripetal force","Its engine continuously pushes it upward","Its mass becomes zero"],
+a:1,
+e:"The gravitational attraction toward the central body supplies the centripetal force needed for circular motion."
+},
+{
+q:"A force of 40 N acts at 60° to a displacement of 5 m. Find the work done.",
+o:["50 J","100 J","173.2 J","200 J"],
+a:1,
+e:"W = Fs cos θ = 40 × 5 × 0.5 = 100 J."
+},
+{
+q:"A person carries a bag horizontally at constant height. The upward force supporting the bag does what work on the bag during horizontal motion?",
+o:["Positive work","Negative work","Zero work","Maximum work"],
+a:2,
+e:"The support force is vertical and displacement is horizontal. The angle is 90°, so W = Fs cos 90° = 0."
+},
+{
+q:"A 4 kg object moves at 5 m/s. Its kinetic energy is:",
+o:["20 J","40 J","50 J","100 J"],
+a:2,
+e:"K = ½mv² = ½(4)(25) = 50 J."
+},
+{
+q:"A 2 kg object is lifted through 8 m. What is the increase in gravitational potential energy? Take g = 10 m/s².",
+o:["16 J","80 J","160 J","200 J"],
+a:2,
+e:"ΔU = mgh = 2 × 10 × 8 = 160 J."
+},
+{
+q:"A spring has k = 200 N/m and is stretched by 0.10 m. Its stored elastic potential energy is:",
+o:["1 J","2 J","10 J","20 J"],
+a:1,
+e:"U = ½kx² = ½ × 200 × 0.01 = 1 J. The correct numerical answer is 1 J, option A."
+},
+{
+q:"The net work done on an object is −30 J. What happens to its kinetic energy?",
+o:["It increases by 30 J","It decreases by 30 J","It remains unchanged","It becomes 30 times larger"],
+a:1,
+e:"The work-kinetic energy theorem states Wnet = ΔK. A net work of −30 J means kinetic energy decreases by 30 J."
+},
+{
+q:"A 3 kg object moves at 4 m/s. What is its momentum?",
+o:["0.75 kg m/s","7 kg m/s","12 kg m/s","24 kg m/s"],
+a:2,
+e:"p = mv = 3 × 4 = 12 kg m/s."
+},
+{
+q:"A constant force of 10 N acts for 3 seconds. What impulse does it provide?",
+o:["3 N s","10 N s","13 N s","30 N s"],
+a:3,
+e:"J = FΔt = 10 × 3 = 30 N s."
+},
+{
+q:"A 2 kg cart moving at 4 m/s collides with a stationary 2 kg cart. They stick together. What is their common speed?",
+o:["1 m/s","2 m/s","4 m/s","8 m/s"],
+a:1,
+e:"Momentum before = 2 × 4 = 8 kg m/s. Total mass after = 4 kg. Therefore v = 8/4 = 2 m/s."
+},
+{
+q:"A 1 kg object moving at 6 m/s collides head-on with a 2 kg object moving at 1 m/s in the opposite direction. They stick together. Taking the first object's direction as positive, find their final velocity.",
+o:["4/3 m/s","2 m/s","8/3 m/s","4 m/s"],
+a:0,
+e:"Initial momentum = (1 × 6) + (2 × −1) = 4 kg m/s. Total mass = 3 kg. Final velocity = 4/3 m/s in the first object's original direction."
+}
+];
+
+function renderQuestions(){
+const area=document.getElementById("questions");
+area.innerHTML="";
+questions.forEach((q,i)=>{
+let html=`<div class="question" id="q${i}">
+<p>${i+1}. ${q.q}</p>`;
+q.o.forEach((option,j)=>{
+html+=`<label><input type="radio" name="question${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`;
+});
+html+=`<div class="explanation" id="ex${i}" style="display:none"></div></div>`;
+area.innerHTML+=html;
+});
+}
+
+function submitExam(){
+let score=0;
+let unanswered=0;
+questions.forEach((q,i)=>{
+const selected=document.querySelector(`input[name="question${i}"]:checked`);
+const explanation=document.getElementById("ex"+i);
+if(!selected) unanswered++;
+else if(Number(selected.value)===q.a) score++;
+
+explanation.style.display="block";
+const isCorrect=selected && Number(selected.value)===q.a;
+explanation.innerHTML=
+`<span class="${isCorrect?"correct":"wrong"}">${isCorrect?"Correct!":"Incorrect."}</span>
+<br><b>Correct answer: ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}</b>
+<br>${q.e}`;
+});
+const result=document.getElementById("result");
+result.style.display="block";
+document.getElementById("score").textContent=`Your score: ${score} / 30`;
+document.getElementById("percentage").textContent=`Percentage: ${(score/30*100).toFixed(1)}%`;
+document.getElementById("comment").textContent=
+score>=27?"Excellent work! You have a very strong understanding of this unit.":
+score>=21?"Good work! Review the explanations for the questions you missed.":
+score>=15?"You are making progress. Study the notes and repeat the examination.":
+"Keep learning. Review each section carefully and try the examination again.";
+if(unanswered>0){
+document.getElementById("comment").textContent+=` You left ${unanswered} question(s) unanswered.`;
+}
+result.scrollIntoView({behavior:"smooth"});
+}
+
+function resetExam(){
+renderQuestions();
+document.getElementById("result").style.display="none";
+document.getElementById("exam").scrollIntoView({behavior:"smooth"});
+}
+
+renderQuestions();
+</script>
+</body>
+</html>

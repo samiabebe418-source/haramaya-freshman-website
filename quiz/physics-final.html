@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Final Exam - Haramaya University</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#123b63;color:white;text-align:center;padding:25px 15px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.info,.question,.result{background:white;padding:22px;margin-bottom:18px;border-radius:10px;box-shadow:0 3px 9px #0001}
+.info{border-left:5px solid #087f5b}
+.question h3{color:#123b63;line-height:1.5}
+.option{display:block;padding:12px;margin:9px 0;background:#f1f5f9;border-radius:7px;cursor:pointer}
+.option:hover{background:#e0e7ff}
+.option input{margin-right:10px}
+.correct{background:#dcfce7;border:1px solid #16a34a}
+.incorrect{background:#fee2e2;border:1px solid #dc2626}
+.explanation{display:none;margin-top:12px;padding:12px;background:#eff6ff;border-left:4px solid #2563eb;line-height:1.6}
+button,.back{display:inline-block;border:none;padding:13px 22px;border-radius:7px;background:#087f5b;color:white;font-size:16px;cursor:pointer;text-decoration:none;margin:8px 5px 8px 0}
+button:hover,.back:hover{background:#065f46}
+.reset{background:#dc2626}
+.reset:hover{background:#991b1b}
+.progress-box{background:#dbeafe;height:12px;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{background:#087f5b;width:0%;height:100%;transition:width .3s}
+.result{display:none;text-align:center;border-top:5px solid #087f5b}
+.result h2{color:#087f5b}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:600px){.container{padding:10px}.question,.info{padding:15px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Haramaya University</h1>
+<h2>General Physics - Final Examination</h2>
+<p>Chapters 4, 5, 6 and 7</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+<h3>Examination Instructions</h3>
+<p><b>Total questions:</b> 30</p>
+<p><b>Total marks:</b> 30</p>
+<p><b>Question type:</b> Multiple Choice</p>
+<p><b>Coverage:</b> Thermodynamics, Waves, Electromagnetism and Applications</p>
+<p>Choose one answer for every question. Submit to see your score and explanations.</p>
+<p id="answered">Answered: 0 / 30</p>
+<div class="progress-box"><div class="progress" id="progress"></div></div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="info">
+<button onclick="submitExam()">Submit Examination</button>
+<button class="reset" onclick="resetExam()">Reset Exam</button>
+<a class="back" href="physics.html">Back to Physics</a>
+</div>
+
+<div class="result" id="result">
+<h2>Examination Result</h2>
+<h1 id="score"></h1>
+<p id="percentage"></p>
+<p id="grade"></p>
+<p id="message"></p>
+</div>
+
+</div>
+
+<footer>Haramaya University | Freshman Learning Website</footer>
+
+<script>
+const questions = [
+
+{
+q:"1. A metal rod of length 2 m has its temperature increased by 50°C. If its coefficient of linear expansion is 12 × 10⁻⁶ °C⁻¹, what is the increase in length?",
+o:["0.12 mm","0.6 mm","1.2 mm","12 mm"],
+a:2,
+e:"ΔL = αLΔT = (12 × 10⁻⁶)(2)(50) = 0.0012 m = 1.2 mm."
+},
+
+{
+q:"2. How much heat is required to raise the temperature of 2 kg of water from 20°C to 70°C? Take c = 4200 J/kg°C.",
+o:["42,000 J","210,000 J","420,000 J","840,000 J"],
+a:2,
+e:"Q = mcΔT = 2 × 4200 × 50 = 420,000 J."
+},
+
+{
+q:"3. A 0.5 kg metal object at 100°C is placed in 1 kg of water at 20°C. Assuming no heat loss, what is the final temperature? Specific heat capacities are 400 J/kg°C for metal and 4200 J/kg°C for water.",
+o:["21.8°C","24.0°C","28.0°C","40.0°C"],
+a:0,
+e:"Heat lost by metal = heat gained by water. 0.5(400)(100 − T) = 1(4200)(T − 20). Solving gives T ≈ 21.8°C."
+},
+
+{
+q:"4. An ideal gas is compressed isothermally. Which statement is correct?",
+o:["Its internal energy increases","Its temperature increases","Its internal energy remains constant","Its pressure must decrease"],
+a:2,
+e:"For an ideal gas, internal energy depends only on temperature. In an isothermal process, temperature is constant."
+},
+
+{
+q:"5. A gas absorbs 500 J of heat and performs 200 J of work. What is the change in its internal energy?",
+o:["−700 J","−300 J","300 J","700 J"],
+a:2,
+e:"First law: ΔU = Q − W = 500 − 200 = 300 J."
+},
+
+{
+q:"6. A Carnot engine operates between reservoirs at 500 K and 300 K. What is its maximum efficiency?",
+o:["20%","30%","40%","60%"],
+a:2,
+e:"η = 1 − Tc/Th = 1 − 300/500 = 0.40 = 40%."
+},
+
+{
+q:"7. A gas undergoes an adiabatic expansion. Which statement is true?",
+o:["No heat enters or leaves the gas","Its temperature must remain constant","No work is done","Its pressure always remains constant"],
+a:0,
+e:"Adiabatic means Q = 0. Work can be done and the gas temperature may change."
+},
+
+{
+q:"8. A 2 kg substance melts at constant temperature. If its latent heat of fusion is 3.3 × 10⁵ J/kg, how much heat is absorbed?",
+o:["1.65 × 10⁵ J","3.3 × 10⁵ J","6.6 × 10⁵ J","9.9 × 10⁵ J"],
+a:2,
+e:"Q = mL = 2 × 3.3 × 10⁵ = 6.6 × 10⁵ J."
+},
+
+{
+q:"9. A simple harmonic oscillator has a period of 0.5 s. What is its frequency?",
+o:["0.5 Hz","1 Hz","2 Hz","4 Hz"],
+a:2,
+e:"f = 1/T = 1/0.5 = 2 Hz."
+},
+
+{
+q:"10. In simple harmonic motion, acceleration is proportional to displacement and directed toward the equilibrium position. Which equation expresses this?",
+o:["a = ωx","a = −ω²x","a = ω²x","a = −ωx²"],
+a:1,
+e:"The defining SHM relation is a = −ω²x. The negative sign shows acceleration is opposite to displacement."
+},
+
+{
+q:"11. A wave travels with speed 340 m/s and frequency 170 Hz. What is its wavelength?",
+o:["0.5 m","1 m","2 m","4 m"],
+a:2,
+e:"v = fλ, so λ = 340/170 = 2 m."
+},
+
+{
+q:"12. Two waves of equal amplitude meet in phase. What is the result of their superposition at that point?",
+o:["Destructive interference","Constructive interference","Complete cancellation","No displacement"],
+a:1,
+e:"In-phase waves undergo constructive interference. Their displacements add."
+},
+
+{
+q:"13. A sound source approaches a stationary observer. Compared with the emitted frequency, the observed frequency is:",
+o:["Lower","Higher","Equal","Zero"],
+a:1,
+e:"By the Doppler effect, an approaching source produces a higher observed frequency."
+},
+
+{
+q:"14. An object is placed 30 cm in front of a converging lens with focal length 10 cm. Where is the image formed?",
+o:["10 cm","15 cm","20 cm","30 cm"],
+a:1,
+e:"1/f = 1/u + 1/v. 1/v = 1/10 − 1/30 = 2/30, so v = 15 cm."
+},
+
+{
+q:"15. A ray of light travels from air into glass. Which property remains unchanged at the boundary?",
+o:["Speed","Wavelength","Frequency","Direction in every case"],
+a:2,
+e:"Frequency remains constant across a boundary. Speed and wavelength change."
+},
+
+{
+q:"16. Two point charges, each 2 μC, are separated by 0.3 m in vacuum. What is the magnitude of the electrostatic force? Take k = 9 × 10⁹ N m²/C².",
+o:["0.04 N","0.4 N","4 N","40 N"],
+a:1,
+e:"F = k|q1q2|/r² = (9 × 10⁹)(2 × 10⁻⁶)²/(0.3)² = 0.4 N."
+},
+
+{
+q:"17. An electric field of 200 N/C acts on a charge of 3 μC. What is the force?",
+o:["6 × 10⁻⁶ N","6 × 10⁻⁴ N","6 × 10⁻³ N","600 N"],
+a:2,
+e:"F = qE = (3 × 10⁻⁶)(200) = 6 × 10⁻⁴ N. The correct result is 6 × 10⁻⁴ N, option B."
+},
+
+{
+q:"18. A 12 V battery is connected across a 4 Ω resistor. What current flows?",
+o:["0.33 A","2 A","3 A","48 A"],
+a:2,
+e:"Ohm's law: I = V/R = 12/4 = 3 A."
+},
+
+{
+q:"19. Two resistors of 6 Ω and 3 Ω are connected in parallel. What is their equivalent resistance?",
+o:["2 Ω","3 Ω","6 Ω","9 Ω"],
+a:0,
+e:"1/R = 1/6 + 1/3 = 3/6 = 1/2. Therefore R = 2 Ω."
+},
+
+{
+q:"20. A 10 Ω resistor carries a current of 2 A. How much power is dissipated?",
+o:["5 W","20 W","40 W","100 W"],
+a:2,
+e:"P = I²R = 2² × 10 = 40 W."
+},
+
+{
+q:"21. A straight wire of length 0.5 m carries a current of 4 A perpendicular to a magnetic field of 0.2 T. What magnetic force acts on it?",
+o:["0.04 N","0.2 N","0.4 N","4 N"],
+a:2,
+e:"F = BIL sinθ = 0.2 × 4 × 0.5 × 1 = 0.4 N."
+},
+
+{
+q:"22. A charged particle moves parallel to a uniform magnetic field. What is the magnetic force on it?",
+o:["Maximum","Zero","Equal to qvB","Always opposite its velocity"],
+a:1,
+e:"F = qvB sinθ. For parallel motion θ = 0°, so F = 0."
+},
+
+{
+q:"23. According to Faraday's law, an induced emf is produced when:",
+o:["A conductor has constant resistance","Magnetic flux through a circuit changes","A circuit is disconnected from every source","The temperature of a conductor increases"],
+a:1,
+e:"An induced emf occurs when the magnetic flux linked with a circuit changes."
+},
+
+{
+q:"24. A transformer has 500 turns in its primary coil and 100 turns in its secondary coil. If the primary voltage is 220 V, what is the secondary voltage for an ideal transformer?",
+o:["22 V","44 V","110 V","440 V"],
+a:1,
+e:"Vs/Vp = Ns/Np = 100/500. Vs = 220 × 0.2 = 44 V."
+},
+
+{
+q:"25. Which component is primarily used to allow current to flow easily in one direction and restrict it in the opposite direction?",
+o:["Resistor","Capacitor","Diode","Inductor"],
+a:2,
+e:"A diode is a semiconductor device that conducts readily in its forward direction and blocks current in reverse bias under normal operating conditions."
+},
+
+{
+q:"26. Which application of physics is most directly associated with using X-rays to examine internal structures of the human body?",
+o:["Agricultural physics","Medical imaging","Archaeological dating","Solar energy conversion"],
+a:1,
+e:"X-ray imaging is a medical physics application used to examine internal body structures."
+},
+
+{
+q:"27. Which statement best describes the role of physics in agriculture?",
+o:["It eliminates the need for soil","It supports irrigation, sensing, machinery and crop storage technologies","It replaces all biological processes","It makes weather independent of climate"],
+a:1,
+e:"Physics supports agricultural technology through fluid systems, sensors, machines, energy and environmental measurements."
+},
+
+{
+q:"28. Carbon-14 has a half-life of 5730 years. If a sample initially contains 80 mg, how much remains after 11,460 years?",
+o:["10 mg","20 mg","40 mg","60 mg"],
+a:1,
+e:"11,460 years is two half-lives. Remaining mass = 80 × (1/2)² = 20 mg."
+},
+
+{
+q:"29. Which type of radiation has the greatest penetrating ability among alpha, beta and gamma radiation?",
+o:["Alpha","Beta","Gamma","All have equal penetration"],
+a:2,
+e:"Gamma radiation generally has the greatest penetrating ability among these three types, although shielding depends on radiation energy and material."
+},
+
+{
+q:"30. A solar panel receives 800 W of solar power and converts 160 W into electrical power. What is its efficiency?",
+o:["10%","15%","20%","25%"],
+a:2,
+e:"Efficiency = (useful output/input) × 100 = (160/800) × 100 = 20%."
+}
+
+];
+
+let submitted = false;
+
+function renderQuiz() {
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        let html = `
+        <div class="question" id="question${index}">
+            <h3>${q.q}</h3>`;
+
+        q.o.forEach((option, i) => {
+            html += `
+            <label class="option" id="option${index}_${i}">
+                <input type="radio" name="q${index}" value="${i}" onchange="updateProgress()">
+                ${String.fromCharCode(65+i)}. ${option}
+            </label>`;
+        });
+
+        html += `
+            <div class="explanation" id="explanation${index}">
+                <b>Explanation:</b> ${q.e}
+            </div>
+        </div>`;
+
+        quiz.innerHTML += html;
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((q, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("answered").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) return;
+
+    let answered = 0;
+    let score = 0;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+        if (selected) {
+            answered++;
+            if (Number(selected.value) === q.a) score++;
+        }
+    });
+
+    if (answered < questions.length) {
+        if (!confirm(`You answered ${answered} of ${questions.length} questions. Submit anyway?`)) {
+            return;
+        }
+    }
+
+    submitted = true;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+        q.o.forEach((option, i) => {
+            const label = document.getElementById(`option${index}_${i}`);
+            label.querySelector("input").disabled = true;
+
+            if (i === q.a) label.classList.add("correct");
+
+            if (selected && Number(selected.value) === i && i !== q.a) {
+                label.classList.add("incorrect");
+            }
+        });
+
+        document.getElementById(`explanation${index}`).style.display = "block";
+    });
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    let grade, message;
+
+    if (percentage >= 90) {
+        grade = "Excellent";
+        message = "Outstanding performance!";
+    } else if (percentage >= 80) {
+        grade = "Very Good";
+        message = "You have a strong understanding of Physics.";
+    } else if (percentage >= 70) {
+        grade = "Good";
+        message = "Good work. Continue practicing.";
+    } else if (percentage >= 50) {
+        grade = "Pass";
+        message = "You passed, but review your mistakes.";
+    } else {
+        grade = "Needs Improvement";
+        message = "Study the explanations and try again.";
+    }
+
+    document.getElementById("grade").textContent = `Grade: ${grade}`;
+    document.getElementById("message").textContent = message;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    if (!confirm("Are you sure you want to reset the examination?")) return;
+
+    submitted = false;
+    document.getElementById("result").style.display = "none";
+    renderQuiz();
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Chapter One - Preliminaries</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+section {
+    background: white;
+    padding: 25px;
+    margin: 22px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+h2 { color: #08734d; }
+h3 { color: #125b46; margin-top: 25px; }
+.formula {
+    background: #eaf6f0;
+    padding: 14px;
+    border-left: 5px solid #08734d;
+    margin: 12px 0;
+    font-size: 18px;
+}
+.tip {
+    background: #fff7df;
+    padding: 14px;
+    border-left: 5px solid #e5a500;
+    margin: 12px 0;
+}
+.question {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+.question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+button {
+    background: #08734d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+}
+button:hover { background: #07563c; }
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #eaf6f0;
+    border-radius: 8px;
+    display: none;
+}
+.answer {
+    margin: 8px 0;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>GENERAL PHYSICS</h1>
+<p>Chapter One: Preliminaries | Phys 1011</p>
+</header>
+
+<main class="container">
+
+<h1>CHAPTER ONE: PRELIMINARIES</h1>
+
+<p>
+Welcome to Chapter One. Study each section carefully.
+Read the detailed notes, understand the examples, review the
+important formulas, and finally take the 30-question examination.
+</p>
+
+<section>
+<h2>Chapter Learning Objectives</h2>
+<p>At the end of this chapter, you should be able to:</p>
+<ul>
+<li>Explain physics.</li>
+<li>Describe SI base units.</li>
+<li>Explain how derived units are created from base units.</li>
+<li>Express quantities using metric prefixes.</li>
+<li>Convert units using dimensional analysis.</li>
+<li>Understand uncertainty in measurement.</li>
+<li>Determine significant figures.</li>
+<li>Explain scalar and vector quantities.</li>
+<li>Perform vector addition and resolution.</li>
+<li>Find a unit vector.</li>
+</ul>
+</section>
+
+<section>
+<h2>1.1 Physical Quantities and Measurement</h2>
+
+<h3>1.1.1 What is Physics?</h3>
+<p>
+The word physics comes from the Greek word meaning nature.
+Physics deals with matter in relation to energy and the
+accurate measurement of natural phenomena.
+</p>
+<p>
+Physics is important in science, engineering and technology.
+It helps us understand how objects behave and how nature works.
+</p>
+
+<h3>What is a Physical Quantity?</h3>
+<p>
+A physical quantity is a property of an object or phenomenon
+that can be measured or assigned a numerical value.
+</p>
+<p>Examples include:</p>
+<ul>
+<li>Length of a table.</li>
+<li>Mass of a student.</li>
+<li>Time taken to run a race.</li>
+<li>Temperature of water.</li>
+</ul>
+
+<h3>What is Measurement?</h3>
+<p>
+Measurement is the act of comparing an unknown physical
+quantity with a known standard quantity.
+</p>
+<p>
+The standard quantity used in measurement is called a unit.
+For example, when we say a table is 2 meters long, the meter
+is the unit.
+</p>
+
+<h3>A. Basic Physical Quantities</h3>
+<p>
+Basic quantities are physical quantities that cannot be
+expressed in terms of other physical quantities.
+</p>
+<p>Examples include length, mass and time.</p>
+
+<h3>B. Derived Physical Quantities</h3>
+<p>
+Derived quantities are quantities that can be expressed
+in terms of fundamental quantities.
+</p>
+<p>Examples include:</p>
+<ul>
+<li>Area = length × length.</li>
+<li>Volume = length × length × length.</li>
+<li>Speed = distance ÷ time.</li>
+<li>Density = mass ÷ volume.</li>
+</ul>
+
+<h3>1.1.2 SI Units: Basic and Derived Units</h3>
+<p>
+SI means International System of Units. It is the standard
+system used to express measurements throughout the world.
+The module presents seven basic physical quantities.
+</p>
+
+<table border="1" cellpadding="9" cellspacing="0" width="100%">
+<tr><th>Quantity</th><th>SI unit</th><th>Symbol</th></tr>
+<tr><td>Length</td><td>Meter</td><td>m</td></tr>
+<tr><td>Mass</td><td>Kilogram</td><td>kg</td></tr>
+<tr><td>Time</td><td>Second</td><td>s</td></tr>
+<tr><td>Temperature</td><td>Kelvin</td><td>K</td></tr>
+<tr><td>Electric current</td><td>Ampere</td><td>A</td></tr>
+<tr><td>Amount of substance</td><td>Mole</td><td>mol</td></tr>
+<tr><td>Luminous intensity</td><td>Candela</td><td>cd</td></tr>
+</table>
+
+<h3>Some Derived Quantities and Units</h3>
+<table border="1" cellpadding="9" cellspacing="0" width="100%">
+<tr><th>Quantity</th><th>Definition</th><th>SI unit</th></tr>
+<tr><td>Area</td><td>Length × length</td><td>m²</td></tr>
+<tr><td>Volume</td><td>Length³</td><td>m³</td></tr>
+<tr><td>Speed</td><td>Length / time</td><td>m/s</td></tr>
+<tr><td>Acceleration</td><td>Velocity / time</td><td>m/s²</td></tr>
+<tr><td>Momentum</td><td>Mass × velocity</td><td>kg m/s</td></tr>
+<tr><td>Force</td><td>Mass × acceleration</td><td>N</td></tr>
+<tr><td>Pressure</td><td>Force / area</td><td>Pa</td></tr>
+<tr><td>Density</td><td>Mass / volume</td><td>kg/m³</td></tr>
+<tr><td>Energy</td><td>Force × distance</td><td>J</td></tr>
+<tr><td>Power</td><td>Work / time</td><td>W</td></tr>
+</table>
+
+<h3>Metric Prefixes</h3>
+<p>
+Prefixes help us express very large or very small measurements.
+</p>
+<table border="1" cellpadding="9" cellspacing="0" width="100%">
+<tr><th>Prefix</th><th>Symbol</th><th>Power</th></tr>
+<tr><td>Femto</td><td>f</td><td>10⁻¹⁵</td></tr>
+<tr><td>Pico</td><td>p</td><td>10⁻¹²</td></tr>
+<tr><td>Nano</td><td>n</td><td>10⁻⁹</td></tr>
+<tr><td>Micro</td><td>µ</td><td>10⁻⁶</td></tr>
+<tr><td>Milli</td><td>m</td><td>10⁻³</td></tr>
+<tr><td>Centi</td><td>c</td><td>10⁻²</td></tr>
+<tr><td>Deci</td><td>d</td><td>10⁻¹</td></tr>
+<tr><td>Deka</td><td>da</td><td>10¹</td></tr>
+<tr><td>Kilo</td><td>k</td><td>10³</td></tr>
+<tr><td>Mega</td><td>M</td><td>10⁶</td></tr>
+<tr><td>Giga</td><td>G</td><td>10⁹</td></tr>
+<tr><td>Tera</td><td>T</td><td>10¹²</td></tr>
+<tr><td>Peta</td><td>P</td><td>10¹⁵</td></tr>
+</table>
+
+<div class="tip">
+<strong>Remember:</strong> kilo means 1000, centi means
+one hundredth, and milli means one thousandth.
+</div>
+
+<h3>1.1.3 Conversion of Units</h3>
+<p>
+Unit conversion means changing a measurement from one unit
+to another without changing the actual quantity.
+</p>
+<p>
+Multiply by a conversion factor so that the old unit cancels
+and the required unit remains.
+</p>
+
+<table border="1" cellpadding="9" cellspacing="0" width="100%">
+<tr><th>Conversion</th><th>Operation</th></tr>
+<tr><td>Inch to meter</td><td>Inch × 0.0254</td></tr>
+<tr><td>Foot to meter</td><td>Foot × 0.3048</td></tr>
+<tr><td>Mile to meter</td><td>Mile × 1609.34</td></tr>
+<tr><td>Pound to kilogram</td><td>Pound × 0.4536</td></tr>
+<tr><td>Metric ton to kilogram</td><td>Ton × 1000</td></tr>
+<tr><td>Liter to m³</td><td>Liter × 0.001</td></tr>
+<tr><td>Celsius to Kelvin</td><td>°C + 273.15</td></tr>
+<tr><td>Fahrenheit to Kelvin</td><td>(°F − 32) × 5/9 + 273.15</td></tr>
+</table>
+
+<h3>Worked Example 1: Convert inches to meters</h3>
+<p><strong>Question:</strong> Convert 0.02 inches into meters.</p>
+<p><strong>Step 1:</strong> Write the conversion factor.</p>
+<div class="formula">1 inch = 0.0254 m</div>
+<p><strong>Step 2:</strong> Multiply the given value by the factor.</p>
+<div class="formula">0.02 × 0.0254 = 0.000508 m</div>
+<p><strong>Answer:</strong> 0.000508 m.</p>
+
+<h3>Worked Example 2: Convert pounds to kilograms</h3>
+<p><strong>Question:</strong> Convert 2500 pounds into kilograms.</p>
+<div class="formula">Mass = 2500 × 0.4536</div>
+<div class="formula">Mass = 1134 kg</div>
+<p><strong>Answer:</strong> 1134 kg.</p>
+
+<h3>Worked Example 3: Convert Celsius to Kelvin</h3>
+<p><strong>Question:</strong> Convert 25°C into Kelvin.</p>
+<div class="formula">K = °C + 273.15</div>
+<div class="formula">K = 25 + 273.15 = 298.15 K</div>
+<p><strong>Answer:</strong> 298.15 K.</p>
+
+<div class="tip">
+<strong>Exam trick:</strong> Always write the conversion
+factor before doing the calculation. Check that the final
+unit is the unit requested in the question.
+</div>
+</section>
+
+<section>
+<h2>1.2 Uncertainty in Measurement and Significant Digits</h2>
+
+<h3>What is Uncertainty?</h3>
+<p>
+Uncertainty is the range of possible values of a measurement
+that indicates how close the measured value may be to the
+unknown true value.
+</p>
+<p>
+No measurement can be entirely accurate. Every measurement
+has some uncertainty.
+</p>
+
+<h3>Types of Errors</h3>
+<p><strong>1. Systematic Error</strong></p>
+<p>
+Systematic errors result from measuring devices that are
+not properly calibrated. Measurements may consistently be
+too large or too small.
+</p>
+<p>
+Example: A weighing balance that always shows 2 kg more
+than the correct mass.
+</p>
+
+<p><strong>2. Random Error</strong></p>
+<p>
+Random errors cause repeated measurements of the same
+quantity to fluctuate around an average value.
+</p>
+<p>
+Example: Small differences in repeated readings because
+of the scale division or reading conditions.
+</p>
+
+<h3>Uncertainty of Measuring Devices</h3>
+<p><strong>For a scale measuring device:</strong></p>
+<div class="formula">
+Uncertainty = Smallest increment ÷ 2
+</div>
+<p><strong>For a digital measuring device:</strong></p>
+<div class="formula">
+Uncertainty = Smallest increment
+</div>
+
+<h3>Worked Example: Meter stick</h3>
+<p>
+Suppose a meter stick has a smallest division of 0.1 cm.
+Find its uncertainty.
+</p>
+<p>Step 1: Identify the smallest division.</p>
+<div class="formula">Smallest division = 0.1 cm</div>
+<p>Step 2: Divide by two.</p>
+<div class="formula">Uncertainty = 0.1 ÷ 2 = 0.05 cm</div>
+<p><strong>Answer:</strong> ±0.05 cm.</p>
+
+<h3>Worked Example: Digital balance</h3>
+<p>
+A digital balance gives a reading of 5.7513 kg.
+Its last displayed increment is 0.0001 kg.
+</p>
+<div class="formula">Uncertainty = 0.0001 kg</div>
+<p><strong>Measurement:</strong> 5.7513 ± 0.0001 kg.</p>
+
+<h3>Measurement with uncertainty</h3>
+<p>
+A measurement can be written in the following form:
+</p>
+<div class="formula">
+Measurement = x<sub>best</sub> ± uncertainty
+</div>
+<p>
+For example, 5.7 cm measured with a meter stick implies
+an uncertainty of 0.05 cm:
+</p>
+<div class="formula">5.7 ± 0.05 cm</div>
+
+<h3>1.2.1 Significant Digits</h3>
+<p>
+Significant digits are the meaningful digits in a measured
+number. They show the precision of the measurement.
+</p>
+<p>
+For example, 0.428 m has three significant digits:
+4, 2 and 8.
+</p>
+
+<h3>Rules for Counting Significant Digits</h3>
+<ol>
+<li>All non-zero digits are significant. Example: 456 has 3.</li>
+<li>Zeros between non-zero digits are significant. Example: 1005 has 4.</li>
+<li>Zeros at the beginning are not significant. Example: 0.0062 has 2.</li>
+<li>Zeros at the end after a decimal point are significant. Example: 4.00 has 3.</li>
+<li>Trailing zeros in a whole number can be ambiguous. Scientific notation makes the intended precision clear.</li>
+</ol>
+
+<h3>Rules for Calculations</h3>
+<p><strong>Rule 1: Multiplication and division</strong></p>
+<p>
+The final answer should have the same number of significant
+digits as the factor with the fewest significant digits.
+</p>
+<p><strong>Example:</strong></p>
+<div class="formula">
+8.71 × 3.2 = 27.872
+</div>
+<p>
+3.2 has two significant digits. Therefore, round the answer
+to two significant digits:
+</p>
+<div class="formula">Answer = 28</div>
+
+<p><strong>Rule 2: Addition and subtraction</strong></p>
+<p>
+The final answer should have the same number of decimal
+places as the term with the fewest decimal places.
+</p>
+<p><strong>Example:</strong></p>
+<div class="formula">
+9.65 + 8.4 − 2.89 = 15.16
+</div>
+<p>
+The least precise term, 8.4, has one decimal place.
+Therefore:
+</p>
+<div class="formula">Answer = 15.2</div>
+
+<div class="tip">
+<strong>Exam trick:</strong> Multiplication and division:
+count significant digits. Addition and subtraction:
+count decimal places.
+</div>
+</section>
+
+<section>
+<h2>1.3 Vectors: Composition and Resolution</h2>
+
+<h3>Scalar Quantity</h3>
+<p>
+A scalar is a quantity completely specified by a number
+and its unit. It has magnitude but no direction.
+</p>
+<p>Examples: mass, time, volume and speed.</p>
+
+<h3>Vector Quantity</h3>
+<p>
+A vector is a quantity specified by both magnitude and
+direction in space.
+</p>
+<p>Examples: displacement, velocity, acceleration and momentum.</p>
+
+<h3>Difference Between Scalars and Vectors</h3>
+<table border="1" cellpadding="9" cellspacing="0" width="100%">
+<tr><th>Scalar</th><th>Vector</th></tr>
+<tr><td>Magnitude only</td><td>Magnitude and direction</td></tr>
+<tr><td>Ordinary algebra</td><td>Vector algebra</td></tr>
+<tr><td>Mass, time, speed</td><td>Displacement, velocity, force</td></tr>
+</table>
+
+<h3>1.3.1 Vector Representation</h3>
+<p><strong>A. Algebraic Method</strong></p>
+<p>
+A vector can be represented by a letter with an arrow
+above it or by a bold letter. Its magnitude is written
+as |A| or A.
+</p>
+
+<p><strong>B. Geometric Method</strong></p>
+<p>
+A vector is represented by a straight arrow.
+</p>
+<ul>
+<li>The length of the arrow represents magnitude.</li>
+<li>The arrowhead represents direction.</li>
+<li>A zero vector has zero length.</li>
+</ul>
+
+<h3>1.3.2 Vector Addition</h3>
+<p>
+The single vector obtained by adding two or more vectors
+is called the resultant vector.
+</p>
+
+<p><strong>A. Graphical Method (Head-to-Tail)</strong></p>
+<p>
+Join the tail of the next vector to the head of the
+previous vector. Draw the resultant from the tail of
+the first vector to the head of the last vector.
+</p>
+
+<p><strong>B. Parallelogram Law</strong></p>
+<p>
+The resultant of two vectors is the diagonal of a
+parallelogram whose adjacent sides represent the two
+vectors.
+</p>
+
+<p>
+For two vectors A and B with angle θ between them,
+the magnitude of the resultant is:
+</p>
+<div class="formula">
+R = √(A² + B² + 2AB cos θ)
+</div>
+<p>
+For perpendicular vectors, θ = 90° and cos 90° = 0:
+</p>
+<div class="formula">R = √(A² + B²)</div>
+
+<h3>Worked Example: Perpendicular vectors</h3>
+<p>
+Two perpendicular vectors have magnitudes 3 units
+and 4 units. Find the magnitude of their resultant.
+</p>
+<p>Step 1: Write the formula.</p>
+<div class="formula">R = √(A² + B²)</div>
+<p>Step 2: Substitute the values.</p>
+<div class="formula">R = √(3² + 4²)</div>
+<p>Step 3: Calculate.</p>
+<div class="formula">R = √(9 + 16) = √25 = 5</div>
+<p><strong>Answer:</strong> 5 units.</p>
+
+<h3>1.3.3 Components of a Vector</h3>
+<p>
+A vector can be resolved into components along the
+coordinate axes. In two dimensions, the components
+are Ax and Ay.
+</p>
+<p>
+If a vector A makes an angle θ with the positive x-axis:
+</p>
+<div class="formula">A<sub>x</sub> = A cos θ</div>
+<div class="formula">A<sub>y</sub> = A sin θ</div>
+<p>
+The magnitude can be found from the components using
+Pythagoras' theorem:
+</p>
+<div class="formula">
+A = √(A<sub>x</sub>² + A<sub>y</sub>²)
+</div>
+
+<h3>Worked Example: Resolving a vector</h3>
+<p>
+A vector has magnitude 10 units and makes an angle
+of 30° with the positive x-axis. Find its components.
+</p>
+<p>Step 1: Find the x component.</p>
+<div class="formula">
+Ax = 10 cos 30° = 10 × 0.866 = 8.66
+</div>
+<p>Step 2: Find the y component.</p>
+<div class="formula">
+Ay = 10 sin 30° = 10 × 0.5 = 5
+</div>
+<p><strong>Answer:</strong> Ax = 8.66 units and Ay = 5 units.</p>
+
+<p>
+In three dimensions, a vector has x, y and z components:
+</p>
+<div class="formula">
+A = A<sub>x</sub> + A<sub>y</sub> + A<sub>z</sub>
+</div>
+<div class="formula">
+|A| = √(Ax² + Ay² + Az²)
+</div>
+
+<div class="tip">
+<strong>Exam trick:</strong> When the angle is measured
+from the positive x-axis, use cosine for the x component
+and sine for the y component.
+</div>
+</section>
+
+<section>
+<h2>1.4 Unit Vector</h2>
+
+<h3>What is a Unit Vector?</h3>
+<p>
+A unit vector is a vector whose magnitude is one.
+Its purpose is to specify direction.
+It is usually represented by a letter with a hat.
+</p>
+
+<p>
+The Cartesian coordinate unit vectors are:
+</p>
+<ul>
+<li>î points in the positive x direction.</li>
+<li>ĵ points in the positive y direction.</li>
+<li>k̂ points in the positive z direction.</li>
+</ul>
+
+<h3>Vector in Unit Vector Notation</h3>
+<p>
+A vector can be written using its components and
+the coordinate unit vectors:
+</p>
+<div class="formula">
+A = Ax î + Ay ĵ + Az k̂
+</div>
+
+<h3>1.4.1 Vector Addition in Unit Vector Notation</h3>
+<p>
+When adding vectors in unit vector notation, add
+the x components together, the y components together,
+and the z components together.
+</p>
+
+<h3>Worked Example</h3>
+<p>Given:</p>
+<div class="formula">
+A = 2î + 3ĵ + 4k̂
+</div>
+<div class="formula">
+B = 5î + 2ĵ + 1k̂
+</div>
+<p>Add the corresponding components:</p>
+<div class="formula">
+A + B = (2+5)î + (3+2)ĵ + (4+1)k̂
+</div>
+<div class="formula">
+A + B = 7î + 5ĵ + 5k̂
+</div>
+
+<h3>1.4.2 Finding a Unit Vector</h3>
+<p>
+To find a unit vector in the direction of a vector,
+divide the vector by its magnitude.
+</p>
+<div class="formula">
+r̂ = r / |r|
+</div>
+<p>
+For a vector r = aî + bĵ + ck̂, its magnitude is:
+</p>
+<div class="formula">
+|r| = √(a² + b² + c²)
+</div>
+
+<h3>Worked Example: Find a unit vector</h3>
+<p>Given the vector:</p>
+<div class="formula">r = 3î + 4ĵ</div>
+<p>Step 1: Find its magnitude.</p>
+<div class="formula">|r| = √(3² + 4²) = √25 = 5</div>
+<p>Step 2: Divide each component by the magnitude.</p>
+<div class="formula">
+r̂ = (3/5)î + (4/5)ĵ
+</div>
+<p><strong>Answer:</strong> r̂ = 0.6î + 0.8ĵ.</p>
+
+<div class="tip">
+<strong>Remember:</strong> The magnitude of every unit
+vector is exactly 1.
+</div>
+</section>
+
+<section>
+<h2>Chapter One: Quick Revision Notes</h2>
+<ul>
+<li>Physical quantity: a measurable property.</li>
+<li>Measurement: comparison with a standard unit.</li>
+<li>Basic quantities cannot be expressed using other quantities.</li>
+<li>Derived quantities are combinations of basic quantities.</li>
+<li>SI is the International System of Units.</li>
+<li>Scale-device uncertainty = smallest increment ÷ 2.</li>
+<li>Digital-device uncertainty = smallest increment.</li>
+<li>Scalar has magnitude only.</li>
+<li>Vector has magnitude and direction.</li>
+<li>Resultant is the vector sum.</li>
+<li>Unit vector has magnitude one.</li>
+</ul>
+</section>
+
+<section>
+<h2>Chapter One: Practice Examination</h2>
+<p>
+There are 30 multiple-choice questions. Select one answer
+for every question, then press Submit Examination.
+Your result will be calculated automatically.
+</p>
+
+<form id="quizForm">
+<div id="questions"></div>
+<button type="button" onclick="markQuiz()">Submit Examination</button>
+<button type="button" onclick="resetQuiz()">Try Again</button>
+</form>
+
+<div id="result"></div>
+</section>
+
+<p>
+<a href="physics.html">← Back to Physics Chapters</a>
+</p>
+<p>
+<a href="../index.html">← Back to Homepage</a>
+</p>
+
+</main>
+
+<footer>
+<p>Haramaya University Freshman Learning Website</p>
+</footer>
+
+<script>
+const quiz = [
+{
+q:"What does the word physics mean?",
+o:["Life","Nature","Matter only","Energy only"],
+a:1,e:"Physics comes from a Greek word meaning nature."
+},
+{
+q:"What is a physical quantity?",
+o:["A measurable property","A measuring instrument","A unit only","A theory"],
+a:0,e:"A physical quantity is a property that can be measured."
+},
+{
+q:"What is measurement?",
+o:["Guessing a value","Comparing with a standard","Changing a unit","Drawing a graph"],
+a:1,e:"Measurement compares an unknown quantity with a standard."
+},
+{
+q:"Which is a basic physical quantity?",
+o:["Area","Volume","Length","Density"],
+a:2,e:"Length is a basic physical quantity."
+},
+{
+q:"Which is a derived quantity?",
+o:["Mass","Time","Temperature","Density"],
+a:3,e:"Density is mass divided by volume."
+},
+{
+q:"What does SI stand for?",
+o:["Scientific Information","International System of Units","Standard Instrument","System of Inches"],
+a:1,e:"SI means International System of Units."
+},
+{
+q:"What is the SI unit of mass?",
+o:["Gram","Kilogram","Newton","Meter"],
+a:1,e:"The SI unit of mass is kilogram."
+},
+{
+q:"What is the SI unit of time?",
+o:["Minute","Hour","Second","Day"],
+a:2,e:"The SI unit of time is second."
+},
+{
+q:"What is the SI unit of temperature?",
+o:["Celsius","Fahrenheit","Kelvin","Joule"],
+a:2,e:"The SI unit of temperature is Kelvin."
+},
+{
+q:"The prefix kilo represents:",
+o:["10²","10³","10⁻³","10⁶"],
+a:1,e:"Kilo represents 10 to the power of 3."
+},
+{
+q:"The prefix milli represents:",
+o:["10⁻³","10³","10⁻⁶","10²"],
+a:0,e:"Milli represents one thousandth."
+},
+{
+q:"One liter is equal to:",
+o:["1 m³","0.1 m³","0.001 m³","100 m³"],
+a:2,e:"One liter equals 0.001 cubic meters."
+},
+{
+q:"Convert 2 kg into grams.",
+o:["20 g","200 g","2000 g","20000 g"],
+a:2,e:"2 × 1000 = 2000 grams."
+},
+{
+q:"What is uncertainty?",
+o:["The exact true value","A range of possible values","A unit","A formula"],
+a:1,e:"Uncertainty indicates the range of possible measured values."
+},
+{
+q:"Which error is caused by poor calibration?",
+o:["Random error","Systematic error","Calculation error","Zero vector"],
+a:1,e:"Systematic errors can result from poor calibration."
+},
+{
+q:"Random errors cause measurements to:",
+o:["Always increase","Always decrease","Fluctuate around an average","Become exact"],
+a:2,e:"Random errors cause fluctuations in repeated measurements."
+},
+{
+q:"Scale-device uncertainty is generally:",
+o:["Smallest increment × 2","Smallest increment ÷ 2","Always zero","Twice the reading"],
+a:1,e:"The module gives half the smallest increment."
+},
+{
+q:"Digital-device uncertainty is generally:",
+o:["Smallest increment","Half the increment","Twice the increment","Always one"],
+a:0,e:"It is equal to the smallest increment."
+},
+{
+q:"How many significant digits are in 0.0062?",
+o:["1","2","3","4"],
+a:1,e:"The leading zeros are not significant. 6 and 2 are significant."
+},
+{
+q:"How many significant digits are in 4.00?",
+o:["1","2","3","4"],
+a:2,e:"Zeros after the decimal point are significant here."
+},
+{
+q:"A scalar quantity has:",
+o:["Direction only","Magnitude only","Magnitude and direction","No magnitude"],
+a:1,e:"A scalar has magnitude but no direction."
+},
+{
+q:"Which is a vector quantity?",
+o:["Mass","Time","Speed","Displacement"],
+a:3,e:"Displacement has magnitude and direction."
+},
+{
+q:"The resultant vector is:",
+o:["The smallest vector","The sum of two or more vectors","A scalar","A unit only"],
+a:1,e:"A resultant is obtained by adding vectors."
+},
+{
+q:"In the head-to-tail method, the resultant goes from:",
+o:["First tail to last head","First head to last tail","Head to head","Tail to tail"],
+a:0,e:"The resultant runs from the first tail to the final head."
+},
+{
+q:"The x component of a vector at angle θ from the positive x-axis is:",
+o:["A sin θ","A cos θ","A tan θ","A/θ"],
+a:1,e:"The x component is A cos θ."
+},
+{
+q:"The y component of a vector at angle θ from the positive x-axis is:",
+o:["A cos θ","A sin θ","A/θ","A²"],
+a:1,e:"The y component is A sin θ."
+},
+{
+q:"Two perpendicular vectors of magnitudes 3 and 4 have resultant:",
+o:["1","5","7","12"],
+a:1,e:"R = √(3² + 4²) = 5."
+},
+{
+q:"A unit vector has magnitude:",
+o:["0","1","10","100"],
+a:1,e:"A unit vector has magnitude one."
+},
+{
+q:"Which unit vector points in the positive x direction?",
+o:["ĵ","k̂","î","r̂"],
+a:2,e:"î points in the positive x direction."
+},
+{
+q:"To find a unit vector, divide a vector by its:",
+o:["Direction","Time","Magnitude","Mass"],
+a:2,e:"A unit vector equals the original vector divided by its magnitude."
+}
+];
+
+const letters = ["A","B","C","D"];
+const questionBox = document.getElementById("questions");
+
+quiz.forEach((item,i)=>{
+    const div = document.createElement("div");
+    div.className = "question";
+    let html = `<h3>${i+1}. ${item.q}</h3>`;
+    item.o.forEach((option,j)=>{
+        html += `
+        <label>
+        <input type="radio" name="q${i}" value="${j}">
+        ${letters[j]}. ${option}
+        </label>`;
+    });
+    div.innerHTML = html;
+    questionBox.appendChild(div);
+});
+
+function markQuiz(){
+    let score = 0;
+    let unanswered = 0;
+    const result = document.getElementById("result");
+    let review = "";
+
+    quiz.forEach((item,i)=>{
+        const selected = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        if(!selected){
+            unanswered++;
+        } else if(Number(selected.value) === item.a){
+            score++;
+        }
+
+        const userAnswer = selected
+            ? letters[Number(selected.value)]
+            : "Not answered";
+
+        review += `
+        <div class="answer">
+        <strong>${i+1}. ${item.q}</strong><br>
+        Your answer: ${userAnswer}<br>
+        Correct answer: ${letters[item.a]}. ${item.o[item.a]}<br>
+        Explanation: ${item.e}
+        </div>`;
+    });
+
+    if(unanswered > 0){
+        alert("You have " + unanswered +
+        " unanswered question(s). Please answer all 30 questions.");
+        return;
+    }
+
+    result.style.display = "block";
+    result.innerHTML = `
+        <h2>Your Examination Result</h2>
+        <h3>Score: ${score} / 30</h3>
+        <h3>Percentage: ${(score/30*100).toFixed(1)}%</h3>
+        <p>${score >= 24 ? "Excellent work!" :
+        score >= 18 ? "Good effort! Keep practising." :
+        "Keep studying. Review the explanations and try again."}</p>
+        <h3>Correct Answers and Explanations</h3>
+        ${review}
+    `;
+    result.scrollIntoView({behavior:"smooth"});
+}
+
+function resetQuiz(){
+    document.getElementById("quizForm").reset();
+    document.getElementById("result").style.display = "none";
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

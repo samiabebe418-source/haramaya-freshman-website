@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Chapter 3 - Functions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,sans-serif;line-height:1.65}
+header{background:#12345a;color:white;padding:25px;text-align:center}
+main{max-width:1000px;margin:25px auto;padding:18px}
+section{background:white;padding:22px;margin:18px 0;border-radius:12px}
+h2,h3{color:#12345a}
+.formula{background:#e8f3ff;padding:12px;border-left:4px solid #2563eb;margin:12px 0;overflow-wrap:anywhere}
+.example{background:#effaf2;padding:12px;border-left:4px solid #16a34a;margin:12px 0;overflow-wrap:anywhere}
+a,.btn{display:inline-block;background:#087f5b;color:white;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;margin:5px}
+.back{background:#334155}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+label{display:block;margin:5px 0;cursor:pointer}
+.result{font-weight:bold;color:#087f5b;font-size:18px}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #bbb;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>Chapter 3</h1>
+<h2 style="color:white">Functions</h2>
+<p>Detailed notes, worked examples and practice examination</p>
+</header>
+<main>
+<a class="back" href="mathematics.html">← Mathematics Chapters</a>
+
+<section>
+<h2>Learning Objectives</h2>
+<p>After studying this chapter, you should be able to:</p>
+<ul>
+<li>Understand relations and functions.</li>
+<li>Find the domain and range of a relation or function.</li>
+<li>Understand different types of functions.</li>
+<li>Find the inverse of an invertible function.</li>
+<li>Work with polynomial and rational functions.</li>
+<li>Understand exponential, logarithmic, trigonometric and hyperbolic functions.</li>
+<li>Understand basic properties and graphs of functions.</li>
+</ul>
+</section>
+
+<section>
+<h2>3.1 Review of Relations and Functions</h2>
+
+<h3>3.1.1 Ordered Pairs</h3>
+<p>An ordered pair is a pair of numbers or objects written inside brackets. The order is important.</p>
+<div class="example">(2, 3) is different from (3, 2).<br>In (2, 3), 2 is the first coordinate and 3 is the second coordinate.</div>
+
+<h3>3.1.2 Cartesian Product</h3>
+<p>The Cartesian product of two sets A and B is the set of all ordered pairs in which the first element comes from A and the second comes from B.</p>
+<div class="formula">A × B = {(a,b) : a ∈ A and b ∈ B}</div>
+<div class="example">
+Let A = {1, 2} and B = {3, 4}.<br>
+A × B = {(1,3), (1,4), (2,3), (2,4)}.<br>
+There are 2 × 2 = 4 ordered pairs.
+</div>
+
+<h3>3.1.3 Relations</h3>
+<p>A relation from set A to set B is any collection of ordered pairs from A × B.</p>
+<div class="example">
+Let A = {1, 2, 3} and B = {4, 5}.<br>
+R = {(1,4), (2,5), (3,4)} is a relation from A to B.
+</div>
+
+<h3>3.1.4 Domain and Range of a Relation</h3>
+<p><b>Domain:</b> The set of all first coordinates in the ordered pairs.</p>
+<p><b>Range:</b> The set of all second coordinates that actually appear.</p>
+<div class="example">
+For R = {(1,4), (2,5), (3,4)}:<br>
+Domain = {1, 2, 3}.<br>
+Range = {4, 5}.
+</div>
+
+<h3>3.1.5 Functions</h3>
+<p>A function is a special relation in which every input has exactly one output.</p>
+<div class="example">
+f = {(1,4), (2,5), (3,6)} is a function because each input has only one output.
+</div>
+<p>The relation {(1,4), (1,5), (2,6)} is not a function because input 1 has two different outputs.</p>
+<p><b>Important rule:</b> One input cannot have two different outputs. Different inputs may have the same output.</p>
+
+<h3>3.1.6 Function Notation</h3>
+<p>We commonly write a function as y = f(x). This means the output y depends on the input x.</p>
+<div class="example">
+Let f(x) = 2x + 3. Find f(4).<br>
+Step 1: Replace x with 4.<br>
+f(4) = 2(4) + 3.<br>
+Step 2: Multiply.<br>
+f(4) = 8 + 3 = <b>11</b>.
+</div>
+
+<h3>3.1.7 Inverse of a Relation</h3>
+<p>The inverse relation is obtained by reversing every ordered pair.</p>
+<div class="example">
+If R = {(1,2), (3,4)}, then<br>
+R⁻¹ = {(2,1), (4,3)}.
+</div>
+
+<h2>3.2 Real-Valued Functions and Their Properties</h2>
+
+<h3>3.2.1 Domain and Range of a Function</h3>
+<p>The domain is the set of allowed input values. The range is the set of output values produced by those inputs.</p>
+<div class="example">
+For f(x) = x², if the domain is {−2, −1, 0, 1, 2}:<br>
+f(−2) = 4, f(−1) = 1, f(0) = 0,<br>
+f(1) = 1 and f(2) = 4.<br>
+Range = {0, 1, 4}.
+</div>
+
+<h3>Finding the Domain</h3>
+<p>For a real-valued function, remember these rules:</p>
+<ul>
+<li>A polynomial is defined for every real number.</li>
+<li>A denominator must not equal zero.</li>
+<li>The expression inside an even root must be greater than or equal to zero.</li>
+<li>The expression inside a logarithm must be greater than zero.</li>
+</ul>
+<div class="example">
+Find the domain of f(x) = 1/(x − 2).<br>
+Step 1: The denominator cannot be zero.<br>
+x − 2 ≠ 0.<br>
+Step 2: Therefore x ≠ 2.<br>
+Answer: All real numbers except 2.
+</div>
+<div class="example">
+Find the domain of g(x) = √(x − 3).<br>
+Step 1: The expression inside the square root must be non-negative.<br>
+x − 3 ≥ 0.<br>
+Step 2: Add 3 to both sides.<br>
+x ≥ 3.<br>
+Answer: [3, ∞).
+</div>
+
+<h3>3.2.2 Increasing and Decreasing Functions</h3>
+<p>An increasing function goes upward as x increases. A decreasing function goes downward as x increases.</p>
+<div class="example">
+f(x) = 2x is increasing because larger x values give larger outputs.<br>
+g(x) = −2x is decreasing because larger x values give smaller outputs.
+</div>
+
+<h3>3.2.3 Even and Odd Functions</h3>
+<p>A function is even if f(−x) = f(x). Its graph is symmetric about the y-axis.</p>
+<div class="example">f(x) = x² is even because (−x)² = x².</div>
+<p>A function is odd if f(−x) = −f(x). Its graph is symmetric about the origin.</p>
+<div class="example">f(x) = x³ is odd because (−x)³ = −x³.</div>
+
+<h3>3.2.4 Bounded Functions</h3>
+<p>A function is bounded above if its outputs never exceed a fixed number. It is bounded below if its outputs never go below a fixed number.</p>
+<div class="example">For f(x) = x², the function is bounded below by 0 because x² ≥ 0 for every real x.</div>
+
+<h3>3.2.5 Composition of Functions</h3>
+<p>Composition means putting one function inside another function.</p>
+<div class="formula">(f ∘ g)(x) = f(g(x))</div>
+<div class="example">
+Let f(x) = 2x + 1 and g(x) = x².<br>
+Find f(g(3)).<br>
+Step 1: g(3) = 3² = 9.<br>
+Step 2: f(9) = 2(9) + 1 = 19.<br>
+Answer: 19.
+</div>
+
+<h2>3.3 Types of Functions and Inverse Functions</h2>
+
+<h3>3.3.1 One-to-One Function</h3>
+<p>A function is one-to-one if different inputs always produce different outputs.</p>
+<div class="example">f(x) = 2x is one-to-one. For example, f(1) = 2 and f(2) = 4.</div>
+
+<h3>3.3.2 Many-to-One Function</h3>
+<p>A function is many-to-one when two or more different inputs can give the same output.</p>
+<div class="example">f(x) = x² is many-to-one over the real numbers because f(2) = 4 and f(−2) = 4.</div>
+
+<h3>3.3.3 Onto Function</h3>
+<p>A function is onto if every element in its target set is reached by at least one input.</p>
+
+<h3>3.3.4 Into Function</h3>
+<p>A function is into if at least one element of its target set is not reached by any input.</p>
+
+<h3>3.3.5 Inverse Function</h3>
+<p>The inverse function reverses the action of the original function. It is written as f⁻¹(x).</p>
+<p>A function must be one-to-one (with its range used as the target set) to have an inverse function.</p>
+<div class="example">
+Find the inverse of f(x) = 2x + 3.<br>
+Step 1: Write y = 2x + 3.<br>
+Step 2: Exchange x and y.<br>
+x = 2y + 3.<br>
+Step 3: Solve for y.<br>
+x − 3 = 2y.<br>
+y = (x − 3)/2.<br>
+Answer: <b>f⁻¹(x) = (x − 3)/2.</b>
+</div>
+
+<h2>3.4 Polynomial Functions, Zeros and Rational Functions</h2>
+
+<h3>3.4.1 Polynomial Functions</h3>
+<p>A polynomial function is a function made from terms containing non-negative integer powers of x.</p>
+<div class="formula">f(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ... + a₁x + a₀</div>
+<div class="example">
+f(x) = 2x³ + 3x² − x + 5 is a polynomial.<br>
+The highest power is 3, so its degree is 3.
+</div>
+<p>The degree is the highest exponent with a non-zero coefficient.</p>
+
+<h3>3.4.2 Operations on Polynomials</h3>
+<p>Polynomials can be added, subtracted and multiplied.</p>
+<div class="example">
+Add (2x + 3) and (x + 4):<br>
+(2x + 3) + (x + 4)<br>
+= 2x + x + 3 + 4<br>
+= <b>3x + 7</b>.
+</div>
+<div class="example">
+Multiply (x + 2)(x + 3):<br>
+= x² + 3x + 2x + 6<br>
+= <b>x² + 5x + 6</b>.
+</div>
+
+<h3>3.4.3 Zeros of a Polynomial</h3>
+<p>A zero is a value of x that makes the polynomial equal to zero.</p>
+<div class="example">
+Find the zeros of f(x) = x² − 5x + 6.<br>
+Step 1: Set the function equal to zero.<br>
+x² − 5x + 6 = 0.<br>
+Step 2: Factorize.<br>
+(x − 2)(x − 3) = 0.<br>
+Step 3: Set each factor equal to zero.<br>
+x − 2 = 0 or x − 3 = 0.<br>
+Answer: <b>x = 2 or x = 3.</b>
+</div>
+
+<h3>3.4.4 Factor Theorem</h3>
+<p>If f(a) = 0, then (x − a) is a factor of the polynomial f(x).</p>
+<div class="example">
+For f(x) = x² − 5x + 6, f(2) = 4 − 10 + 6 = 0. Therefore, (x − 2) is a factor.
+</div>
+
+<h3>3.4.5 Rational Functions</h3>
+<p>A rational function is a fraction in which both the numerator and denominator are polynomials.</p>
+<div class="formula">f(x) = P(x)/Q(x), where Q(x) ≠ 0.</div>
+<div class="example">
+f(x) = (x + 1)/(x − 2) is a rational function.<br>
+The domain excludes x = 2 because the denominator would be zero.
+</div>
+
+<h3>3.4.6 Asymptotes</h3>
+<p>An asymptote is a line that a graph approaches.</p>
+<ul>
+<li><b>Vertical asymptote:</b> Often occurs where a denominator is zero and the factor does not cancel.</li>
+<li><b>Horizontal asymptote:</b> A horizontal line that the graph approaches as x becomes very large or very negative.</li>
+<li><b>Slant asymptote:</b> A sloping line that the graph approaches.</li>
+</ul>
+<div class="example">For f(x) = 1/(x − 2), x = 2 is a vertical asymptote.</div>
+
+<h2>3.5 Exponential, Logarithmic, Trigonometric and Hyperbolic Functions</h2>
+
+<h3>3.5.1 Exponents</h3>
+<p>An exponent tells how many times a base is multiplied by itself.</p>
+<div class="example">2³ = 2 × 2 × 2 = 8.</div>
+<p>Important rules:</p>
+<div class="formula">
+aᵐ × aⁿ = aᵐ⁺ⁿ<br>
+aᵐ / aⁿ = aᵐ⁻ⁿ (a ≠ 0)<br>
+(aᵐ)ⁿ = aᵐⁿ<br>
+a⁰ = 1 (a ≠ 0)<br>
+a⁻ⁿ = 1/aⁿ (a ≠ 0)
+</div>
+
+<h3>3.5.2 Exponential Functions</h3>
+<p>An exponential function has the variable in the exponent.</p>
+<div class="formula">f(x) = aˣ, where a &gt; 0 and a ≠ 1.</div>
+<div class="example">
+If f(x) = 2ˣ, then:<br>
+f(0) = 1, f(1) = 2, f(2) = 4 and f(3) = 8.
+</div>
+<p>For a &gt; 1, the function increases. For 0 &lt; a &lt; 1, it decreases.</p>
+
+<h3>3.5.3 Logarithmic Functions</h3>
+<p>A logarithm is the inverse of an exponential function.</p>
+<div class="formula">logₐ(x) = y means aʸ = x.</div>
+<div class="example">
+log₂(8) = 3 because 2³ = 8.<br>
+log₁₀(100) = 2 because 10² = 100.
+</div>
+<p>Important rules:</p>
+<div class="formula">
+logₐ(xy) = logₐx + logₐy<br>
+logₐ(x/y) = logₐx − logₐy<br>
+logₐ(xⁿ) = n logₐx
+</div>
+<p>The logarithm is defined only when its argument is positive.</p>
+
+<h3>3.5.4 Trigonometric Functions</h3>
+<p>Trigonometric functions connect angles with ratios of sides in a right-angled triangle.</p>
+<div class="formula">
+sin θ = opposite / hypotenuse<br>
+cos θ = adjacent / hypotenuse<br>
+tan θ = opposite / adjacent
+</div>
+<p>Important identity:</p>
+<div class="formula">sin²θ + cos²θ = 1</div>
+<table>
+<tr><th>Angle</th><th>sin θ</th><th>cos θ</th></tr>
+<tr><td>0°</td><td>0</td><td>1</td></tr>
+<tr><td>30°</td><td>1/2</td><td>√3/2</td></tr>
+<tr><td>45°</td><td>√2/2</td><td>√2/2</td></tr>
+<tr><td>60°</td><td>√3/2</td><td>1/2</td></tr>
+<tr><td>90°</td><td>1</td><td>0</td></tr>
+</table>
+
+<h3>3.5.5 Hyperbolic Functions</h3>
+<p>Hyperbolic functions are defined using exponential functions.</p>
+<div class="formula">
+sinh x = (eˣ − e⁻ˣ)/2<br>
+cosh x = (eˣ + e⁻ˣ)/2<br>
+tanh x = sinh x / cosh x
+</div>
+<p>Important identity:</p>
+<div class="formula">cosh²x − sinh²x = 1</div>
+<p>Remember: Hyperbolic functions are different from ordinary trigonometric functions, although some of their identities look similar.</p>
+</section>
+
+<section>
+<h2>Chapter 3 Practice Examination</h2>
+<p>Choose one answer for each question. When you finish, click <b>Mark My Answers</b> to see your score out of 30 and explanations.</p>
+<form id="quiz"></form>
+<button class="btn" type="button" onclick="markQuiz()">Mark My Answers</button>
+<button class="btn" type="button" onclick="resetQuiz()">Try Again</button>
+<div id="score" class="result"></div>
+<div id="answers"></div>
+</section>
+</main>
+<script>
+const questions=[
+["An ordered pair is written as:",["[a+b]","(a,b)","{a,b,c}","a/b"],1,"An ordered pair has a first and a second coordinate."],
+["In the ordered pair (4,7), the first coordinate is:",["7","11","4","3"],2,"The first number is 4."],
+["The Cartesian product A × B contains:",["All ordered pairs with first element from A and second from B","Only common elements","Only numbers in A","Only numbers in B"],0,"This is the definition of Cartesian product."],
+["If A={1,2} and B={3}, how many elements are in A × B?",["1","2","3","4"],1,"The pairs are (1,3) and (2,3), so there are two."],
+["A relation is a set of:",["Ordered pairs","Only equations","Only positive numbers","Angles"],0,"A relation is a collection of ordered pairs."],
+["The domain of a relation contains the:",["Second coordinates","First coordinates","Products","Denominators"],1,"Domain means all first coordinates."],
+["The range of a relation contains the:",["First coordinates","Second coordinates that occur","All integers","Only zero"],1,"Range means the actual second coordinates."],
+["A function gives each input:",["Two different outputs","Exactly one output","No output","An unlimited number of outputs"],1,"Every input must have exactly one output."],
+["Which relation is NOT a function?",["{(1,2),(2,3)}","{(1,4),(1,5)}","{(2,4),(3,4)}","{(1,1),(2,2)}"],1,"Input 1 has two different outputs."],
+["If f(x)=2x+3, what is f(2)?",["5","6","7","8"],2,"2(2)+3 = 7."],
+["The domain is the set of:",["Allowed inputs","Outputs only","Answers only","Graph points only"],0,"The domain contains allowed input values."],
+["The range is the set of:",["Allowed inputs","Actual outputs","All possible equations","Denominators"],1,"The range contains the outputs produced."],
+["What is the domain of f(x)=1/(x−3)?",["All real numbers including 3","All real numbers except 3","Only x=3","Only positive numbers"],1,"The denominator cannot be zero, so x cannot be 3."],
+["What is the domain of f(x)=√(x−2)?",["x≤2","x≥2","All real numbers","x=0 only"],1,"The expression under the square root must be non-negative."],
+["An even function satisfies:",["f(−x)=f(x)","f(−x)=−f(x)","f(x)=0","f(x)=1"],0,"This is the definition of an even function."],
+["An odd function satisfies:",["f(−x)=f(x)","f(−x)=−f(x)","f(x)=x²","f(x)=1"],1,"This is the definition of an odd function."],
+["Which function is even?",["f(x)=x³","f(x)=x²","f(x)=x","f(x)=x⁵"],1,"(−x)² = x²."],
+["Which function is odd?",["f(x)=x²","f(x)=x⁴","f(x)=x³","f(x)=5"],2,"(−x)³ = −x³."],
+["A one-to-one function gives:",["The same output for every input","Different outputs for different inputs","Two outputs for each input","No outputs"],1,"Different inputs must have different outputs."],
+["A many-to-one function can give:",["The same output for different inputs","Two outputs for one input","No output","Only negative outputs"],0,"Different inputs may share an output."],
+["The inverse function is written as:",["f²(x)","f⁻¹(x)","f(x)²","1+f(x)"],1,"The notation f⁻¹ represents the inverse function."],
+["If f(x)=x+4, then f⁻¹(x) is:",["x+4","x−4","4x","x/4"],1,"Write y=x+4, exchange x and y, then solve y=x−4."],
+["The degree of 3x⁴+2x²+1 is:",["2","3","4","5"],2,"The highest exponent is 4."],
+["Which is a polynomial?",["2x²+3x+1","1/x","√x","1/(x−2)"],0,"Polynomial powers are non-negative integers."],
+["A zero of a polynomial makes its value:",["1","−1","0","10"],2,"A zero is an input for which f(x)=0."],
+["The zeros of x²−5x+6 are:",["1 and 6","2 and 3","−2 and −3","5 and 6"],1,"Factor: (x−2)(x−3)=0."],
+["A rational function is a ratio of:",["Two polynomials","Two angles","Two sets","Two square roots only"],0,"Its numerator and denominator are polynomials."],
+["The logarithm log₂(8) equals:",["2","3","4","8"],1,"2³=8, so log₂(8)=3."],
+["sin 30° equals:",["0","1/2","1","√3"],1,"The sine of 30 degrees is one-half."],
+["The identity for hyperbolic functions is:",["sinh²x + cosh²x = 1","cosh²x − sinh²x = 1","sin²x − cos²x = 1","tan x = 1"],1,"This is the basic hyperbolic identity."]
+];
+function showQuiz(){
+document.getElementById("quiz").innerHTML=questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div>`).join("");
+}
+function markQuiz(){
+let score=0,html="";
+questions.forEach((q,i)=>{
+let a=document.querySelector('input[name="q'+i+'"]:checked');
+let ok=a&&Number(a.value)===q[2];
+if(ok)score++;
+html+=`<p><b>${i+1}. ${ok?"Correct":"Incorrect"}.</b> Correct answer: ${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}<br>${q[3]}</p>`;
+});
+document.getElementById("score").textContent="Your score: "+score+" / 30";
+document.getElementById("answers").innerHTML=html;
+}
+function resetQuiz(){
+showQuiz();
+document.getElementById("score").textContent="";
+document.getElementById("answers").innerHTML="";
+}
+showQuiz();
+</script>
+</body>
+</html>

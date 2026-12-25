@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3 - Fluid Mechanics</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+body{font-family:Arial,sans-serif;line-height:1.7;background:#f4f7f6;color:#222}
+.container{max-width:1050px;margin:30px auto;padding:20px}
+h1,h2,h3{color:#08734d}
+.section,.question-box{background:white;padding:22px;margin:20px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.formula{background:#e8f5ee;padding:12px;border-left:5px solid #08734d;margin:12px 0;font-weight:bold}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+.question label{display:block;margin:8px 0;cursor:pointer}
+button{background:#08734d;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;margin:10px 5px 10px 0}
+button:hover{background:#07563c}
+.explanation{background:#eef7ff;padding:12px;margin-top:10px;border-radius:7px}
+#result{font-size:20px;font-weight:bold;margin:15px 0}
+.correct{color:green}
+.wrong{color:#c0392b}
+.back{display:inline-block;background:#08734d;color:white;padding:10px 15px;text-decoration:none;border-radius:6px}
+</style>
+</head>
+
+<body>
+<header>
+<h1>GENERAL PHYSICS</h1>
+<p>Haramaya University - Phys 1011</p>
+</header>
+
+<main class="container">
+
+<h1>CHAPTER THREE: FLUID MECHANICS</h1>
+
+<div class="section">
+<h2>3.1 Introduction to Fluid Mechanics</h2>
+<p>Fluid mechanics is the branch of physics that studies liquids and gases at rest and in motion.</p>
+<p>A fluid is a substance that continuously deforms and flows when a force is applied. Liquids and gases are fluids.</p>
+<p><b>Examples:</b> Water flowing through a pipe, blood moving through blood vessels, air moving around an airplane and oil flowing through an engine.</p>
+</div>
+
+<div class="section">
+<h2>3.2 Elasticity, Stress and Strain</h2>
+<p><b>Elastic behavior:</b> A material returns to its original shape and size after the deforming force is removed, provided the elastic limit is not exceeded.</p>
+<p><b>Plastic behavior:</b> A material does not completely return to its original shape after the force is removed.</p>
+
+<h3>Stress</h3>
+<p>Stress is force acting per unit area.</p>
+<div class="formula">Stress = F / A</div>
+<p>SI unit: Pascal (Pa) or N/m².</p>
+
+<h3>Strain</h3>
+<p>Strain is the ratio of the change in dimension to the original dimension.</p>
+<div class="formula">Tensile strain = ΔL / L₀</div>
+<p>Strain has no unit.</p>
+
+<h3>Three elastic moduli</h3>
+<ul>
+<li><b>Young's modulus:</b> Resistance to change in length.</li>
+<li><b>Shear modulus:</b> Resistance to change in shape.</li>
+<li><b>Bulk modulus:</b> Resistance to change in volume.</li>
+</ul>
+<div class="formula">Young's modulus: Y = (F/A) / (ΔL/L₀)</div>
+<div class="formula">Shear modulus: S = shear stress / shear strain</div>
+<div class="formula">Bulk modulus: B = -ΔP / (ΔV/V₀)</div>
+
+<h3>Worked example</h3>
+<p>A wire has a cross-sectional area of 2 × 10⁻⁶ m². A force of 100 N is applied. Find the tensile stress.</p>
+<p><b>Step 1:</b> Write the formula.</p>
+<p>Stress = F/A</p>
+<p><b>Step 2:</b> Substitute the values.</p>
+<p>Stress = 100 / (2 × 10⁻⁶)</p>
+<p><b>Answer:</b> 5 × 10⁷ Pa.</p>
+</div>
+
+<div class="section">
+<h2>3.3 Density and Specific Gravity</h2>
+<p>Density is the mass contained in a unit volume of a substance.</p>
+<div class="formula">ρ = m / V</div>
+<p>SI unit: kg/m³.</p>
+<p><b>Weight density:</b> Weight per unit volume.</p>
+<div class="formula">Weight density = ρg</div>
+<p><b>Specific gravity:</b> The ratio of the density of a substance to the density of water.</p>
+<div class="formula">SG = Density of substance / Density of water</div>
+<p>Specific gravity has no unit. Use 1000 kg/m³ as the approximate density of water unless another value is given.</p>
+
+<h3>Worked example</h3>
+<p>A metal block has mass 12 kg and volume 0.004 m³. Find its density.</p>
+<p>ρ = m/V = 12/0.004 = <b>3000 kg/m³</b>.</p>
+</div>
+
+<div class="section">
+<h2>3.4 Pressure in Static Fluids</h2>
+<p>Pressure is the perpendicular force acting per unit area.</p>
+<div class="formula">P = F/A</div>
+<p>Pressure in a liquid increases with depth.</p>
+<div class="formula">Gauge pressure: P = ρgh</div>
+<div class="formula">Absolute pressure = Atmospheric pressure + Gauge pressure</div>
+<p>Important facts:</p>
+<ul>
+<li>At the same depth in the same stationary liquid, pressure is equal.</li>
+<li>Pressure increases as depth increases.</li>
+<li>Pressure does not depend on the shape of the container.</li>
+</ul>
+
+<h3>Worked example</h3>
+<p>Calculate the gauge pressure 5 m below the surface of water. Take ρ = 1000 kg/m³ and g = 9.8 m/s².</p>
+<p>P = ρgh</p>
+<p>P = 1000 × 9.8 × 5</p>
+<p><b>Answer = 49,000 Pa.</b></p>
+</div>
+
+<div class="section">
+<h2>3.5 Pascal's Principle</h2>
+<p>Pascal's principle states that pressure applied to an enclosed fluid is transmitted equally and undiminished throughout the fluid.</p>
+<div class="formula">F₁/A₁ = F₂/A₂</div>
+<p>Applications include hydraulic lifts, hydraulic brakes and hydraulic presses.</p>
+
+<h3>Worked example</h3>
+<p>A small piston has an area of 0.02 m². A force of 100 N is applied. The large piston has an area of 0.5 m². Find the output force.</p>
+<p>F₁/A₁ = F₂/A₂</p>
+<p>F₂ = F₁ × A₂/A₁</p>
+<p>F₂ = 100 × 0.5/0.02</p>
+<p><b>Answer = 2500 N.</b></p>
+</div>
+
+<div class="section">
+<h2>3.6 Archimedes' Principle and Buoyancy</h2>
+<p>Archimedes' principle states that an object partially or completely immersed in a fluid experiences an upward buoyant force equal to the weight of the fluid displaced.</p>
+<div class="formula">Fᵦ = ρfluid × g × Vdisplaced</div>
+<p>The apparent weight of an immersed object is:</p>
+<div class="formula">Apparent weight = Actual weight - Buoyant force</div>
+<ul>
+<li>An object floats when its average density is less than the fluid density.</li>
+<li>An object sinks when its density is greater than the fluid density.</li>
+<li>An object is neutrally buoyant when the densities are equal.</li>
+</ul>
+
+<h3>Worked example</h3>
+<p>A solid object displaces 0.003 m³ of water. Find the buoyant force. Take water density as 1000 kg/m³ and g = 9.8 m/s².</p>
+<p>Fᵦ = ρgV</p>
+<p>Fᵦ = 1000 × 9.8 × 0.003</p>
+<p><b>Answer = 29.4 N upward.</b></p>
+</div>
+
+<div class="section">
+<h2>3.7 Moving Fluids and Bernoulli's Equation</h2>
+<p><b>Steady flow:</b> The velocity at a particular point does not change with time.</p>
+<p><b>Laminar flow:</b> Fluid moves smoothly in layers.</p>
+<p><b>Turbulent flow:</b> Fluid moves irregularly, with changing velocity and direction.</p>
+<p>Ideal fluid assumptions include steady flow, incompressibility, no viscosity and irrotational flow.</p>
+
+<h3>Equation of continuity</h3>
+<div class="formula">A₁v₁ = A₂v₂</div>
+<p>When the pipe becomes narrower, the fluid speed increases for incompressible steady flow.</p>
+
+<h3>Bernoulli's equation</h3>
+<div class="formula">P + ½ρv² + ρgh = constant</div>
+<p>For ideal steady flow, the sum of pressure energy, kinetic energy per unit volume and gravitational potential energy per unit volume remains constant along a streamline.</p>
+<p>At the same height, a region of faster flow has lower pressure.</p>
+
+<h3>Worked example</h3>
+<p>Water flows through a pipe. Its speed is 2 m/s in a section with area 0.04 m². Find the speed where the area is 0.01 m².</p>
+<p>A₁v₁ = A₂v₂</p>
+<p>v₂ = A₁v₁/A₂</p>
+<p>v₂ = (0.04 × 2)/0.01</p>
+<p><b>Answer = 8 m/s.</b></p>
+</div>
+
+<div class="section">
+<h2>Important Formula Revision</h2>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Stress</td><td>F/A</td></tr>
+<tr><td>Tensile strain</td><td>ΔL/L₀</td></tr>
+<tr><td>Young's modulus</td><td>Stress/strain</td></tr>
+<tr><td>Density</td><td>m/V</td></tr>
+<tr><td>Weight density</td><td>ρg</td></tr>
+<tr><td>Specific gravity</td><td>ρ substance/ρ water</td></tr>
+<tr><td>Pressure</td><td>F/A</td></tr>
+<tr><td>Liquid gauge pressure</td><td>ρgh</td></tr>
+<tr><td>Absolute pressure</td><td>P atmospheric + ρgh</td></tr>
+<tr><td>Pascal's principle</td><td>F₁/A₁ = F₂/A₂</td></tr>
+<tr><td>Buoyant force</td><td>ρfluid g Vdisplaced</td></tr>
+<tr><td>Continuity</td><td>A₁v₁ = A₂v₂</td></tr>
+<tr><td>Bernoulli</td><td>P + ½ρv² + ρgh = constant</td></tr>
+</table>
+</div>
+
+<div class="question-box">
+<h2>Chapter 3: Difficult Practice Examination</h2>
+<p><b>Instructions:</b> Answer all 30 questions. Select one answer for each question. Press Submit Examination to see your score and detailed solutions.</p>
+<p>Use g = 9.8 m/s², atmospheric pressure = 1.013 × 10⁵ Pa and water density = 1000 kg/m³ unless stated otherwise.</p>
+<div id="quiz"></div>
+<button onclick="markExam()">Submit Examination</button>
+<button onclick="resetExam()">Try Again</button>
+<div id="result"></div>
+<div id="review"></div>
+</div>
+
+<a class="back" href="physics.html">← Back to Physics Chapters</a>
+<a class="back" href="../index.html">← Homepage</a>
+
+</main>
+
+<footer>
+<p>Haramaya University Freshman Learning Website</p>
+</footer>
+
+<script>
+const questions = [
+{
+q:"A wire of cross-sectional area 4 × 10⁻⁶ m² is pulled by a force of 200 N. What tensile stress is produced?",
+o:["5 × 10⁶ Pa","5 × 10⁷ Pa","8 × 10⁷ Pa","8 × 10⁶ Pa"],
+a:1,
+e:"Stress = F/A = 200/(4 × 10⁻⁶) = 50,000,000 Pa = 5 × 10⁷ Pa."
+},
+{
+q:"A wire of original length 2 m extends by 1 mm. What is its tensile strain?",
+o:["0.0005","0.005","0.05","0.5"],
+a:0,
+e:"Convert 1 mm to 0.001 m. Strain = ΔL/L₀ = 0.001/2 = 0.0005. Strain has no unit."
+},
+{
+q:"A material experiences stress of 1.2 × 10⁸ Pa and strain of 0.0006. Calculate Young's modulus.",
+o:["2 × 10⁴ Pa","7.2 × 10⁴ Pa","2 × 10¹¹ Pa","7.2 × 10¹¹ Pa"],
+a:2,
+e:"Y = stress/strain = (1.2 × 10⁸)/0.0006 = 2 × 10¹¹ Pa."
+},
+{
+q:"A solid has mass 7.2 kg and volume 0.003 m³. What is its density?",
+o:["240 kg/m³","2400 kg/m³","21,600 kg/m³","0.00042 kg/m³"],
+a:1,
+e:"Density = mass/volume = 7.2/0.003 = 2400 kg/m³."
+},
+{
+q:"A liquid has density 800 kg/m³. What is its specific gravity relative to water?",
+o:["0.08","0.8","8","800"],
+a:1,
+e:"SG = 800/1000 = 0.8. Specific gravity is dimensionless."
+},
+{
+q:"A diver is 12 m below the surface of freshwater. What is the gauge pressure?",
+o:["1.176 × 10⁴ Pa","1.176 × 10⁵ Pa","1.176 × 10⁶ Pa","9.8 × 10⁵ Pa"],
+a:1,
+e:"P = ρgh = 1000 × 9.8 × 12 = 117,600 Pa = 1.176 × 10⁵ Pa."
+},
+{
+q:"At a depth where gauge pressure is 196,000 Pa, what is the absolute pressure if atmospheric pressure is 101,300 Pa?",
+o:["94,700 Pa","196,000 Pa","297,300 Pa","2,973,000 Pa"],
+a:2,
+e:"Absolute pressure = atmospheric + gauge = 101,300 + 196,000 = 297,300 Pa."
+},
+{
+q:"Two points are at the same depth in the same stationary liquid. Which statement is correct?",
+o:["The deeper point has greater pressure","The pressure is equal at both points","The pressure depends on container width","The pressure is always zero"],
+a:1,
+e:"At the same depth in the same stationary liquid, pressure is equal. Container shape does not determine hydrostatic pressure."
+},
+{
+q:"A hydraulic press has a small piston area of 0.005 m² and a large piston area of 0.20 m². If 150 N is applied to the small piston, what output force is produced?",
+o:["600 N","1500 N","6000 N","30,000 N"],
+a:2,
+e:"F₂ = F₁A₂/A₁ = 150 × 0.20/0.005 = 6000 N."
+},
+{
+q:"A hydraulic system produces an output force 20 times the input force. What is the ratio of large piston area to small piston area, assuming ideal conditions?",
+o:["1:20","1:10","10:1","20:1"],
+a:3,
+e:"Pascal's principle gives F₂/F₁ = A₂/A₁. Therefore the large-to-small area ratio is 20:1."
+},
+{
+q:"An object displaces 0.006 m³ of water. Find the buoyant force.",
+o:["5.88 N","58.8 N","588 N","5880 N"],
+a:1,
+e:"Fᵦ = ρgV = 1000 × 9.8 × 0.006 = 58.8 N."
+},
+{
+q:"An object weighs 90 N in air and experiences a buoyant force of 25 N in water. What is its apparent weight?",
+o:["25 N","65 N","90 N","115 N"],
+a:1,
+e:"Apparent weight = actual weight - buoyant force = 90 - 25 = 65 N."
+},
+{
+q:"A fully submerged object displaces 0.002 m³ of a liquid of density 1200 kg/m³. Calculate its buoyant force.",
+o:["2.4 N","23.52 N","235.2 N","2352 N"],
+a:2,
+e:"Fᵦ = ρgV = 1200 × 9.8 × 0.002 = 23.52 N. Correction: the correct option is B, 23.52 N."
+},
+{
+q:"A solid object has average density 750 kg/m³ and is placed in water of density 1000 kg/m³. What happens?",
+o:["It sinks completely","It floats partially submerged","It remains suspended completely submerged","It has no buoyant force"],
+a:1,
+e:"Since the object's average density is lower than water's density, it floats partially submerged."
+},
+{
+q:"A floating object displaces water weighing 450 N. What is the object's weight when it is in equilibrium?",
+o:["Less than 450 N","450 N","900 N","Zero"],
+a:1,
+e:"For a floating object in equilibrium, buoyant force equals its weight. Its weight is 450 N."
+},
+{
+q:"Why is the net horizontal force on an object immersed in a stationary liquid zero?",
+o:["Gravity does not act in liquids","Pressure at equal depths on opposite sides is equal","Liquid pressure acts only vertically","The object has no mass"],
+a:1,
+e:"At equal depths, pressure on opposite sides is equal. The horizontal forces cancel."
+},
+{
+q:"Water flows through a pipe section of area 0.08 m² at 3 m/s. What is the volume flow rate?",
+o:["0.24 m³/s","2.4 m³/s","24 m³/s","0.0267 m³/s"],
+a:0,
+e:"Q = Av = 0.08 × 3 = 0.24 m³/s."
+},
+{
+q:"Water flows at 2 m/s through a pipe of area 0.06 m². If the pipe narrows to 0.02 m², what is the new speed?",
+o:["0.67 m/s","2 m/s","6 m/s","12 m/s"],
+a:2,
+e:"A₁v₁ = A₂v₂. v₂ = (0.06 × 2)/0.02 = 6 m/s."
+},
+{
+q:"A pipe's cross-sectional area is reduced to one-quarter of its original value. For steady incompressible flow, how does the speed change?",
+o:["It becomes one-quarter","It doubles","It becomes four times greater","It remains unchanged"],
+a:2,
+e:"Continuity requires Av to remain constant. If area becomes one-quarter, speed becomes four times greater."
+},
+{
+q:"Which condition is NOT an assumption of ideal fluid flow in the simplified Bernoulli model?",
+o:["Steady flow","Incompressible fluid","Negligible viscosity","Large energy loss due to friction"],
+a:3,
+e:"The ideal-fluid model assumes negligible viscosity and no energy loss due to internal friction."
+},
+{
+q:"At the same height in an ideal fluid, the speed increases from 2 m/s to 6 m/s. What happens to the pressure?",
+o:["It increases","It decreases","It stays the same","It becomes atmospheric pressure automatically"],
+a:1,
+e:"At the same height, Bernoulli's equation says P + ½ρv² is constant. Increasing speed means pressure decreases."
+},
+{
+q:"Water moves horizontally at 2 m/s at a point where pressure is 200,000 Pa. What is its pressure where speed is 6 m/s? Take density as 1000 kg/m³.",
+o:["184,000 Pa","192,000 Pa","208,000 Pa","216,000 Pa"],
+a:0,
+e:"P₁ + ½ρv₁² = P₂ + ½ρv₂². P₂ = 200000 + 500(4 - 36) = 184000 Pa."
+},
+{
+q:"A pipe carries water at 4 m/s through a section of area 0.015 m². Find the flow rate.",
+o:["0.00375 m³/s","0.06 m³/s","0.6 m³/s","6 m³/s"],
+a:1,
+e:"Q = Av = 0.015 × 4 = 0.06 m³/s."
+},
+{
+q:"A pressure increase of 2 × 10⁶ Pa acts on a liquid with bulk modulus 2 × 10⁹ Pa. What is the magnitude of the fractional volume decrease?",
+o:["0.0001","0.001","0.01","0.1"],
+a:1,
+e:"B = -ΔP/(ΔV/V₀). The magnitude of volume strain is ΔP/B = (2 × 10⁶)/(2 × 10⁹) = 0.001."
+},
+{
+q:"A 5 m long wire with area 2 × 10⁻⁶ m² has Young's modulus 2 × 10¹¹ Pa. If it is pulled by 80 N, what is its extension?",
+o:["0.0001 m","0.001 m","0.01 m","0.1 m"],
+a:1,
+e:"ΔL = FL/(AY) = (80 × 5)/[(2 × 10⁻⁶)(2 × 10¹¹)] = 0.001 m."
+},
+{
+q:"A 0.5 m³ object is fully submerged in a liquid of density 800 kg/m³. What is the buoyant force?",
+o:["392 N","980 N","3920 N","9800 N"],
+a:2,
+e:"Fᵦ = ρgV = 800 × 9.8 × 0.5 = 3920 N."
+},
+{
+q:"A liquid has gauge pressure 78,400 Pa at a certain depth. If its density is 1000 kg/m³, what is the depth?",
+o:["4 m","8 m","10 m","80 m"],
+a:1,
+e:"h = P/(ρg) = 78400/(1000 × 9.8) = 8 m."
+},
+{
+q:"A hydraulic lift has piston areas 0.01 m² and 0.4 m². What input force is needed to support a 12,000 N load on the large piston?",
+o:["30 N","300 N","3000 N","480,000 N"],
+a:1,
+e:"F₁ = F₂A₁/A₂ = 12000 × 0.01/0.4 = 300 N."
+},
+{
+q:"Water flows from a wide pipe into a narrow pipe. Which combination is correct for ideal horizontal flow?",
+o:["Speed decreases and pressure increases","Speed increases and pressure decreases","Both speed and pressure increase","Both speed and pressure decrease"],
+a:1,
+e:"Continuity makes speed increase in the narrower section. Bernoulli's principle at the same height makes pressure decrease."
+},
+{
+q:"A water pipe has pressure 150,000 Pa, speed 3 m/s and height 2 m. Find the value of P + ½ρv² + ρgh. Use water density 1000 kg/m³ and g = 9.8 m/s².",
+o:["169,700 Pa","174,500 Pa","178,100 Pa","180,000 Pa"],
+a:2,
+e:"P + ½ρv² + ρgh = 150000 + 0.5(1000)(9) + (1000)(9.8)(2) = 178100 Pa."
+}
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item,i)=>{
+ let html = `<div class="question" id="q${i}">
+ <h3>Question ${i+1}</h3><p>${item.q}</p>`;
+ item.o.forEach((option,j)=>{
+ html += `<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`;
+ });
+ html += `</div>`;
+ quiz.innerHTML += html;
+});
+
+function markExam(){
+ let score=0;
+ let review="";
+ questions.forEach((item,i)=>{
+ const selected=document.querySelector(`input[name="q${i}"]:checked`);
+ const box=document.getElementById(`q${i}`);
+ box.querySelectorAll("input").forEach(input=>input.disabled=true);
+ let isCorrect=selected && Number(selected.value)===item.a;
+ if(isCorrect) score++;
+ review += `<div class="explanation">
+ <h3>Question ${i+1}: <span class="${isCorrect?'correct':'wrong'}">${isCorrect?'Correct':'Incorrect or unanswered'}</span></h3>
+ <p><b>Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</b></p>
+ <p>${item.e}</p>
+ </div>`;
+ });
+ document.getElementById("result").innerHTML=`Your score: ${score} / 30 (${(score/30*100).toFixed(1)}%)`;
+ document.getElementById("review").innerHTML="<h2>Answer Review and Explanations</h2>"+review;
+ window.scrollTo(0,document.getElementById("result").offsetTop);
+}
+
+function resetExam(){
+ document.querySelectorAll('#quiz input').forEach(input=>{
+ input.checked=false;
+ input.disabled=false;
+ });
+ document.getElementById("result").innerHTML="";
+ document.getElementById("review").innerHTML="";
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>

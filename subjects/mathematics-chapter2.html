@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Chapter 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,sans-serif;line-height:1.65}
+header{background:#12345a;color:white;padding:25px;text-align:center}
+main{max-width:1000px;margin:25px auto;padding:18px}
+section{background:white;padding:22px;margin:18px 0;border-radius:12px}
+h2,h3{color:#12345a}
+.formula{background:#e8f3ff;padding:12px;border-left:4px solid #2563eb;margin:12px 0}
+.example{background:#effaf2;padding:12px;border-left:4px solid #16a34a;margin:12px 0}
+a,.btn{display:inline-block;background:#087f5b;color:white;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;margin:5px}
+.back{background:#334155}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+label{display:block;margin:5px 0;cursor:pointer}
+.result{font-weight:bold;color:#087f5b}
+</style>
+</head>
+<body>
+<header>
+<h1>Chapter 2</h1>
+<h2 style="color:white">The Real and Complex Number Systems</h2>
+<p>Detailed notes, worked examples and practice examination</p>
+</header>
+<main>
+<a class="back" href="mathematics.html">← Mathematics Chapters</a>
+
+<section>
+<h2>2.1 The Real Number System</h2>
+<p>Numbers are used for counting, measuring and solving mathematical problems. The real number system includes natural numbers, integers, rational numbers and irrational numbers.</p>
+
+<h3>2.1.1 Natural Numbers (N)</h3>
+<p>Natural numbers are counting numbers.</p>
+<div class="formula">N = {1, 2, 3, 4, 5, ...}</div>
+<p><b>Addition:</b> Adding two natural numbers gives a natural number.</p>
+<div class="example">3 + 5 = 8</div>
+<p><b>Multiplication:</b> Multiplying two natural numbers gives a natural number.</p>
+<div class="example">3 × 4 = 12</div>
+<p><b>Subtraction:</b> Natural numbers are not closed under subtraction because the answer may be negative.</p>
+<div class="example">3 − 5 = −2, and −2 is not a natural number.</div>
+<p><b>Division:</b> Natural numbers are not closed under division because the answer may be a fraction.</p>
+<div class="example">5 ÷ 2 = 2.5</div>
+
+<h3>Prime and Composite Numbers</h3>
+<p>A prime number has exactly two positive factors: 1 and itself.</p>
+<div class="example">2, 3, 5, 7 and 11 are prime numbers.</div>
+<p>A composite number has more than two positive factors.</p>
+<div class="example">4, 6, 8, 9 and 10 are composite numbers. The number 1 is neither prime nor composite.</div>
+
+<h3>Greatest Common Factor (GCF)</h3>
+<p>The GCF is the largest number that divides two or more numbers exactly.</p>
+<div class="example"><b>Find the GCF of 12 and 18.</b><br>
+Factors of 12: 1, 2, 3, 4, 6, 12.<br>
+Factors of 18: 1, 2, 3, 6, 9, 18.<br>
+The greatest common factor is <b>6</b>.</div>
+
+<h3>Least Common Multiple (LCM)</h3>
+<p>The LCM is the smallest positive number that is a multiple of two or more numbers.</p>
+<div class="example"><b>Find the LCM of 4 and 6.</b><br>
+Multiples of 4: 4, 8, 12, 16, ...<br>
+Multiples of 6: 6, 12, 18, ...<br>
+The smallest common multiple is <b>12</b>.</div>
+
+<h3>Well-Ordering Principle</h3>
+<p>Every non-empty set of natural numbers has a smallest element.</p>
+<div class="example">In the set {5, 8, 10, 12}, the smallest element is 5.</div>
+
+<h3>Mathematical Induction</h3>
+<p>Mathematical induction is a method used to prove statements about natural numbers.</p>
+<p>It has three main steps:</p>
+<ol>
+<li><b>Base step:</b> Check that the statement is true for n = 1 (or the first required value).</li>
+<li><b>Inductive hypothesis:</b> Assume the statement is true for n = k.</li>
+<li><b>Inductive step:</b> Use the assumption to prove it is true for n = k + 1.</li>
+</ol>
+<div class="example">
+<b>Example: Prove that 1 + 2 + ... + n = n(n + 1)/2.</b><br><br>
+Step 1: For n = 1:<br>
+Left side = 1.<br>
+Right side = 1(1 + 1)/2 = 1.<br>
+Both sides are equal.<br><br>
+Step 2: Assume it is true for n = k:<br>
+1 + 2 + ... + k = k(k + 1)/2.<br><br>
+Step 3: For n = k + 1:<br>
+1 + 2 + ... + k + (k + 1)<br>
+= k(k + 1)/2 + (k + 1)<br>
+= (k + 1)(k + 2)/2.<br>
+This is the required formula with n = k + 1.
+</div>
+
+<h3>2.1.2 Integers (Z)</h3>
+<p>Integers include negative whole numbers, zero and positive whole numbers.</p>
+<div class="formula">Z = {..., −3, −2, −1, 0, 1, 2, 3, ...}</div>
+<p>Examples: −5, −1, 0, 4 and 10 are integers. The number 2.5 is not an integer.</p>
+
+<h3>2.1.3 Rational Numbers (Q)</h3>
+<p>A rational number can be written as a fraction a/b, where a and b are integers and b is not zero.</p>
+<div class="formula">Q = {a/b : a,b ∈ Z and b ≠ 0}</div>
+<div class="example">1/2, 3/4, −5/2 and 7 are rational numbers. Note that 7 = 7/1.</div>
+<p>Terminating decimals and repeating decimals are rational numbers.</p>
+<div class="example">0.5 = 1/2 and 0.333... = 1/3.</div>
+
+<h3>Irrational Numbers</h3>
+<p>An irrational number cannot be written as a fraction of two integers. Its decimal form does not terminate and does not repeat in a fixed pattern.</p>
+<div class="example">√2, √3 and π are irrational numbers.</div>
+
+<h3>2.1.4 Real Numbers (R)</h3>
+<p>Real numbers include all rational and irrational numbers.</p>
+<div class="formula">Real numbers = Rational numbers ∪ Irrational numbers</div>
+<p>Every real number can be represented by a point on the number line.</p>
+
+<h3>Intervals</h3>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+<tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td>(2, 5)</td><td>2 and 5 are not included</td></tr>
+<tr><td>[2, 5]</td><td>2 and 5 are included</td></tr>
+<tr><td>[2, 5)</td><td>2 included, 5 excluded</td></tr>
+<tr><td>(2, 5]</td><td>2 excluded, 5 included</td></tr>
+</table>
+
+<h3>Upper and Lower Bounds</h3>
+<p>An upper bound is a number greater than or equal to every element of a set. A lower bound is a number less than or equal to every element.</p>
+<div class="example">For A = {1, 2, 3, 4}, 4, 5 and 6 are upper bounds. 1, 0 and −1 are lower bounds.</div>
+<p>The <b>least upper bound</b> is the smallest upper bound. The <b>greatest lower bound</b> is the largest lower bound.</p>
+<p>The completeness property of real numbers says that every non-empty set of real numbers that has an upper bound has a least upper bound in the real numbers.</p>
+
+<h2>2.2 The Complex Number System</h2>
+<p>Complex numbers allow us to solve equations such as x² + 1 = 0, which have no real-number solution.</p>
+<div class="formula">i² = −1</div>
+<p>A complex number has the form:</p>
+<div class="formula">z = a + bi</div>
+<ul>
+<li>a is the real part: Re(z) = a.</li>
+<li>b is the imaginary part: Im(z) = b.</li>
+<li>i is the imaginary unit, where i² = −1.</li>
+</ul>
+<div class="example">For z = 3 + 4i, the real part is 3 and the imaginary part is 4.</div>
+
+<h3>Plotting Complex Numbers</h3>
+<p>A complex number a + bi is represented by the point (a, b) on the complex plane. The horizontal axis is the real axis, and the vertical axis is the imaginary axis.</p>
+<div class="example">For z = 2 + 3i, plot the point (2, 3).</div>
+
+<h3>Operations on Complex Numbers</h3>
+<p><b>Addition:</b> Add the real parts together and the imaginary parts together.</p>
+<div class="example">(2 + 3i) + (4 + 5i) = 6 + 8i</div>
+<p><b>Subtraction:</b> Subtract corresponding parts.</p>
+<div class="example">(5 + 4i) − (2 + i) = 3 + 3i</div>
+<p><b>Multiplication:</b> Expand the brackets and use i² = −1.</p>
+<div class="example">
+(2 + 3i)(1 + 2i)<br>
+= 2 + 4i + 3i + 6i²<br>
+= 2 + 7i − 6<br>
+= −4 + 7i
+</div>
+<p><b>Division:</b> Multiply the numerator and denominator by the conjugate of the denominator.</p>
+<div class="example">
+(1 + i)/(1 − i)<br>
+Multiply by (1 + i)/(1 + i):<br>
+= (1 + i)² / (1 − i²)<br>
+= (1 + 2i − 1)/2<br>
+= i
+</div>
+
+<h3>Conjugate of a Complex Number</h3>
+<p>If z = a + bi, its conjugate is written as z̄ = a − bi.</p>
+<div class="example">If z = 3 + 4i, then z̄ = 3 − 4i.</div>
+
+<h3>Modulus (Norm)</h3>
+<p>The modulus is the distance of a complex number from the origin.</p>
+<div class="formula">|z| = √(a² + b²)</div>
+<div class="example">For z = 3 + 4i:<br>
+|z| = √(3² + 4²) = √25 = 5.</div>
+
+<h3>Additive and Multiplicative Inverses</h3>
+<p>The additive inverse of z is −z. Adding them gives zero.</p>
+<div class="example">For z = 3 + 2i, the additive inverse is −3 − 2i.</div>
+<p>The multiplicative inverse of a non-zero complex number is:</p>
+<div class="formula">1/z = z̄ / |z|²</div>
+<div class="example">For z = 1 + i:<br>
+1/z = (1 − i)/2.</div>
+
+<h3>Argument of a Complex Number</h3>
+<p>The argument is the angle θ made by the line from the origin to the complex point with the positive real axis.</p>
+<div class="formula">tan θ = b/a</div>
+<p>Always check the quadrant of the point before choosing the angle.</p>
+
+<h3>Polar Form</h3>
+<p>A complex number can be written in polar form as:</p>
+<div class="formula">z = r(cos θ + i sin θ)</div>
+<p>Here, r is the modulus and θ is the argument.</p>
+<div class="example">For z = 1 + i:<br>
+r = √(1² + 1²) = √2.<br>
+θ = 45°.<br>
+Polar form = √2(cos 45° + i sin 45°).</div>
+
+<h3>Extraction of Roots</h3>
+<p>The nth roots of a complex number in polar form are found using:</p>
+<div class="formula">
+zₖ = r^(1/n)[cos((θ + 360°k)/n) + i sin((θ + 360°k)/n)]
+</div>
+<p>where k = 0, 1, 2, ..., n − 1, when angles are measured in degrees.</p>
+<div class="example">To find the square roots of 1, write 1 = cos 0° + i sin 0°.<br>
+The two roots are cos 0° + i sin 0° = 1 and cos 180° + i sin 180° = −1.</div>
+</section>
+
+<section>
+<h2>Chapter 2 Practice Examination</h2>
+<p>Choose one answer for each question. You will receive a score out of 30 and explanations.</p>
+<form id="quiz"></form>
+<button class="btn" type="button" onclick="markQuiz()">Mark My Answers</button>
+<button class="btn" type="button" onclick="resetQuiz()">Try Again</button>
+<div id="score" class="result"></div>
+<div id="answers"></div>
+</section>
+</main>
+<script>
+const questions=[
+["Which set contains counting numbers?",["Integers","Natural numbers","Complex numbers","Irrational numbers"],1,"Natural numbers are counting numbers: 1, 2, 3, ..."],
+["Which is a natural number?",["−3","0","5","1/2"],2,"5 is a positive counting number."],
+["Which number is an integer?",["2.5","−4","1/3","√2"],1,"Integers include negative and positive whole numbers and zero."],
+["Which operation is always closed in natural numbers?",["Subtraction","Division","Addition","None"],2,"Adding two natural numbers gives a natural number."],
+["What is 3 + 8?",["10","11","12","13"],1,"3 + 8 = 11."],
+["Which is a prime number?",["9","12","7","15"],2,"7 has exactly two positive factors: 1 and 7."],
+["Which number is neither prime nor composite?",["1","2","4","9"],0,"The number 1 has only one positive factor."],
+["What is the GCF of 12 and 18?",["3","4","6","12"],2,"The greatest common factor is 6."],
+["What is the LCM of 4 and 6?",["8","10","12","24"],2,"12 is the smallest positive multiple common to both."],
+["The well-ordering principle applies to:",["Natural numbers","Only negative numbers","Complex numbers only","Fractions only"],0,"Every non-empty set of natural numbers has a smallest element."],
+["The first step of mathematical induction is:",["Assume the answer","Check the base case","Stop the proof","Draw a graph"],1,"First show the statement is true for the starting value."],
+["The inductive hypothesis assumes the statement is true for:",["n = 0 always","n = k","n = k + 2","Every real number"],1,"Assume it holds for an arbitrary natural number k."],
+["Which set contains negative whole numbers, zero and positive whole numbers?",["N","Z","Q only","None"],1,"Z is the set of integers."],
+["Which is a rational number?",["√2","π","3/4","√3"],2,"3/4 is a ratio of two integers."],
+["Which is irrational?",["1/2","0.25","√2","5"],2,"√2 cannot be expressed as a ratio of integers."],
+["Every integer is also a:",["Rational number","Irrational number","Non-real number","Prime number"],0,"An integer n can be written as n/1."],
+["Which is a real number?",["√5","2 + 3i","i","None"],0,"√5 is an irrational real number."],
+["Which interval includes both endpoints?",["(1,4)","[1,4]","(1,4]","[1,4)"],1,"Square brackets mean the endpoint is included."],
+["An upper bound is a number that is:",["Less than every element","Greater than or equal to every element","Always zero","Always negative"],1,"An upper bound is at least as large as every element."],
+["The symbol for complex numbers is:",["N","Z","Q","C"],3,"C denotes the complex number system."],
+["The imaginary unit satisfies:",["i = 1","i² = −1","i² = 1","i = 0"],1,"The defining property of i is i² = −1."],
+["For z = 3 + 4i, the real part is:",["4","3","7","−3"],1,"The real part is the number without i: 3."],
+["For z = 3 + 4i, the imaginary part is:",["3","7","4","−4"],2,"The coefficient of i is 4."],
+["What is (2 + 3i) + (1 + 2i)?",["3 + 5i","2 + 6i","3 + i","1 + 5i"],0,"Add real parts 2 + 1 and imaginary parts 3i + 2i."],
+["What is (5 + 4i) − (2 + i)?",["7 + 5i","3 + 3i","3 + 5i","7 + 3i"],1,"Subtract real parts and imaginary parts: 3 + 3i."],
+["The conjugate of 3 + 4i is:",["3 + 4i","−3 + 4i","3 − 4i","−3 − 4i"],2,"Change the sign of the imaginary part."],
+["The modulus of 3 + 4i is:",["4","5","7","25"],1,"√(3² + 4²) = √25 = 5."],
+["The additive inverse of 2 + 3i is:",["2 − 3i","−2 + 3i","−2 − 3i","3 + 2i"],2,"The additive inverse is the number that gives zero when added."],
+["The polar form of a complex number uses:",["Only x and y","Modulus and argument","Only integers","Only fractions"],1,"Polar form uses r and the angle θ."],
+["The complex plane has:",["Two real axes","A real and an imaginary axis","Only a vertical axis","No axes"],1,"The horizontal axis is real and the vertical axis is imaginary."]
+];
+function showQuiz(){document.getElementById("quiz").innerHTML=questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div>`).join("");}
+function markQuiz(){let score=0,html="";questions.forEach((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');let ok=a&&Number(a.value)===q[2];if(ok)score++;html+=`<p><b>${i+1}. ${ok?"Correct":"Incorrect"}.</b> Correct answer: ${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}<br>${q[3]}</p>`});document.getElementById("score").textContent="Your score: "+score+" / 30";document.getElementById("answers").innerHTML=html;}
+function resetQuiz(){showQuiz();document.getElementById("score").textContent="";document.getElementById("answers").innerHTML="";}
+showQuiz();
+</script>
+</body>
+</html>

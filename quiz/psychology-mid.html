@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychology Mid Examination</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    color: #d1fae5;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.exam-info, .question-card, .result {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.exam-info {
+    line-height: 1.7;
+}
+
+.progress-container {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-bar {
+    background: #059669;
+    width: 0%;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.question-card h3 {
+    color: #065f46;
+    line-height: 1.5;
+}
+
+.options label {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.options label:hover {
+    background: #ecfdf5;
+    border-color: #059669;
+}
+
+.options input {
+    margin-right: 9px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    background: #047857;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    background: #065f46;
+}
+
+#resetBtn {
+    background: #475569;
+}
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.result h2 {
+    color: #065f46;
+}
+
+.explanation {
+    margin-top: 12px;
+    padding: 12px;
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    border-radius: 5px;
+    line-height: 1.6;
+}
+
+.correct {
+    border: 2px solid #16a34a !important;
+}
+
+.incorrect {
+    border: 2px solid #dc2626 !important;
+}
+
+footer {
+    text-align: center;
+    background: #064e3b;
+    color: white;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+footer a {
+    color: #facc15;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    .question-card, .exam-info {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PSYCHOLOGY MID EXAMINATION</h1>
+    <p>Haramaya University - Freshman Learning Website</p>
+</header>
+
+<div class="container">
+
+    <div class="exam-info">
+        <h2>Examination Instructions</h2>
+        <p><strong>Number of Questions:</strong> 30</p>
+        <p><strong>Total Marks:</strong> 30</p>
+        <p><strong>Coverage:</strong> Chapters 1–5</p>
+        <p><strong>Question Type:</strong> Difficult scenario-based MCQs</p>
+        <p><strong>Instructions:</strong> Read each situation carefully. Select the best answer for every question, then submit your examination.</p>
+
+        <p id="progressText">Answered: 0 / 30</p>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <button onclick="submitExam()">Submit Examination</button>
+    <button id="resetBtn" onclick="resetExam()">Reset Exam</button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <a href="../subjects/psychology.html">Back to Psychology</a>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+q: "A teacher observes that students perform poorly in mathematics. Instead of immediately blaming their intelligence, she investigates their study habits, emotional condition, teaching environment and previous experiences. Which characteristic of psychology is best demonstrated?",
+o: ["Psychology studies only observable behavior", "Psychology uses a scientific and systematic approach to understand behavior", "Psychology explains behavior only through biological factors", "Psychology avoids studying individual differences"],
+a: 1,
+e: "Psychology uses systematic investigation and considers multiple factors that may influence behavior."
+},
+
+{
+q: "A researcher wants to determine whether sleep deprivation causes poor examination performance. Which research method would provide the strongest evidence of a causal relationship?",
+o: ["Case study of one student", "Naturalistic observation", "Controlled experiment with appropriate groups", "Interview with teachers"],
+a: 2,
+e: "A controlled experiment manipulates an independent variable and measures its effect while controlling other factors."
+},
+
+{
+q: "A psychologist studies how childhood experiences and unconscious conflicts influence an adult's behavior. Which perspective is most closely related to this explanation?",
+o: ["Behavioral perspective", "Psychodynamic perspective", "Humanistic perspective", "Cognitive perspective"],
+a: 1,
+e: "The psychodynamic perspective emphasizes unconscious processes and early experiences."
+},
+
+{
+q: "A student explains that his fear of public speaking developed after classmates laughed at him during a presentation. Which perspective most directly emphasizes the effect of this learned experience?",
+o: ["Behavioral perspective", "Structuralism", "Biological perspective", "Evolutionary perspective"],
+a: 0,
+e: "The behavioral perspective explains behavior through learning and environmental experiences."
+},
+
+{
+q: "Two students experience the same difficult examination. One becomes anxious, while the other feels challenged and motivated. What does this difference best demonstrate?",
+o: ["All people respond identically to environmental events", "Behavior is determined only by genetics", "Individual differences influence psychological responses", "Emotions are unrelated to thinking"],
+a: 2,
+e: "People interpret and respond to similar situations differently because of individual differences and experiences."
+},
+
+{
+q: "A child receives praise every time she completes her homework. After several weeks, she completes homework more regularly. Which learning principle explains this behavior?",
+o: ["Positive reinforcement", "Negative punishment", "Extinction", "Classical conditioning"],
+a: 0,
+e: "Positive reinforcement introduces a desirable consequence to increase the likelihood of a behavior."
+},
+
+{
+q: "A driver regularly wears a seat belt because the unpleasant warning sound stops when the belt is fastened. This is an example of:",
+o: ["Positive punishment", "Negative reinforcement", "Positive reinforcement", "Extinction"],
+a: 1,
+e: "Negative reinforcement removes an unpleasant stimulus to increase a behavior."
+},
+
+{
+q: "A student becomes anxious whenever he hears the examination bell because it has repeatedly been associated with difficult examinations. Which process best explains this response?",
+o: ["Operant conditioning", "Observational learning", "Classical conditioning", "Insight learning"],
+a: 2,
+e: "Classical conditioning occurs when a previously neutral stimulus becomes associated with a stimulus that naturally produces a response."
+},
+
+{
+q: "A child watches an older brother solve problems patiently and later begins using the same strategy. Which learning process is demonstrated?",
+o: ["Trial-and-error learning", "Observational learning", "Classical conditioning", "Habituation"],
+a: 1,
+e: "Observational learning occurs when someone learns by watching and imitating another person's behavior."
+},
+
+{
+q: "A lecturer stops giving attention to a student's repeated disruptive jokes. Over time, the jokes become less frequent. Which principle is most likely responsible?",
+o: ["Positive reinforcement", "Generalization", "Extinction", "Negative reinforcement"],
+a: 2,
+e: "Extinction occurs when a previously reinforced behavior decreases because reinforcement is no longer provided."
+},
+
+{
+q: "A student understands a difficult concept after suddenly recognizing how several previously learned ideas fit together. This is best described as:",
+o: ["Insight learning", "Classical conditioning", "Negative reinforcement", "Stimulus generalization"],
+a: 0,
+e: "Insight learning involves suddenly understanding relationships among parts of a problem."
+},
+
+{
+q: "A person remembers a phone number for a few seconds while dialing it, but forgets it immediately afterward. Which memory system is primarily involved?",
+o: ["Long-term memory", "Sensory memory", "Working or short-term memory", "Procedural memory"],
+a: 2,
+e: "Working or short-term memory temporarily holds and processes a limited amount of information."
+},
+
+{
+q: "A student studies a topic repeatedly over several days instead of studying everything in one night. Why is this strategy generally more effective?",
+o: ["It prevents all forms of forgetting", "It uses spaced practice to strengthen long-term retention", "It eliminates the need for understanding", "It increases sensory memory capacity"],
+a: 1,
+e: "Spaced practice distributes learning over time and usually improves long-term retention."
+},
+
+{
+q: "After learning a new password, a student struggles to remember the old password. Which concept best explains this difficulty?",
+o: ["Retroactive interference", "Proactive interference", "Sensory adaptation", "Repression"],
+a: 0,
+e: "Retroactive interference occurs when newly learned information interferes with remembering previously learned information."
+},
+
+{
+q: "A student cannot remember a formula during an examination but recalls it later when seeing the same textbook page used during revision. This suggests that memory retrieval is influenced by:",
+o: ["Intelligence alone", "Retrieval cues", "Physical growth", "Punishment"],
+a: 1,
+e: "Retrieval cues provide reminders or associations that help access stored information."
+},
+
+{
+q: "A student studies because she genuinely enjoys discovering new ideas, even when no marks or rewards are offered. What motivates her?",
+o: ["Extrinsic motivation", "Negative reinforcement", "Intrinsic motivation", "External punishment"],
+a: 2,
+e: "Intrinsic motivation comes from internal interest, enjoyment or satisfaction."
+},
+
+{
+q: "A university student chooses to study hard mainly because he expects a scholarship as a reward. This is an example of:",
+o: ["Intrinsic motivation", "Extrinsic motivation", "Unconscious motivation", "Emotional regulation"],
+a: 1,
+e: "Extrinsic motivation involves performing an activity to obtain an external reward or avoid punishment."
+},
+
+{
+q: "A student has not eaten for many hours. Hunger becomes a strong influence on her behavior, leading her to search for food. Which explanation is most appropriate?",
+o: ["A physiological need can motivate behavior", "Personality completely controls hunger", "Memory eliminates biological needs", "Emotion has no relationship with motivation"],
+a: 0,
+e: "Physiological needs such as hunger can create internal states that energize goal-directed behavior."
+},
+
+{
+q: "A student feels nervous before presenting a research project. She notices her increased heartbeat, identifies the situation as challenging and prepares carefully. Which ability is she demonstrating?",
+o: ["Forgetting", "Emotional awareness and regulation", "Classical conditioning only", "Personality disorder"],
+a: 1,
+e: "Emotional awareness involves recognizing emotions, while regulation involves managing responses constructively."
+},
+
+{
+q: "Two people experience the same physical changes, such as increased heartbeat. One interprets the situation as excitement and the other as fear. Which conclusion is most reasonable?",
+o: ["Physical arousal always produces exactly the same emotion", "Emotion is completely independent of interpretation", "Cognitive interpretation can influence emotional experience", "Emotions are always learned through punishment"],
+a: 2,
+e: "Cognitive interpretations of a situation can influence how physiological arousal is experienced and labeled."
+},
+
+{
+q: "A student is highly sociable, enjoys group discussions and feels energized when meeting new people. Which Big Five personality dimension is most clearly demonstrated?",
+o: ["Neuroticism", "Extraversion", "Conscientiousness", "Openness"],
+a: 1,
+e: "Extraversion is associated with sociability, assertiveness and positive engagement with social situations."
+},
+
+{
+q: "An employee consistently completes assignments on time, plans carefully and pays attention to details. Which Big Five personality trait is strongest?",
+o: ["Conscientiousness", "Agreeableness", "Neuroticism", "Extraversion"],
+a: 0,
+e: "Conscientiousness involves organization, responsibility, discipline and goal-directed behavior."
+},
+
+{
+q: "A student frequently worries about possible failure, becomes emotionally upset easily and experiences strong anxiety. Which Big Five dimension is most relevant?",
+o: ["Openness", "Agreeableness", "Neuroticism", "Conscientiousness"],
+a: 2,
+e: "Neuroticism is associated with emotional instability and a tendency to experience negative emotions."
+},
+
+{
+q: "A counselor encourages a student to recognize personal strengths, accept weaknesses and work toward becoming the best version of herself. Which theoretical approach is most closely reflected?",
+o: ["Humanistic approach", "Behaviorist approach", "Structuralist approach", "Reflex approach"],
+a: 0,
+e: "Humanistic psychology emphasizes personal growth, self-acceptance and self-actualization."
+},
+
+{
+q: "A researcher gives the same personality questionnaire to a person on two different occasions and obtains very similar results. What quality of the test is being demonstrated?",
+o: ["Validity", "Reliability", "Subjectivity", "Randomization"],
+a: 1,
+e: "Reliability refers to the consistency of measurement across repeated assessments or equivalent conditions."
+},
+
+{
+q: "A personality test claims to measure leadership ability but mainly asks questions about mathematical calculations. What is the main problem?",
+o: ["High reliability", "High objectivity", "Poor validity", "Strong generalization"],
+a: 2,
+e: "Validity concerns whether an assessment actually measures the characteristic it claims to measure."
+},
+
+{
+q: "A student is quiet in class but very talkative with close friends. Which statement best explains this observation?",
+o: ["Personality cannot change across situations", "Behavior can vary depending on the social situation", "The student necessarily has two personalities", "Personality is determined only by intelligence"],
+a: 1,
+e: "Personality describes relatively stable patterns, but behavior can still change according to the situation and social environment."
+},
+
+{
+q: "A child learns to cooperate because parents consistently demonstrate cooperation and encourage similar behavior. Which explanation combines personality development with learning?",
+o: ["Personality is entirely inherited", "Social experiences can influence personality development", "Personality is unrelated to the environment", "Learning stops during childhood"],
+a: 1,
+e: "Environmental experiences, including family interactions and social learning, contribute to personality development."
+},
+
+{
+q: "A person is described as kind, cooperative and considerate toward others. Which Big Five dimension is most closely associated with these characteristics?",
+o: ["Agreeableness", "Neuroticism", "Openness", "Extraversion"],
+a: 0,
+e: "Agreeableness involves cooperation, compassion, trust and concern for other people."
+},
+
+{
+q: "A student wants to improve academic performance. She sets personal goals, studies because she values learning, manages her emotions and consistently practices. Which explanation best integrates the psychology concepts studied?",
+o: ["Performance is controlled only by intelligence", "Motivation, learning, memory and personality can interact to influence behavior", "Memory is the only factor affecting achievement", "Personality makes learning strategies unnecessary"],
+a: 1,
+e: "Human behavior and academic performance are influenced by interacting psychological processes, including motivation, learning, memory and personality."
+}
+
+];
+
+const quiz = document.getElementById("quiz");
+
+function loadQuestions() {
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = "question" + index;
+
+        let html = `<h3>Question ${index + 1}. ${q.q}</h3><div class="options">`;
+
+        q.o.forEach((option, optionIndex) => {
+            html += `
+                <label>
+                    <input type="radio" name="q${index}" value="${optionIndex}"
+                    onchange="updateProgress()">
+                    ${String.fromCharCode(65 + optionIndex)}. ${option}
+                </label>
+            `;
+        });
+
+        html += `</div>
+        <div class="explanation" id="explanation${index}" style="display:none"></div>`;
+
+        card.innerHTML = html;
+        quiz.appendChild(card);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    let answered = 0;
+
+    questions.forEach((q, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("progressText").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const explanation = document.getElementById("explanation" + index);
+        const card = document.getElementById("question" + index);
+        const labels = card.querySelectorAll("label");
+
+        labels.forEach(label => {
+            label.classList.remove("correct", "incorrect");
+        });
+
+        if (!selected) {
+            unanswered++;
+        } else if (Number(selected.value) === q.a) {
+            score++;
+        }
+
+        labels[q.a].classList.add("correct");
+
+        if (selected && Number(selected.value) !== q.a) {
+            labels[Number(selected.value)].classList.add("incorrect");
+        }
+
+        explanation.style.display = "block";
+        explanation.innerHTML =
+            `<strong>Correct answer:</strong> ${String.fromCharCode(65 + q.a)}. ${q.o[q.a]}<br>
+             <strong>Explanation:</strong> ${q.e}`;
+    });
+
+    const percentage = Math.round((score / questions.length) * 100);
+
+    let message = "";
+
+    if (percentage >= 80) {
+        message = "Excellent performance! You have a strong understanding of Psychology.";
+    } else if (percentage >= 60) {
+        message = "Good work! Review the explanations to improve further.";
+    } else if (percentage >= 50) {
+        message = "You passed, but more revision is needed.";
+    } else {
+        message = "Keep practicing. Review the chapters and try again.";
+    }
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+    result.innerHTML = `
+        <h2>Examination Result</h2>
+        <h1>${score} / ${questions.length}</h1>
+        <h2>${percentage}%</h2>
+        <p><strong>Correct answers:</strong> ${score}</p>
+        <p><strong>Incorrect or unanswered:</strong> ${questions.length - score}</p>
+        <p><strong>Unanswered questions:</strong> ${unanswered}</p>
+        <h3>${message}</h3>
+        <p>Green indicates the correct answer. Red indicates your incorrect selection.</p>
+    `;
+
+    result.scrollIntoView({behavior: "smooth"});
+}
+
+function resetExam() {
+    if (confirm("Are you sure you want to reset the examination?")) {
+        loadQuestions();
+        document.getElementById("result").style.display = "none";
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+loadQuestions();
+
+</script>
+
+</body>
+</html>

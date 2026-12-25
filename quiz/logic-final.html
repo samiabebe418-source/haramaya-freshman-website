@@ -1,0 +1,805 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Logic Final Exam - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(120deg, #075b38, #15945c);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.info, .question, .result {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.info {
+    line-height: 1.7;
+}
+
+.progress-box {
+    height: 12px;
+    background: #dce5df;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #15945c;
+    transition: 0.3s;
+}
+
+.question h3 {
+    color: #087044;
+    line-height: 1.5;
+}
+
+.case {
+    background: #f0f7f2;
+    border-left: 4px solid #15945c;
+    padding: 14px;
+    border-radius: 7px;
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #d5ded8;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.option:hover {
+    background: #edf8f0;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 5px 8px 0;
+    color: white;
+    background: #087044;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.reset {
+    background: #64748b;
+}
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.score {
+    font-size: 32px;
+    font-weight: bold;
+    color: #087044;
+}
+
+.explanation {
+    display: none;
+    background: #f0f7f2;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 7px;
+    line-height: 1.6;
+}
+
+.correct {
+    border: 2px solid #16a34a;
+    background: #f0fdf4;
+}
+
+.incorrect {
+    border: 2px solid #dc2626;
+    background: #fef2f2;
+}
+
+.home {
+    display: inline-block;
+    margin: 20px 0;
+    color: #087044;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #075b38;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    .question, .info {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LOGIC FINAL EXAM</h1>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>30 Advanced Case-Based Questions</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+    <h2>Examination Instructions</h2>
+    <p><b>Total questions:</b> 30</p>
+    <p><b>Total marks:</b> 30</p>
+    <p><b>Question type:</b> Multiple choice</p>
+    <p><b>Recommended time:</b> 50 minutes</p>
+
+    <p>
+        Read each case carefully. Some questions contain arguments
+        that sound convincing but have hidden weaknesses.
+        Evaluate the evidence before choosing your answer.
+    </p>
+
+    <p><b>Questions answered: <span id="answered">0</span>/30</b></p>
+
+    <div class="progress-box">
+        <div id="progress"></div>
+    </div>
+</div>
+
+<form id="examForm">
+    <div id="questions"></div>
+
+    <button type="button" onclick="submitExam()">
+        Submit Examination
+    </button>
+
+    <button type="button" class="reset" onclick="resetExam()">
+        Reset Exam
+    </button>
+</form>
+
+<div class="result" id="result">
+    <h2>Examination Result</h2>
+    <div class="score" id="score"></div>
+    <p id="percentage"></p>
+    <h3 id="message"></h3>
+    <p id="correctCount"></p>
+    <p id="wrongCount"></p>
+    <p>Green borders show correct answers. Red borders show incorrect answers.</p>
+</div>
+
+<a href="../subjects/logic.html" class="home">
+    ← Back to Logic Course
+</a>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>Logic Final Examination</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+case: "A university claims that a new teaching method improves student performance. It compares two groups: one uses the new method and another uses the traditional method. However, the first group consists mostly of students with higher previous grades.",
+q: "What is the most important weakness in the university's conclusion?",
+options: [
+"The study has too many students.",
+"The groups may differ in ability before the method is introduced.",
+"The traditional method is automatically better.",
+"Student performance cannot be measured."
+],
+answer: 1,
+why: "The groups were not necessarily comparable at the beginning. Previous academic ability is a possible confounding variable, so the improvement cannot confidently be attributed to the teaching method."
+},
+
+{
+case: "A researcher argues: 'If a country invests effectively in education, its literacy rate will improve. The literacy rate improved this year. Therefore, the country must have invested effectively in education.'",
+q: "Which logical error appears in this argument?",
+options: [
+"Modus ponens",
+"Modus tollens",
+"Affirming the consequent",
+"Denial of the antecedent"
+],
+answer: 2,
+why: "The structure is If P then Q; Q; therefore P. This is affirming the consequent. Literacy may improve for other reasons."
+},
+
+{
+case: "A community leader says: 'If we allow one family to build a house near the river, soon every family will build there, the riverbank will be destroyed, and the whole community will lose its water supply.' No evidence is given for this chain of events.",
+q: "What is the strongest criticism of the leader's argument?",
+options: [
+"The argument uses too many examples.",
+"The argument assumes a chain of consequences without sufficient support.",
+"The argument contains a mathematical contradiction.",
+"The argument proves that construction is harmless."
+],
+answer: 1,
+why: "The leader assumes that one permission will inevitably lead to several extreme consequences. This is an unsupported slippery-slope argument."
+},
+
+{
+case: "A student claims that a particular medicine is effective because three people in the student's village recovered after using it. The student does not consider other treatments or the possibility of natural recovery.",
+q: "Which additional evidence would best strengthen the claim?",
+options: [
+"More stories from people who already believe in the medicine.",
+"A controlled study comparing treated and untreated groups.",
+"The opinion of the medicine seller.",
+"The fact that the medicine has an attractive package."
+],
+answer: 1,
+why: "A well-designed controlled study helps compare outcomes and investigate whether the medicine itself caused the improvement."
+},
+
+{
+case: "A lecturer says: 'Either students must accept every university policy without criticism, or they are against the development of the university.'",
+q: "Which fallacy is most clearly present?",
+options: [
+"False dilemma",
+"Appeal to ignorance",
+"Valid deduction",
+"Strong analogy"
+],
+answer: 0,
+why: "The lecturer presents only two extreme choices. Students can support university development while reasonably criticizing particular policies."
+},
+
+{
+case: "A manager argues: 'Every employee who completes the required training receives a certificate. Abdi did not receive a certificate. Therefore, Abdi did not complete the required training.'",
+q: "Assuming the first statement is true, what is the argument's logical form?",
+options: [
+"Modus ponens",
+"Modus tollens",
+"Affirming the consequent",
+"Equivocation"
+],
+answer: 1,
+why: "If P then Q; not Q; therefore not P. This is modus tollens."
+},
+
+{
+case: "A newspaper reports that crime increased in a city after new streetlights were installed. An editorial concludes that streetlights cause crime.",
+q: "What is the best response from a critical thinker?",
+options: [
+"Accept the conclusion because the events happened in sequence.",
+"Reject all newspaper reports.",
+"Investigate other possible causes and compare relevant data.",
+"Conclude that streetlights always reduce crime."
+],
+answer: 2,
+why: "Temporal sequence alone does not establish causation. Other changes in the city may explain the increase."
+},
+
+{
+case: "A student argues: 'All successful entrepreneurs take risks. My uncle takes risks. Therefore, my uncle is a successful entrepreneur.'",
+q: "Why is this argument logically weak?",
+options: [
+"It assumes that taking risks is sufficient for success.",
+"It uses a valid form of modus tollens.",
+"It contains no conclusion.",
+"It proves that all entrepreneurs fail."
+],
+answer: 0,
+why: "The original statement says successful entrepreneurs take risks, not that everyone who takes risks is successful. The argument affirms the consequent."
+},
+
+{
+case: "A researcher wants to know whether a new irrigation technique improves crop production. She selects farms that use the technique and compares their harvests with farms that do not. The farms differ greatly in soil quality and rainfall.",
+q: "What should the researcher do to improve the investigation?",
+options: [
+"Ignore soil and rainfall differences.",
+"Control for important differences between the farms.",
+"Use only the farms with the largest harvests.",
+"Choose the conclusion before collecting data."
+],
+answer: 1,
+why: "Soil quality and rainfall can affect crop production. Controlling or accounting for these factors makes the comparison more meaningful."
+},
+
+{
+case: "During a debate, a student says: 'Your argument about environmental protection is wrong because you failed mathematics last semester.'",
+q: "What fallacy is committed?",
+options: [
+"Straw man",
+"Ad hominem",
+"False cause",
+"Appeal to ignorance"
+],
+answer: 1,
+why: "The student attacks the opponent's personal academic record instead of evaluating the environmental argument."
+},
+
+{
+case: "A school reports that 80% of students who attended a revision program passed an examination. However, the school does not report how many students who did not attend also passed.",
+q: "What important information is missing when evaluating the program's effectiveness?",
+options: [
+"The color of the classroom walls",
+"The comparison group and its pass rate",
+"The names of all teachers",
+"The age of the school building"
+],
+answer: 1,
+why: "Without a comparison group, it is difficult to determine whether the revision program improved results beyond what would have happened otherwise."
+},
+
+{
+case: "A company advertises: 'Our computer is the best because a famous football player uses it.' The player is not known for computer expertise.",
+q: "Which fallacy best describes the advertisement?",
+options: [
+"Appeal to irrelevant authority",
+"Modus ponens",
+"Valid analogy",
+"Appeal to ignorance"
+],
+answer: 0,
+why: "The football player's popularity does not establish expertise in evaluating computers. The authority is irrelevant to the claim."
+},
+
+{
+case: "A student says: 'No one has demonstrated that the proposed policy will fail. Therefore, the policy will certainly succeed.'",
+q: "Which fallacy is involved?",
+options: [
+"Appeal to ignorance",
+"False analogy",
+"Modus tollens",
+"Begging the question"
+],
+answer: 0,
+why: "The absence of proof that a policy will fail does not prove that it will succeed."
+},
+
+{
+case: "A university administrator argues: 'Our previous online learning system failed, so every online learning system must fail.'",
+q: "Which problem most directly affects this conclusion?",
+options: [
+"The conclusion is too broad for the evidence.",
+"The argument has too many premises.",
+"The administrator uses a valid categorical syllogism.",
+"The conclusion is a definition."
+],
+answer: 0,
+why: "One unsuccessful system does not establish that all online learning systems will fail. This is a hasty generalization."
+},
+
+{
+case: "A lecturer says: 'All students who understand the theory can solve this problem. Sara cannot solve the problem. Therefore, Sara does not understand the theory.'",
+q: "What is the strongest logical evaluation?",
+options: [
+"The conclusion follows if the premises are true.",
+"The argument is necessarily invalid.",
+"The lecturer has used an appeal to popularity.",
+"The argument proves that the problem is impossible."
+],
+answer: 0,
+why: "The structure is If P then Q; not Q; therefore not P. This is modus tollens, a valid deductive form, assuming the conditional premise is true."
+},
+
+{
+case: "A government introduces a new agricultural policy. After one year, crop production increases. However, rainfall was also unusually high during that year.",
+q: "What is the most reasonable conclusion?",
+options: [
+"The policy definitely caused the increase.",
+"Rainfall definitely caused the entire increase.",
+"The available information is insufficient to isolate the policy's effect.",
+"The policy had no possible effect."
+],
+answer: 2,
+why: "Both the policy and rainfall may have influenced production. More evidence is needed to separate their effects."
+},
+
+{
+case: "A student argues: 'My opponent says the university should reduce examination pressure. That means my opponent wants students to stop studying completely.'",
+q: "Which fallacy is most likely present?",
+options: [
+"Straw man",
+"Modus ponens",
+"Appeal to authority",
+"False cause"
+],
+answer: 0,
+why: "The student misrepresents a proposal to reduce pressure as a proposal to stop studying. This attacks a distorted version of the opponent's position."
+},
+
+{
+case: "A researcher finds that students who spend more hours studying tend to obtain higher grades. The researcher concludes that studying is associated with higher grades but does not claim that study time is the only cause.",
+q: "Why is this conclusion more careful than claiming that study time alone determines grades?",
+options: [
+"It recognizes that association does not establish a single cause.",
+"It assumes that all students are identical.",
+"It rejects the value of observation.",
+"It treats correlation as mathematical proof."
+],
+answer: 0,
+why: "The researcher avoids claiming that one factor completely explains the result. Other factors, such as prior knowledge and study methods, may also matter."
+},
+
+{
+case: "A manager says: 'If we install security cameras, theft will decrease. We installed cameras, so theft will decrease.'",
+q: "Which form of reasoning is used?",
+options: [
+"Modus ponens",
+"Modus tollens",
+"Affirming the consequent",
+"Denial of the antecedent"
+],
+answer: 0,
+why: "If P then Q; P; therefore Q. This is modus ponens. The argument is valid in form, although the truth of its conditional premise still needs evidence."
+},
+
+{
+case: "A student says: 'Either the examination was unfair or the lecturer dislikes me.' The student provides no other explanation for the low score.",
+q: "What is the main weakness?",
+options: [
+"The student has considered too many possibilities.",
+"The student has ignored other possible explanations.",
+"The student has proved the lecturer's intention.",
+"The student has used a scientific experiment."
+],
+answer: 1,
+why: "Poor preparation, misunderstanding questions, time management and other factors could explain the result. The two proposed explanations are not exhaustive."
+},
+
+{
+case: "A hospital reports that patients who exercise regularly often have better health outcomes. A critic argues that healthier people may simply be more able to exercise regularly.",
+q: "What issue does the critic raise?",
+options: [
+"Possible reverse causation",
+"An invalid definition",
+"A mathematical contradiction",
+"An appeal to popularity"
+],
+answer: 0,
+why: "The relationship may work in both directions: exercise may improve health, but good health may also make exercise easier."
+},
+
+{
+case: "A university committee receives two reports about a proposed project. One report is based on a carefully conducted survey with a representative sample. The other is based on comments from five people who support the project.",
+q: "Which report generally provides stronger evidence about public opinion?",
+options: [
+"The report based on five supporters",
+"The representative survey, assuming it is well conducted",
+"Both reports must be equally reliable",
+"Neither report can provide any information"
+],
+answer: 1,
+why: "A representative sample is generally more informative about public opinion than a small group selected only because its members support the project."
+},
+
+{
+case: "A student argues: 'If the library is open, students can borrow books. Students cannot borrow books today. Therefore, the library is not open.' However, the library may be open while its borrowing system is temporarily unavailable.",
+q: "What is the key issue?",
+options: [
+"The conditional premise may be too simple or incomplete.",
+"The argument is an example of modus ponens.",
+"The conclusion is a definition.",
+"The argument uses no conditional statement."
+],
+answer: 0,
+why: "The argument's conditional premise ignores other conditions necessary for borrowing. The conclusion may follow from the simplified premise, but that premise may not accurately describe the situation."
+},
+
+{
+case: "A local leader claims that a water project is successful because the project was completed on time. However, residents still have no reliable access to clean water.",
+q: "Which evaluation is most appropriate?",
+options: [
+"Completion on time alone proves success.",
+"Success should be evaluated against the project's actual objectives and outcomes.",
+"The project must be successful because the leader says so.",
+"Time is the only measure of every project."
+],
+answer: 1,
+why: "A project should be evaluated using its intended goals and actual results. Finishing on time is only one measure of performance."
+},
+
+{
+case: "A student says: 'All the books in this room are textbooks. This dictionary is in the room. Therefore, this dictionary is a textbook.' The dictionary is indeed in the room, but it is not a textbook.",
+q: "What does this situation show?",
+options: [
+"At least one premise is false.",
+"The conclusion follows from true premises.",
+"Every argument with a false conclusion is invalid.",
+"The argument is an example of inductive reasoning."
+],
+answer: 0,
+why: "If the dictionary is not a textbook, the statement that all books in the room are textbooks is false, assuming the dictionary is a book."
+},
+
+{
+case: "A journalist interviews only people who attended a protest and concludes that the entire population supports the protest.",
+q: "Which source of bias is most obvious?",
+options: [
+"Selection bias",
+"Random sampling",
+"Experimental control",
+"Deductive validity"
+],
+answer: 0,
+why: "People who attend a protest are not necessarily representative of the entire population. The selection method creates bias."
+},
+
+{
+case: "A student argues: 'The new policy reduced costs in three departments. Therefore, it will reduce costs in every department of the university.'",
+q: "What additional information would most strengthen this generalization?",
+options: [
+"Evidence that the departments studied are representative of other departments",
+"The personal opinion of the student",
+"The fact that the policy has a short name",
+"An unrelated report about another university"
+],
+answer: 0,
+why: "A generalization is stronger when the observed cases are sufficiently representative of the wider group."
+},
+
+{
+case: "During a debate about road construction, one speaker presents evidence about economic benefits. Another responds only by describing how the first speaker dresses.",
+q: "Why does the response fail as a logical criticism?",
+options: [
+"It does not address the evidence or reasoning in the original argument.",
+"It proves the road is unnecessary.",
+"It provides a stronger economic analysis.",
+"It establishes a valid contradiction."
+],
+answer: 0,
+why: "A relevant criticism should address the claims, evidence or reasoning. Comments about appearance are irrelevant."
+},
+
+{
+case: "A researcher proposes the hypothesis that a new fertilizer increases crop yields. After collecting data, the researcher finds no meaningful difference between fields using the fertilizer and fields not using it.",
+q: "What is the most scientifically reasonable response?",
+options: [
+"Hide the results because they disagree with the hypothesis.",
+"Report the results and reconsider the hypothesis.",
+"Claim that the hypothesis is proven anyway.",
+"Change the data until the expected result appears."
+],
+answer: 1,
+why: "Scientific reasoning requires evaluating hypotheses against evidence. Unexpected results should be reported honestly and may require revising the hypothesis."
+},
+
+{
+case: "A student claims: 'All reliable sources provide accurate information. This website provides accurate information. Therefore, this website is reliable.'",
+q: "Which problem best describes the argument?",
+options: [
+"It affirms the consequent: accuracy of one claim does not prove overall source reliability.",
+"It uses modus tollens.",
+"It is a valid categorical syllogism.",
+"It proves that the website is unreliable."
+],
+answer: 0,
+why: "The premise says reliability implies accuracy, not that accuracy of a particular statement proves reliability. The argument affirms the consequent."
+},
+
+{
+case: "A community is deciding whether to build a factory. The proposal promises jobs, but residents are concerned about pollution. A careful committee examines employment estimates, environmental studies, health risks and possible safety measures before deciding.",
+q: "Which critical-thinking practice is best demonstrated?",
+options: [
+"Accepting the most popular opinion",
+"Evaluating relevant evidence and considering different consequences",
+"Rejecting every proposal involving risk",
+"Making a decision before examining information"
+],
+answer: 1,
+why: "The committee considers multiple relevant factors, evidence and possible consequences before reaching a decision."
+}
+
+];
+
+const questionArea = document.getElementById("questions");
+
+questions.forEach((q, index) => {
+
+    let html = `
+    <div class="question" id="question${index}">
+        <h3>Question ${index + 1}</h3>
+
+        <div class="case">
+            <b>Case:</b> ${q.case}
+        </div>
+
+        <p><b>${q.q}</b></p>
+    `;
+
+    q.options.forEach((option, optionIndex) => {
+        html += `
+        <label class="option">
+            <input
+                type="radio"
+                name="q${index}"
+                value="${optionIndex}"
+                onchange="updateProgress()">
+            ${String.fromCharCode(65 + optionIndex)}. ${option}
+        </label>
+        `;
+    });
+
+    html += `
+        <div class="explanation" id="explanation${index}"></div>
+    </div>
+    `;
+
+    questionArea.innerHTML += html;
+});
+
+function updateProgress() {
+
+    const answered = questions.filter((q, index) =>
+        document.querySelector(`input[name="q${index}"]:checked`)
+    ).length;
+
+    document.getElementById("answered").textContent = answered;
+
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+
+    const unanswered = questions.filter((q, index) =>
+        !document.querySelector(`input[name="q${index}"]:checked`)
+    ).length;
+
+    if (unanswered > 0) {
+        const confirmSubmit = confirm(
+            `You have ${unanswered} unanswered questions. Submit anyway?`
+        );
+
+        if (!confirmSubmit) return;
+    }
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        const labels = document.querySelectorAll(
+            `#question${index} .option`
+        );
+
+        labels.forEach(label =>
+            label.classList.remove("correct", "incorrect")
+        );
+
+        labels[q.answer].classList.add("correct");
+
+        if (selected) {
+
+            if (Number(selected.value) === q.answer) {
+                score++;
+            } else {
+                labels[Number(selected.value)].classList.add("incorrect");
+            }
+        }
+
+        const explanation = document.getElementById(
+            `explanation${index}`
+        );
+
+        explanation.style.display = "block";
+
+        explanation.innerHTML = `
+            <b>Correct answer:</b>
+            ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}
+            <br>
+            <b>Explanation:</b> ${q.why}
+        `;
+    });
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    document.getElementById("correctCount").textContent =
+        `Correct answers: ${score}`;
+
+    document.getElementById("wrongCount").textContent =
+        `Incorrect or unanswered: ${questions.length - score}`;
+
+    let message = "";
+
+    if (percentage >= 85) {
+        message = "Excellent! Your logical reasoning is very strong.";
+    } else if (percentage >= 70) {
+        message = "Very good! Keep practicing advanced cases.";
+    } else if (percentage >= 50) {
+        message = "Good effort. Review the explanations carefully.";
+    } else {
+        message = "Keep practicing. Study the concepts and try again.";
+    }
+
+    document.getElementById("message").textContent = message;
+
+    document.getElementById("result").style.display = "block";
+
+    document.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
+    });
+
+    document.querySelector("#examForm button").disabled = true;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+
+    if (!confirm("Are you sure you want to reset the examination?")) {
+        return;
+    }
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
+```

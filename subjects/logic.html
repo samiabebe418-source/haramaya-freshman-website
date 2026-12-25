@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #d1fae5;
+}
+
+nav {
+    background: #047857;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.intro {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.section-title {
+    color: #065f46;
+    margin: 30px 0 18px;
+    border-left: 5px solid #10b981;
+    padding-left: 12px;
+}
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.chapter-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.chapter-card:hover {
+    transform: translateY(-5px);
+}
+
+.chapter-card h3 {
+    color: #047857;
+    margin-top: 0;
+}
+
+.chapter-card p {
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.chapter-card a {
+    display: inline-block;
+    background: #047857;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.chapter-card a:hover {
+    background: #065f46;
+}
+
+.exam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.exam-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.exam-card h3 {
+    color: #065f46;
+}
+
+.exam-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.exam-card a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #047857;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.exam-card a:hover {
+    background: #065f46;
+}
+
+footer {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 45px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LOGIC</h1>
+    <p>Logic Course - Haramaya University Freshman Learning Website</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="#chapters">Chapters</a>
+    <a href="#exams">Examinations</a>
+</nav>
+
+<div class="container">
+
+    <section class="intro">
+        <h2>Welcome to Logic</h2>
+        <p>
+            Welcome to the Logic learning section. Here you can study
+            the six chapters of Logic and test your understanding
+            through challenging, case-based examination questions.
+        </p>
+        <p>
+            Study each chapter carefully before attempting the
+            examinations.
+        </p>
+    </section>
+
+    <h2 class="section-title" id="chapters">Logic Course Chapters</h2>
+
+    <div class="chapter-grid">
+
+        <div class="chapter-card">
+            <h3>Chapter 1</h3>
+            <p>Study the first chapter of the Logic course, including its important concepts and examples.</p>
+            <a href="logic-chapter1.html">Study Chapter 1</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 2</h3>
+            <p>Explore the second chapter with explanations, examples and practice exercises.</p>
+            <a href="logic-chapter2.html">Study Chapter 2</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 3</h3>
+            <p>Learn the third chapter and strengthen your logical reasoning skills.</p>
+            <a href="logic-chapter3.html">Study Chapter 3</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 4</h3>
+            <p>Continue learning important concepts and solving logical problems.</p>
+            <a href="logic-chapter4.html">Study Chapter 4</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 5</h3>
+            <p>Understand the fifth chapter through explanations and practical examples.</p>
+            <a href="logic-chapter5.html">Study Chapter 5</a>
+        </div>
+
+        <div class="chapter-card">
+            <h3>Chapter 6</h3>
+            <p>Complete the final chapter and prepare for your examinations.</p>
+            <a href="logic-chapter6.html">Study Chapter 6</a>
+        </div>
+
+    </div>
+
+    <h2 class="section-title" id="exams">Logic Examinations</h2>
+
+    <div class="exam-grid">
+
+        <div class="exam-card">
+            <h3>Mid Examination</h3>
+            <p>
+                30 challenging case-based multiple-choice questions.
+                Test your understanding of the first part of the course.
+            </p>
+            <a href="../quiz/logic-mid.html">Start Mid Exam</a>
+        </div>
+
+        <div class="exam-card">
+            <h3>Final Examination</h3>
+            <p>
+                30 advanced case-based multiple-choice questions.
+                Challenge your logical thinking and problem-solving skills.
+            </p>
+            <a href="../quiz/logic-final.html">Start Final Exam</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Haramaya University Freshman Learning Website</p>
+    <p>Logic Learning Section</p>
+</footer>
+
+</body>
+</html>

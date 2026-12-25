@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Comprehensive Exam | Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6f3;
+    color: #26352c;
+    line-height: 1.6;
+}
+
+header {
+    background: #075b35;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.info, .question, #result {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.info h2, .question h3, #result h2 {
+    color: #075b35;
+    margin-bottom: 12px;
+}
+
+.progress-container {
+    background: #dce7df;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    background: #159957;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.question {
+    border-left: 5px solid #087443;
+}
+
+.question p {
+    margin-bottom: 12px;
+}
+
+.option {
+    display: block;
+    padding: 10px;
+    margin: 8px 0;
+    background: #f3f7f4;
+    border: 1px solid #dce7df;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #e4f2e9;
+}
+
+.option input {
+    margin-right: 8px;
+}
+
+.correct {
+    background: #d9f5e2 !important;
+    border-color: #159957 !important;
+}
+
+.incorrect {
+    background: #ffe0e0 !important;
+    border-color: #d33 !important;
+}
+
+.explanation {
+    display: none;
+    background: #edf7f0;
+    padding: 12px;
+    margin-top: 12px;
+    border-left: 4px solid #159957;
+    border-radius: 6px;
+}
+
+.chapter-label {
+    color: #087443;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.submit-btn {
+    background: #087443;
+    color: white;
+}
+
+.reset-btn {
+    background: #dce7df;
+    color: #26352c;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+.score {
+    font-size: 32px;
+    font-weight: bold;
+    color: #087443;
+    margin: 12px;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 10px 0 20px;
+    color: #075b35;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    background: #075b35;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+
+    .question, .info {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HARAMAYA UNIVERSITY</h1>
+    <h2>MATHEMATICS COMPREHENSIVE EXAM</h2>
+    <p>Chapters 1, 2, 3 and 4 | 50 Challenging Questions</p>
+</header>
+
+<div class="container">
+
+<a href="mathematics.html" class="back-link">← Back to Mathematics Exams</a>
+
+<div class="info">
+    <h2>Examination Instructions</h2>
+    <p><strong>Subject:</strong> Mathematics</p>
+    <p><strong>Coverage:</strong> All four chapters</p>
+    <p><strong>Total Questions:</strong> 50</p>
+    <p><strong>Total Marks:</strong> 50</p>
+    <p><strong>Question Type:</strong> Multiple Choice</p>
+    <p><strong>Instructions:</strong> Select one answer for each question. Submit your answers to see your result and explanations.</p>
+
+    <p id="progressText">Answered: 0 / 50</p>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="buttons">
+    <button class="submit-btn" onclick="submitExam()">Submit Examination</button>
+    <button class="reset-btn" onclick="resetExam()">Reset Examination</button>
+</div>
+
+<div id="result">
+    <h2>Your Examination Result</h2>
+    <div class="score" id="score"></div>
+    <p id="percentage"></p>
+    <p id="feedback"></p>
+</div>
+
+<a href="mathematics.html" class="back-link">← Return to Mathematics</a>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>Mathematics Comprehensive Examination</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "Which expression is logically equivalent to ¬[(p → q) ∧ (q → r)]?",
+options: [
+"(p ∧ ¬q) ∨ (q ∧ ¬r)",
+"(¬p ∨ q) ∧ (¬q ∨ r)",
+"(p ∨ ¬q) ∧ (q ∨ ¬r)",
+"¬p ∧ ¬q"
+],
+answer: 0,
+explanation: "Using De Morgan's law, ¬[(p → q) ∧ (q → r)] = ¬(¬p ∨ q) ∨ ¬(¬q ∨ r) = (p ∧ ¬q) ∨ (q ∧ ¬r)."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "Which argument is logically valid? Premises: p → q, q → r, and ¬r. Conclusion:",
+options: ["p", "q", "¬p", "r"],
+answer: 2,
+explanation: "From p → q and q → r, we obtain p → r. Since ¬r is true, modus tollens gives ¬p."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "The negation of ∀x ∈ R, ∃y ∈ R such that x + y = 0 is:",
+options: [
+"∀x ∈ R, ∀y ∈ R, x + y ≠ 0",
+"∃x ∈ R, ∀y ∈ R, x + y ≠ 0",
+"∃x ∈ R, ∃y ∈ R, x + y = 0",
+"∀x ∈ R, ∃y ∈ R, x + y ≠ 0"
+],
+answer: 1,
+explanation: "Negating ∀x∃y changes both quantifiers: ∃x∀y, and the statement inside is negated."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "If n(A) = 35, n(B) = 28, and n(A ∪ B) = 50, find n(A ∩ B).",
+options: ["13", "15", "18", "22"],
+answer: 1,
+explanation: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Therefore, 50 = 35 + 28 − x, so x = 13. The correct answer is A.",
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "If a set has 6 elements, how many subsets contain exactly 2 elements?",
+options: ["12", "15", "30", "36"],
+answer: 1,
+explanation: "Use combinations: C(6,2) = 6!/(2!4!) = 15."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "Let A = {1,2,3,4} and B = {3,4,5,6}. Find (A ∪ B) − (A ∩ B).",
+options: [
+"{3,4}",
+"{1,2,5,6}",
+"{1,2,3,4,5,6}",
+"∅"
+],
+answer: 1,
+explanation: "The union is {1,2,3,4,5,6}; the intersection is {3,4}. Removing the intersection leaves {1,2,5,6}."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "Which proposition is a tautology?",
+options: [
+"(p → q) ↔ (¬q → ¬p)",
+"p ∧ ¬p",
+"p ↔ ¬p",
+"(p ∨ q) ∧ ¬p ∧ ¬q"
+],
+answer: 0,
+explanation: "An implication is logically equivalent to its contrapositive. Therefore, the biconditional is always true."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "If A ⊆ B and B ⊆ C, which conclusion follows?",
+options: ["C ⊆ A", "A ⊆ C", "A ∩ C = ∅", "B = ∅"],
+answer: 1,
+explanation: "Subset inclusion is transitive: if every element of A belongs to B and every element of B belongs to C, then A ⊆ C."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "In a class of 60 students, 35 study Mathematics, 30 study Physics, and 10 study neither. How many study both?",
+options: ["10", "15", "20", "25"],
+answer: 1,
+explanation: "40 study at least one subject. Thus, 35 + 30 − both = 40, giving both = 25. The correct answer is D."
+},
+
+{
+chapter: "Chapter 1: Propositional Logic and Set Theory",
+q: "If A has 3 elements and B has 4 elements, how many relations can be defined from A to B?",
+options: ["12", "24", "2¹²", "12²"],
+answer: 2,
+explanation: "A relation from A to B is any subset of A × B. Since A × B has 3 × 4 = 12 ordered pairs, there are 2¹² possible relations."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Which of the following is a correct statement about rational and irrational numbers?",
+options: [
+"The sum of two irrational numbers is always irrational",
+"The product of two irrational numbers is always irrational",
+"The sum of a rational and an irrational number is irrational",
+"Every irrational number is transcendental"
+],
+answer: 2,
+explanation: "Adding a rational number to an irrational number always gives an irrational number."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Using mathematical induction, which expression gives 1 + 2 + ... + n?",
+options: [
+"n(n−1)/2",
+"n(n+1)/2",
+"n² + 1",
+"2n + 1"
+],
+answer: 1,
+explanation: "The sum of the first n positive integers is n(n+1)/2."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Which is the correct inductive step for proving P(n) for all n ≥ 1?",
+options: [
+"Assume P(n+1) and prove P(n)",
+"Prove P(1) only",
+"Assume P(k) and prove P(k+1)",
+"Assume P(k) is false"
+],
+answer: 2,
+explanation: "The inductive step assumes the statement holds for an arbitrary k and proves it for k+1."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Simplify (3 + 2i)(3 − 2i).",
+options: ["5", "9", "13", "13i"],
+answer: 2,
+explanation: "Using conjugates: (3+2i)(3−2i) = 9 − 4i² = 9 + 4 = 13."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "If z = −1 + √3i, what is its principal argument?",
+options: ["π/3", "2π/3", "4π/3", "5π/3"],
+answer: 1,
+explanation: "The point lies in the second quadrant. Its reference angle is π/3, so its argument is 2π/3."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Find the modulus of z = −5 + 12i.",
+options: ["7", "12", "13", "17"],
+answer: 2,
+explanation: "|z| = √((-5)² + 12²) = √169 = 13."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Calculate i²⁰²⁶.",
+options: ["1", "−1", "i", "−i"],
+answer: 1,
+explanation: "Powers of i repeat every four. 2026 leaves remainder 2 when divided by 4. Therefore, i²⁰²⁶ = i² = −1."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "The solutions of z² = −16 in the complex number system are:",
+options: [
+"4 and −4",
+"4i and −4i",
+"16i and −16i",
+"8i and −8i"
+],
+answer: 1,
+explanation: "Since (4i)² = −16 and (−4i)² = −16, the solutions are ±4i."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "Which interval represents all real numbers x satisfying |x − 3| < 2?",
+options: [
+"(1,5)",
+"[1,5]",
+"(−∞,1) ∪ (5,∞)",
+"[1,5)"
+],
+answer: 0,
+explanation: "−2 < x−3 < 2. Adding 3 gives 1 < x < 5."
+},
+
+{
+chapter: "Chapter 2: Real and Complex Number Systems",
+q: "If z = 2(cos π/3 + i sin π/3), calculate z².",
+options: [
+"2(cos 2π/3 + i sin 2π/3)",
+"4(cos 2π/3 + i sin 2π/3)",
+"4(cos π/3 + i sin π/3)",
+"2(cos π/6 + i sin π/6)"
+],
+answer: 1,
+explanation: "By De Moivre's theorem, z² = 2²[cos(2π/3) + i sin(2π/3)]."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Let f(x) = 2x² − 3x + 1. Find f(−2).",
+options: ["3", "7", "15", "11"],
+answer: 2,
+explanation: "f(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "If f(x) = 3x − 2 and g(x) = x² + 1, find (g ∘ f)(x).",
+options: [
+"9x² − 12x + 5",
+"3x² − 1",
+"9x² + 1",
+"3x − 1"
+],
+answer: 0,
+explanation: "g(f(x)) = (3x−2)² + 1 = 9x²−12x+4+1 = 9x²−12x+5."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Find the inverse of f(x) = (x−4)/3.",
+options: [
+"3x−4",
+"3x+4",
+"(x+4)/3",
+"(x−3)/4"
+],
+answer: 1,
+explanation: "Let y=(x−4)/3. Then 3y=x−4, so x=3y+4. Therefore f⁻¹(x)=3x+4."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "What is the domain of f(x) = 1/(x²−9)?",
+options: [
+"All real numbers",
+"R − {3}",
+"R − {−3,3}",
+"R − {0}"
+],
+answer: 2,
+explanation: "The denominator cannot be zero. x²−9=0 gives x=±3, so both values are excluded."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Find the zeros of f(x) = x² − 5x + 6.",
+options: [
+"1 and 6",
+"−2 and −3",
+"2 and 3",
+"−1 and 6"
+],
+answer: 2,
+explanation: "Factor x²−5x+6 = (x−2)(x−3). Therefore the zeros are 2 and 3."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "If f(x) = x³ − 4x, which statement is correct?",
+options: [
+"f is an even function",
+"f is an odd function",
+"f is neither even nor odd",
+"f is a constant function"
+],
+answer: 1,
+explanation: "f(−x)=−x³+4x=−(x³−4x)=−f(x). Therefore, f is odd."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Find the vertical asymptote of f(x) = (2x+1)/(x−4).",
+options: ["x = −1/2", "x = 4", "y = 2", "y = 4"],
+answer: 1,
+explanation: "The denominator is zero at x=4 and the numerator is not zero there. Thus x=4 is a vertical asymptote."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Solve log₂(x−1) = 3.",
+options: ["7", "8", "9", "10"],
+answer: 2,
+explanation: "x−1=2³=8, so x=9. This satisfies the domain x>1."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "If f(x)=eˣ, what is f(x+1)/f(x)?",
+options: ["e", "eˣ", "eˣ⁺¹", "1"],
+answer: 0,
+explanation: "eˣ⁺¹/eˣ = e."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "What is the period of f(x) = sin(3x)?",
+options: ["2π", "π", "2π/3", "3π"],
+answer: 2,
+explanation: "The period of sin(bx) is 2π/|b|. Therefore, the period is 2π/3."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "If f(x) = x² and the domain is x ≥ 0, what is its inverse?",
+options: ["−√x", "√x", "x²", "1/√x"],
+answer: 1,
+explanation: "For y=x² with x≥0, solving for x gives x=√y. Thus f⁻¹(x)=√x."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Which function is one-to-one on the entire real number line?",
+options: ["f(x)=x²", "f(x)=|x|", "f(x)=2x+5", "f(x)=cos x"],
+answer: 2,
+explanation: "A linear function with nonzero slope is one-to-one. The other listed functions are not one-to-one on all real numbers."
+},
+
+{
+chapter: "Chapter 3: Functions",
+q: "Find the range of f(x) = (x−2)² + 3.",
+options: ["R", "[3,∞)", "(−∞,3]", "(2,∞)"],
+answer: 1,
+explanation: "A square is always nonnegative. The minimum value is 3 at x=2, so the range is [3,∞)."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the distance between A(−2,3) and B(4,−5).",
+options: ["8", "10", "12", "14"],
+answer: 1,
+explanation: "Distance = √[(4+2)² + (−5−3)²] = √(36+64) = 10."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the equation of the line through (2,3) with slope −2.",
+options: [
+"y = 2x + 1",
+"y = −2x + 7",
+"y = −2x − 7",
+"y = 2x − 1"
+],
+answer: 1,
+explanation: "Using y−y₁=m(x−x₁): y−3=−2(x−2), giving y=−2x+7."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the distance from (1,2) to the line 3x + 4y − 10 = 0.",
+options: ["1/5", "2/5", "3/5", "5/3"],
+answer: 2,
+explanation: "Distance = |3(1)+4(2)−10|/√(3²+4²) = |1|/5 = 1/5. The correct answer is A."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the center and radius of x² + y² − 6x + 4y − 12 = 0.",
+options: [
+"(3,−2), radius 5",
+"(−3,2), radius 5",
+"(3,2), radius 4",
+"(−3,−2), radius 4"
+],
+answer: 0,
+explanation: "Completing squares gives (x−3)²+(y+2)²=25. The center is (3,−2), radius 5."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Which is the standard equation of a parabola opening upward with vertex at the origin?",
+options: ["x² = 4ay", "y² = 4ax", "x² + y² = a²", "xy = a"],
+answer: 0,
+explanation: "The standard upward-opening parabola with vertex at the origin is x²=4ay, where a>0."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the eccentricity of an ellipse with a = 5 and b = 4.",
+options: ["3/5", "4/5", "5/4", "1/5"],
+answer: 0,
+explanation: "For an ellipse, c²=a²−b²=25−16=9, so c=3 and eccentricity e=c/a=3/5."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Which conic section has eccentricity greater than 1?",
+options: ["Circle", "Ellipse", "Parabola", "Hyperbola"],
+answer: 3,
+explanation: "A hyperbola has eccentricity greater than 1. An ellipse has 0<e<1 and a parabola has e=1."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the midpoint of the line segment joining (−3,5) and (7,−1).",
+options: ["(2,2)", "(4,3)", "(−2,4)", "(5,−3)"],
+answer: 0,
+explanation: "Midpoint = ((−3+7)/2, (5−1)/2) = (2,2)."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "What is the slope of a line perpendicular to a line with slope 3/4?",
+options: ["3/4", "4/3", "−4/3", "−3/4"],
+answer: 2,
+explanation: "Perpendicular nonvertical lines have slopes whose product is −1. The required slope is −4/3."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Which equation represents a circle with center (−2,4) and radius 3?",
+options: [
+"(x−2)²+(y+4)²=9",
+"(x+2)²+(y−4)²=9",
+"(x+2)²+(y−4)²=3",
+"(x−2)²+(y+4)²=3"
+],
+answer: 1,
+explanation: "The circle equation is (x−h)²+(y−k)²=r². Substitute h=−2, k=4 and r=3."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "A hyperbola has equation x²/16 − y²/9 = 1. What is its eccentricity?",
+options: ["3/4", "5/4", "4/5", "7/4"],
+answer: 1,
+explanation: "For a hyperbola, c²=a²+b²=16+9=25, so c=5. Eccentricity e=c/a=5/4."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "The equation x² + y² + 2x − 8y + 1 = 0 represents which circle?",
+options: [
+"Center (−1,4), radius 4",
+"Center (1,−4), radius 4",
+"Center (−1,4), radius 16",
+"Center (1,4), radius 3"
+],
+answer: 0,
+explanation: "Completing squares gives (x+1)²+(y−4)²=16. Center is (−1,4) and radius is 4."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Which conic is represented by 9x² + 4y² = 36?",
+options: ["Circle", "Ellipse", "Parabola", "Hyperbola"],
+answer: 1,
+explanation: "Dividing by 36 gives x²/4 + y²/9 = 1, which is an ellipse."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "Find the equation of the line passing through (1,2) and (3,6).",
+options: ["y = x + 1", "y = 2x", "y = 3x − 1", "y = 2x + 1"],
+answer: 1,
+explanation: "The slope is (6−2)/(3−1)=2. Using point-slope form gives y−2=2(x−1), so y=2x."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "For the parabola y² = 12x, what is the length of its latus rectum?",
+options: ["3", "6", "12", "24"],
+answer: 2,
+explanation: "Comparing with y²=4ax gives 4a=12. The length of the latus rectum is 4a=12."
+},
+
+{
+chapter: "Chapter 4: Analytic Geometry",
+q: "If two nonvertical lines have slopes m₁ and m₂, they are perpendicular when:",
+options: [
+"m₁ = m₂",
+"m₁ + m₂ = 0",
+"m₁m₂ = −1",
+"m₁m₂ = 1"
+],
+answer: 2,
+explanation: "The product of the slopes of two perpendicular nonvertical lines is −1."
+}
+
+];
+
+let submitted = false;
+
+function loadQuestions() {
+    const quiz = document.getElementById("quiz");
+
+    quiz.innerHTML = questions.map((question, index) => `
+        <div class="question" id="question-${index}">
+            <div class="chapter-label">${question.chapter}</div>
+            <h3>Question ${index + 1}</h3>
+            <p>${question.q}</p>
+
+            ${question.options.map((option, optionIndex) => `
+                <label class="option" id="option-${index}-${optionIndex}">
+                    <input
+                        type="radio"
+                        name="question-${index}"
+                        value="${optionIndex}"
+                        onchange="updateProgress()">
+                    ${String.fromCharCode(65 + optionIndex)}. ${option}
+                </label>
+            `).join("")}
+
+            <div class="explanation" id="explanation-${index}">
+                <strong>Correct answer:</strong>
+                <span id="correct-answer-${index}"></span>
+                <br>
+                <strong>Explanation:</strong>
+                ${question.explanation}
+            </div>
+        </div>
+    `).join("");
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        if (document.querySelector(
+            `input[name="question-${index}"]:checked`
+        )) {
+            answered++;
+        }
+    });
+
+    document.getElementById("progressText").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) {
+        alert("You have already submitted. Reset the exam to try again.");
+        return;
+    }
+
+    let unanswered = 0;
+
+    questions.forEach((question, index) => {
+        if (!document.querySelector(
+            `input[name="question-${index}"]:checked`
+        )) {
+            unanswered++;
+        }
+    });
+
+    if (unanswered > 0) {
+        if (!confirm(
+            `You have ${unanswered} unanswered questions. Submit anyway?`
+        )) {
+            return;
+        }
+    }
+
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const selected = document.querySelector(
+            `input[name="question-${index}"]:checked`
+        );
+
+        document.getElementById(
+            `option-${index}-${question.answer}`
+        ).classList.add("correct");
+
+        if (selected) {
+            const selectedAnswer = Number(selected.value);
+
+            if (selectedAnswer === question.answer) {
+                score++;
+            } else {
+                document.getElementById(
+                    `option-${index}-${selectedAnswer}`
+                ).classList.add("incorrect");
+            }
+        }
+
+        document.getElementById(
+            `correct-answer-${index}`
+        ).textContent =
+            String.fromCharCode(65 + question.answer) + ". " +
+            question.options[question.answer];
+
+        document.getElementById(
+            `explanation-${index}`
+        ).style.display = "block";
+    });
+
+    submitted = true;
+
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.disabled = true;
+    });
+
+    const percentage = score / questions.length * 100;
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage.toFixed(1)}%`;
+
+    let feedback;
+
+    if (percentage >= 90) {
+        feedback = "Outstanding! Excellent mastery of Mathematics.";
+    } else if (percentage >= 80) {
+        feedback = "Very good! You have a strong understanding.";
+    } else if (percentage >= 60) {
+        feedback = "Good work! Review the questions you missed.";
+    } else if (percentage >= 50) {
+        feedback = "You passed the practice benchmark, but need more revision.";
+    } else {
+        feedback = "Keep studying. Review all four chapters and try again.";
+    }
+
+    document.getElementById("feedback").textContent = feedback;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressText").textContent =
+        `Exam completed: 50 / 50`;
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    if (confirm("Are you sure you want to reset the examination?")) {
+        submitted = false;
+
+        document.getElementById("result").style.display = "none";
+
+        loadQuestions();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+}
+
+loadQuestions();
+
+</script>
+
+</body>
+</html>

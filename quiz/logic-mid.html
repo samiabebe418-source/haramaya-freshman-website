@@ -1,0 +1,764 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic Mid Exam - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(120deg, #075b38, #15945c);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.info, .question, .result {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.info {
+    line-height: 1.7;
+}
+
+.progress-box {
+    height: 12px;
+    background: #dce5df;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #15945c;
+    transition: 0.3s;
+}
+
+.question h3 {
+    color: #087044;
+    line-height: 1.5;
+}
+
+.case {
+    background: #f0f7f2;
+    border-left: 4px solid #15945c;
+    padding: 14px;
+    border-radius: 7px;
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #d5ded8;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.option:hover {
+    background: #edf8f0;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 5px 8px 0;
+    color: white;
+    background: #087044;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.reset {
+    background: #64748b;
+}
+
+.home {
+    display: inline-block;
+    margin: 20px 0;
+    color: #087044;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.result {
+    display: none;
+    text-align: center;
+}
+
+.score {
+    font-size: 32px;
+    font-weight: bold;
+    color: #087044;
+}
+
+.explanation {
+    display: none;
+    background: #f0f7f2;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 7px;
+    line-height: 1.6;
+}
+
+.correct {
+    border: 2px solid #16a34a;
+}
+
+.incorrect {
+    border: 2px solid #dc2626;
+}
+
+footer {
+    background: #075b38;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    .question, .info {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LOGIC MID EXAM</h1>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>30 Challenging Case-Based Questions</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+    <h2>Examination Instructions</h2>
+    <p><b>Total questions:</b> 30</p>
+    <p><b>Total marks:</b> 30</p>
+    <p><b>Question type:</b> Multiple choice</p>
+    <p><b>Recommended time:</b> 45 minutes</p>
+    <p>
+        Read each case carefully. Identify the premises, assumptions,
+        conclusions and possible reasoning errors before selecting
+        your answer.
+    </p>
+
+    <p><b>Questions answered: <span id="answered">0</span>/30</b></p>
+
+    <div class="progress-box">
+        <div id="progress"></div>
+    </div>
+</div>
+
+<form id="examForm">
+<div id="questions"></div>
+
+<button type="button" onclick="submitExam()">Submit Examination</button>
+<button type="button" class="reset" onclick="resetExam()">Reset Exam</button>
+</form>
+
+<div class="result" id="result">
+    <h2>Examination Result</h2>
+    <div class="score" id="score"></div>
+    <p id="percentage"></p>
+    <h3 id="message"></h3>
+    <p id="correctCount"></p>
+    <p id="wrongCount"></p>
+    <p>Green borders show correct answers. Red borders show incorrect answers.</p>
+</div>
+
+<a href="../subjects/logic.html" class="home">← Back to Logic Course</a>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>Logic Mid Examination</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+case: "A university student says: 'All students who regularly attend lectures understand the course. Samuel regularly attends lectures. Therefore, Samuel understands the course.'",
+q: "Which statement is the conclusion of this argument?",
+options: [
+"All students attend lectures.",
+"Samuel understands the course.",
+"Samuel is a university student.",
+"Regular attendance is impossible."
+],
+answer: 1,
+why: "The conclusion is the claim supported by the premises. Here, the speaker uses regular attendance to support the claim that Samuel understands the course."
+},
+
+{
+case: "A farmer observes that the last five rainy seasons were followed by good harvests. He concludes that the next rainy season will also produce a good harvest.",
+q: "What type of reasoning is the farmer using?",
+options: [
+"Deductive reasoning",
+"Inductive reasoning",
+"Contradictory reasoning",
+"Mathematical proof"
+],
+answer: 1,
+why: "The farmer generalizes from repeated observations to a prediction. This is inductive reasoning, which makes a conclusion probable rather than absolutely certain."
+},
+
+{
+case: "A lecturer says: 'If a student passes all examinations, the student graduates. Hana passed all examinations. Therefore, Hana graduates.'",
+q: "Which logical structure does this argument represent?",
+options: [
+"Modus ponens",
+"Modus tollens",
+"False analogy",
+"Appeal to popularity"
+],
+answer: 0,
+why: "Modus ponens has the structure: If P then Q; P is true; therefore Q is true."
+},
+
+{
+case: "A school director argues: 'Our new teaching method must be effective because everyone in the school supports it.' No examination results or other evidence are provided.",
+q: "What is the main weakness in this argument?",
+options: [
+"It uses scientific evidence.",
+"It confuses popularity with proof.",
+"It presents a valid mathematical demonstration.",
+"It proves that the method is ineffective."
+],
+answer: 1,
+why: "Popularity does not establish truth or effectiveness. This is an appeal to popularity."
+},
+
+{
+case: "A student says: 'Either you agree with my answer completely, or you know nothing about logic.'",
+q: "Which fallacy is most clearly present?",
+options: [
+"False dilemma",
+"Straw man",
+"Strong induction",
+"Valid deduction"
+],
+answer: 0,
+why: "The speaker presents only two extreme possibilities while ignoring other reasonable positions. This is a false dilemma."
+},
+
+{
+case: "A researcher interviews 1,000 randomly selected households in a region and finds that most support a particular policy.",
+q: "Why is this evidence potentially stronger than asking only ten friends?",
+options: [
+"Friends always give incorrect answers.",
+"A larger and randomly selected sample may better represent the population.",
+"Every large sample guarantees a true conclusion.",
+"Research does not require evidence."
+],
+answer: 1,
+why: "Random selection and a sufficiently large, representative sample can reduce selection bias. However, sample quality still matters."
+},
+
+{
+case: "A manager says: 'We should reject Dawit's proposal because Dawit failed one examination last year.' The manager gives no criticism of the proposal itself.",
+q: "Which fallacy does the manager commit?",
+options: [
+"Ad hominem",
+"Appeal to authority",
+"Slippery slope",
+"Affirming the consequent"
+],
+answer: 0,
+why: "The manager attacks the person instead of evaluating the proposal. This is an ad hominem fallacy."
+},
+
+{
+case: "All mammals are warm-blooded. A whale is a mammal. Therefore, a whale is warm-blooded.",
+q: "What makes this argument deductively valid?",
+options: [
+"The conclusion is based on a guess.",
+"The conclusion follows necessarily from the premises.",
+"The premises are based on popularity.",
+"The conclusion is only a prediction."
+],
+answer: 1,
+why: "Given the premises, the conclusion must be true. The argument has a valid deductive structure."
+},
+
+{
+case: "A student argues: 'The internet was unavailable yesterday, and I failed my test today. Therefore, the internet failure caused my failure.'",
+q: "What is the main reasoning problem?",
+options: [
+"Confusing sequence or coincidence with causation",
+"Using a valid syllogism",
+"Using a mathematical identity",
+"Defining a word precisely"
+],
+answer: 0,
+why: "The student has not established a causal relationship. Other factors may explain the poor result."
+},
+
+{
+case: "A doctor explains that a patient may recover because the treatment has succeeded in many similar cases. However, the doctor admits that recovery is not guaranteed.",
+q: "What kind of conclusion is being made?",
+options: [
+"An absolutely certain deductive conclusion",
+"A probable inductive conclusion",
+"A contradiction",
+"An irrelevant definition"
+],
+answer: 1,
+why: "The doctor uses experience with similar cases to make a probable prediction. That is inductive reasoning."
+},
+
+{
+case: "A politician says: 'If we allow students to use calculators, soon they will stop learning mathematics, then nobody will understand numbers, and education will collapse.' No evidence supports this chain.",
+q: "Which fallacy is most likely present?",
+options: [
+"Slippery slope",
+"Valid analogy",
+"Modus ponens",
+"Equivocation"
+],
+answer: 0,
+why: "The politician predicts an extreme chain of consequences without sufficient evidence connecting the steps."
+},
+
+{
+case: "A student argues: 'All birds have wings. Penguins are birds. Therefore, penguins have wings.'",
+q: "Assuming both premises are true, how should this argument be classified?",
+options: [
+"Invalid because penguins cannot fly",
+"Valid deductive argument",
+"Inductive generalization",
+"False dilemma"
+],
+answer: 1,
+why: "The conclusion follows from the stated premises. Having wings does not logically mean being able to fly."
+},
+
+{
+case: "A university committee rejects a student's complaint because the student is young. It does not investigate the evidence presented.",
+q: "Which critical-thinking principle is being ignored?",
+options: [
+"Evaluate claims based on relevant evidence.",
+"Always accept the oldest person's opinion.",
+"Reject every unfamiliar argument.",
+"Use popularity as the only test of truth."
+],
+answer: 0,
+why: "A claim should be evaluated according to its evidence and reasoning, not the age of the person making it."
+},
+
+{
+case: "A shopkeeper says: 'Every time I wear my lucky shirt, my sales increase. Therefore, the shirt causes my sales to increase.'",
+q: "Which issue should a critical thinker investigate first?",
+options: [
+"Whether other factors explain the increase in sales",
+"Whether the shirt is expensive",
+"Whether the shirt is fashionable",
+"Whether the shopkeeper likes the shirt"
+],
+answer: 0,
+why: "Other factors, such as customer demand, season or advertising, may explain the increase. Correlation alone does not prove causation."
+},
+
+{
+case: "A student says: 'My lecturer is highly qualified in physics, so his opinion about the best national economic policy must be correct.'",
+q: "What is the problem with this reasoning?",
+options: [
+"The lecturer cannot know anything.",
+"Expertise in physics automatically proves economic expertise.",
+"The lecturer's authority may not be relevant to the subject.",
+"All expert opinions are false."
+],
+answer: 2,
+why: "Authority is relevant only when the person has appropriate expertise in the subject being discussed."
+},
+
+{
+case: "A company claims its product is the best because one customer said it was excellent. No wider research is provided.",
+q: "Which weakness is most evident?",
+options: [
+"Hasty generalization",
+"Valid deduction",
+"Modus tollens",
+"Formal contradiction"
+],
+answer: 0,
+why: "One customer's experience is insufficient to support a broad conclusion about all products or customers."
+},
+
+{
+case: "A student states: 'If I study consistently, I will improve my results. I did not improve my results. Therefore, I did not study consistently.'",
+q: "Which argument form is used?",
+options: [
+"Modus ponens",
+"Modus tollens",
+"Affirming the consequent",
+"False analogy"
+],
+answer: 2,
+why: "The form is If P then Q; not Q; therefore not P. This is affirming the consequent in reverse? More precisely, it is denying the consequent, which is modus tollens. The correct answer is B."
+},
+
+{
+case: "A school has poor examination results. The principal blames only the students without examining teaching methods, learning materials or attendance.",
+q: "What should a critical thinker do?",
+options: [
+"Accept the principal's explanation immediately.",
+"Investigate multiple possible causes using evidence.",
+"Blame all teachers instead.",
+"Ignore the examination results."
+],
+answer: 1,
+why: "Critical thinking requires considering alternative explanations and examining relevant evidence before assigning causes."
+},
+
+{
+case: "A speaker says: 'Nobody has proved that ghosts do not exist. Therefore, ghosts certainly exist.'",
+q: "Which fallacy is committed?",
+options: [
+"Appeal to ignorance",
+"Strong analogy",
+"Valid deduction",
+"Begging the question"
+],
+answer: 0,
+why: "The speaker treats the absence of disproof as proof. Lack of evidence against a claim does not establish that the claim is true."
+},
+
+{
+case: "A student says: 'Every time I see a black cat, something bad happens later. Therefore, black cats bring bad luck.'",
+q: "What is the most reasonable evaluation?",
+options: [
+"The conclusion is scientifically proven.",
+"The conclusion relies on a weak association and insufficient evidence.",
+"The conclusion is a valid mathematical proof.",
+"The conclusion follows from a universal definition."
+],
+answer: 1,
+why: "The student relies on selected experiences and assumes a causal relationship without adequate evidence."
+},
+
+{
+case: "A teacher argues: 'All students who submit assignments on time receive feedback. Meron did not receive feedback. Therefore, Meron did not submit the assignment on time.'",
+q: "What is the logical form?",
+options: [
+"Modus ponens",
+"Modus tollens",
+"Affirming the consequent",
+"Appeal to popularity"
+],
+answer: 1,
+why: "If P then Q; not Q; therefore not P. This is modus tollens."
+},
+
+{
+case: "A student reads a news report from an unknown social media account and immediately shares it as a fact. The report contains no author, date or supporting sources.",
+q: "Which action best demonstrates critical thinking?",
+options: [
+"Share it quickly before others do.",
+"Accept it because it is widely shared.",
+"Check the original source, evidence and independent reports.",
+"Assume every online report is false."
+],
+answer: 2,
+why: "Reliable evaluation requires checking source credibility, evidence and independent confirmation."
+},
+
+{
+case: "A farmer observes that crops grow better in fields receiving sufficient water than in dry fields. He tests this observation across several controlled plots.",
+q: "What makes this investigation more reliable?",
+options: [
+"It relies only on personal belief.",
+"It systematically tests an explanation using evidence.",
+"It avoids comparing different conditions.",
+"It assumes every observation proves a universal rule."
+],
+answer: 1,
+why: "Systematic testing and evidence-based comparison improve the reliability of an explanation."
+},
+
+{
+case: "A speaker says: 'You cannot criticize my plan because your own plan failed last year.'",
+q: "Which fallacy is illustrated?",
+options: [
+"Ad hominem",
+"Appeal to ignorance",
+"Inductive strength",
+"Valid categorical reasoning"
+],
+answer: 0,
+why: "The speaker attacks the critic's past performance rather than responding to the criticism of the plan."
+},
+
+{
+case: "All students in a particular laboratory must wear safety glasses. Hana is working in that laboratory. Therefore, Hana must wear safety glasses.",
+q: "What is the role of the first statement?",
+options: [
+"It is the conclusion.",
+"It is a general premise.",
+"It is an irrelevant opinion.",
+"It is a contradiction."
+],
+answer: 1,
+why: "The first statement establishes a general rule used with the second premise to derive the conclusion."
+},
+
+{
+case: "A student says: 'The university should build more libraries because students need more quiet places to study.' The student also provides survey results showing that existing study spaces are overcrowded.",
+q: "What strengthens the student's argument?",
+options: [
+"The student's personal popularity",
+"Relevant evidence supporting the proposal",
+"An attack on people who disagree",
+"An unsupported prediction"
+],
+answer: 1,
+why: "The survey results provide relevant evidence for the claim that more study space may be needed."
+},
+
+{
+case: "A person argues: 'My grandfather smoked and lived to 90. Therefore, smoking is safe for everyone.'",
+q: "Which reasoning error is most apparent?",
+options: [
+"Hasty generalization",
+"Modus tollens",
+"Valid deduction",
+"Precise definition"
+],
+answer: 0,
+why: "One person's experience cannot establish the safety of smoking for everyone. It ignores wider scientific evidence."
+},
+
+{
+case: "A student says: 'If the electricity is off, the computer cannot charge. The electricity is off. Therefore, the computer cannot charge from the wall outlet.'",
+q: "Which form of reasoning is used?",
+options: [
+"Modus ponens",
+"Affirming the consequent",
+"False dilemma",
+"Straw man"
+],
+answer: 0,
+why: "If P then Q; P; therefore Q. This is modus ponens."
+},
+
+{
+case: "A community leader claims that a development project will benefit everyone. However, the project may displace some households and provide jobs to others.",
+q: "What should a careful evaluation consider?",
+options: [
+"Only the leader's opinion",
+"Both benefits and possible harms to different groups",
+"Only the number of people supporting the project",
+"Whether the project has an attractive name"
+],
+answer: 1,
+why: "A balanced evaluation considers different affected groups, evidence, benefits and costs."
+},
+
+{
+case: "A student argues: 'Every argument that has a true conclusion is valid. This argument has a true conclusion, so it must be valid.'",
+q: "What is the key mistake?",
+options: [
+"Confusing truth of a conclusion with validity of an argument",
+"Using a relevant premise",
+"Applying modus ponens correctly",
+"Making an inductive prediction"
+],
+answer: 0,
+why: "Validity concerns whether the conclusion follows from the premises. A true conclusion alone does not make an argument valid."
+}
+
+];
+
+const questionArea = document.getElementById("questions");
+
+questions.forEach((q, index) => {
+
+    let html = `
+    <div class="question" id="question${index}">
+        <h3>Question ${index + 1}</h3>
+
+        <div class="case">
+            <b>Case:</b> ${q.case}
+        </div>
+
+        <p><b>${q.q}</b></p>
+    `;
+
+    q.options.forEach((option, optionIndex) => {
+        html += `
+        <label class="option">
+            <input type="radio"
+                   name="q${index}"
+                   value="${optionIndex}"
+                   onchange="updateProgress()">
+            ${String.fromCharCode(65 + optionIndex)}. ${option}
+        </label>
+        `;
+    });
+
+    html += `
+        <div class="explanation" id="explanation${index}"></div>
+    </div>
+    `;
+
+    questionArea.innerHTML += html;
+});
+
+function updateProgress() {
+    const answered = questions.filter((q, index) =>
+        document.querySelector(`input[name="q${index}"]:checked`)
+    ).length;
+
+    document.getElementById("answered").textContent = answered;
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+
+    const unanswered = questions.filter((q, index) =>
+        !document.querySelector(`input[name="q${index}"]:checked`)
+    ).length;
+
+    if (unanswered > 0) {
+        const confirmSubmit = confirm(
+            `You have ${unanswered} unanswered questions. Submit anyway?`
+        );
+
+        if (!confirmSubmit) return;
+    }
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        const labels = document.querySelectorAll(
+            `#question${index} .option`
+        );
+
+        labels.forEach(label => label.classList.remove("correct", "incorrect"));
+
+        labels[q.answer].classList.add("correct");
+
+        if (selected) {
+            if (Number(selected.value) === q.answer) {
+                score++;
+            } else {
+                labels[Number(selected.value)].classList.add("incorrect");
+            }
+        }
+
+        const explanation = document.getElementById(
+            `explanation${index}`
+        );
+
+        explanation.style.display = "block";
+        explanation.innerHTML =
+            `<b>Correct answer:</b> ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}<br><b>Explanation:</b> ${q.why}`;
+
+    });
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    document.getElementById("correctCount").textContent =
+        `Correct answers: ${score}`;
+
+    document.getElementById("wrongCount").textContent =
+        `Incorrect or unanswered: ${questions.length - score}`;
+
+    let message = "";
+
+    if (percentage >= 85) {
+        message = "Excellent! You have strong logical reasoning skills.";
+    } else if (percentage >= 70) {
+        message = "Very good! Continue practicing difficult cases.";
+    } else if (percentage >= 50) {
+        message = "Good effort. Review the explanations carefully.";
+    } else {
+        message = "Keep practicing. Study the concepts and try again.";
+    }
+
+    document.getElementById("message").textContent = message;
+    document.getElementById("result").style.display = "block";
+
+    document.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
+    });
+
+    document.querySelector("#examForm button").disabled = true;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    if (!confirm("Are you sure you want to reset the examination?")) {
+        return;
+    }
+
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
+```

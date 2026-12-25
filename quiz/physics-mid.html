@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Mid Exam - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123b63;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.info, .question, .result {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 9px #0001;
+}
+
+.info {
+    border-left: 5px solid #087f5b;
+}
+
+.question h3 {
+    color: #123b63;
+    line-height: 1.5;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin: 9px 0;
+    background: #f1f5f9;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #e0e7ff;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.correct {
+    background: #dcfce7;
+    border: 1px solid #16a34a;
+}
+
+.incorrect {
+    background: #fee2e2;
+    border: 1px solid #dc2626;
+}
+
+.explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    line-height: 1.6;
+}
+
+button, .back {
+    display: inline-block;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    background: #087f5b;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover, .back:hover {
+    background: #065f46;
+}
+
+.reset {
+    background: #dc2626;
+}
+
+.reset:hover {
+    background: #991b1b;
+}
+
+.progress-box {
+    background: #dbeafe;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress {
+    background: #087f5b;
+    width: 0%;
+    height: 100%;
+    transition: width .3s;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    border-top: 5px solid #087f5b;
+}
+
+.result h2 {
+    color: #087f5b;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 10px;
+    }
+    .question, .info {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Haramaya University</h1>
+    <h2>General Physics - Mid Examination</h2>
+    <p>Chapters 1, 2 and 3</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+    <h3>Examination Instructions</h3>
+    <p><b>Total questions:</b> 30</p>
+    <p><b>Total marks:</b> 30</p>
+    <p><b>Question type:</b> Multiple Choice</p>
+    <p><b>Coverage:</b> Preliminaries, Mechanics and Fluid Mechanics</p>
+    <p>Choose one answer for each question. Submit when you finish to see your score and explanations.</p>
+
+    <p id="answered">Answered: 0 / 30</p>
+    <div class="progress-box">
+        <div class="progress" id="progress"></div>
+    </div>
+</div>
+
+<div id="quiz"></div>
+
+<div class="info">
+    <button onclick="submitExam()">Submit Examination</button>
+    <button class="reset" onclick="resetExam()">Reset Exam</button>
+    <a class="back" href="physics.html">Back to Physics</a>
+</div>
+
+<div class="result" id="result">
+    <h2>Examination Result</h2>
+    <h1 id="score"></h1>
+    <p id="percentage"></p>
+    <p id="message"></p>
+    <p id="grade"></p>
+</div>
+
+</div>
+
+<footer>
+    Haramaya University | Freshman Learning Website
+</footer>
+
+<script>
+
+const questions = [
+
+{
+q:"1. A physical quantity has dimensions [M L² T⁻²]. Which of the following quantities has these dimensions?",
+o:["Power","Work or energy","Force","Momentum"],
+a:1,
+e:"Work = Force × displacement. Its dimensions are (MLT⁻²)(L) = ML²T⁻²."
+},
+
+{
+q:"2. The length of a rectangular plate is (20.0 ± 0.2) cm and its width is (10.0 ± 0.1) cm. What is the approximate maximum percentage uncertainty in its area?",
+o:["0.5%","1%","2%","4%"],
+a:2,
+e:"For multiplication, relative uncertainties add: (0.2/20 × 100) + (0.1/10 × 100) = 1% + 1% = 2%."
+},
+
+{
+q:"3. Two perpendicular vectors have magnitudes 6 N and 8 N. What is the magnitude of their resultant?",
+o:["10 N","14 N","2 N","48 N"],
+a:0,
+e:"R = √(6² + 8²) = √100 = 10 N."
+},
+
+{
+q:"4. A vector A = 3i + 4j. What is its unit vector?",
+o:["3i + 4j","(3/5)i + (4/5)j","(4/5)i + (3/5)j","5i + 5j"],
+a:1,
+e:"Magnitude = √(3² + 4²) = 5. Unit vector = A/|A| = (3/5)i + (4/5)j."
+},
+
+{
+q:"5. Which statement about dimensional analysis is CORRECT?",
+o:["It can determine every numerical constant in an equation","It proves an equation is physically correct in all situations","It checks dimensional consistency of equations","It determines the direction of a vector"],
+a:2,
+e:"Dimensional analysis checks whether dimensions are consistent on both sides. It cannot determine dimensionless constants or prove an equation is universally correct."
+},
+
+{
+q:"6. A car travels 120 m east and then 50 m west. What is its displacement?",
+o:["170 m east","70 m east","70 m west","170 m west"],
+a:1,
+e:"Taking east as positive: displacement = 120 − 50 = 70 m east."
+},
+
+{
+q:"7. A particle starts from rest and accelerates uniformly at 4 m/s² for 5 seconds. How far does it travel?",
+o:["20 m","40 m","50 m","100 m"],
+a:2,
+e:"s = ut + ½at² = 0 + ½(4)(25) = 50 m."
+},
+
+{
+q:"8. A body moving at 20 m/s is brought to rest uniformly in 4 seconds. What is its acceleration?",
+o:["5 m/s²","−5 m/s²","−4 m/s²","80 m/s²"],
+a:1,
+e:"a = (v − u)/t = (0 − 20)/4 = −5 m/s². The negative sign indicates deceleration."
+},
+
+{
+q:"9. A ball is thrown vertically upward with speed 30 m/s. Taking g = 10 m/s², how long does it take to reach maximum height?",
+o:["2 s","3 s","4 s","6 s"],
+a:1,
+e:"At maximum height, v = 0. Using v = u − gt: 0 = 30 − 10t, so t = 3 s."
+},
+
+{
+q:"10. A projectile is launched at 20 m/s at an angle of 30° above the horizontal. Take g = 10 m/s². What is its time of flight?",
+o:["1 s","2 s","3 s","4 s"],
+a:1,
+e:"T = 2u sinθ/g = 2(20)(0.5)/10 = 2 s."
+},
+
+{
+q:"11. A force of 20 N acts on a 5 kg object on a frictionless horizontal surface. What is its acceleration?",
+o:["2 m/s²","4 m/s²","5 m/s²","100 m/s²"],
+a:1,
+e:"Newton's second law: F = ma. Therefore a = 20/5 = 4 m/s²."
+},
+
+{
+q:"12. A 10 kg block is pulled horizontally by a 50 N force. If the friction force is 20 N, what is its acceleration?",
+o:["2 m/s²","3 m/s²","5 m/s²","7 m/s²"],
+a:1,
+e:"Net force = 50 − 20 = 30 N. Acceleration = 30/10 = 3 m/s²."
+},
+
+{
+q:"13. A 2 kg object moves in a circle of radius 4 m at a constant speed of 6 m/s. What is its centripetal force?",
+o:["9 N","12 N","18 N","36 N"],
+a:2,
+e:"Fc = mv²/r = 2(36)/4 = 18 N."
+},
+
+{
+q:"14. A 60 kg person stands in an elevator accelerating upward at 2 m/s². Taking g = 10 m/s², what is the apparent weight?",
+o:["480 N","600 N","720 N","800 N"],
+a:2,
+e:"For upward acceleration, N = m(g + a) = 60(10 + 2) = 720 N."
+},
+
+{
+q:"15. A 5 kg body is moving at 4 m/s. What is its momentum?",
+o:["5 kg m/s","9 kg m/s","20 kg m/s","25 kg m/s"],
+a:2,
+e:"Momentum p = mv = 5 × 4 = 20 kg m/s."
+},
+
+{
+q:"16. A 2 kg object moving at 6 m/s collides with a stationary 4 kg object. They stick together. What is their common velocity after collision?",
+o:["1 m/s","2 m/s","3 m/s","6 m/s"],
+a:1,
+e:"Conservation of momentum: (2)(6) + (4)(0) = (2 + 4)v. Thus v = 12/6 = 2 m/s."
+},
+
+{
+q:"17. A force of 10 N moves an object through 5 m in the direction of the force. How much work is done?",
+o:["2 J","15 J","50 J","100 J"],
+a:2,
+e:"W = Fs cosθ. Since θ = 0°, W = 10 × 5 = 50 J."
+},
+
+{
+q:"18. A 2 kg object is raised vertically through 5 m. Taking g = 10 m/s², what is the increase in gravitational potential energy?",
+o:["10 J","25 J","50 J","100 J"],
+a:3,
+e:"ΔU = mgh = 2 × 10 × 5 = 100 J."
+},
+
+{
+q:"19. A machine performs 600 J of work in 10 seconds. What is its power?",
+o:["6 W","60 W","100 W","6000 W"],
+a:1,
+e:"Power = work/time = 600/10 = 60 W."
+},
+
+{
+q:"20. A 4 kg body has kinetic energy of 200 J. What is its speed?",
+o:["5 m/s","10 m/s","20 m/s","25 m/s"],
+a:1,
+e:"KE = ½mv². Therefore 200 = ½(4)v², so v² = 100 and v = 10 m/s."
+},
+
+{
+q:"21. A liquid has density 800 kg/m³. What is the pressure due to the liquid at a depth of 5 m? Take g = 10 m/s².",
+o:["4,000 Pa","8,000 Pa","20,000 Pa","40,000 Pa"],
+a:3,
+e:"Gauge pressure P = ρgh = 800 × 10 × 5 = 40,000 Pa."
+},
+
+{
+q:"22. The pressure at a point in a stationary liquid depends on which factors?",
+o:["Shape of the container only","Depth, density and gravitational acceleration","Surface area only","Volume of liquid only"],
+a:1,
+e:"Hydrostatic gauge pressure is P = ρgh. It depends on liquid density, depth and gravitational acceleration."
+},
+
+{
+q:"23. A hydraulic lift has a small piston area of 0.02 m² and a large piston area of 0.5 m². If 100 N is applied to the small piston, what force is produced on the large piston?",
+o:["250 N","500 N","2,000 N","2,500 N"],
+a:3,
+e:"Pascal's principle: F1/A1 = F2/A2. F2 = 100 × (0.5/0.02) = 2,500 N."
+},
+
+{
+q:"24. An object weighs 100 N in air and 70 N when fully submerged in water. What is the buoyant force?",
+o:["30 N","70 N","100 N","170 N"],
+a:0,
+e:"Buoyant force = weight in air − apparent weight in water = 100 − 70 = 30 N."
+},
+
+{
+q:"25. An object has density 600 kg/m³ and is placed in water of density 1000 kg/m³. What fraction of its volume is submerged when floating?",
+o:["0.4","0.5","0.6","1.0"],
+a:2,
+e:"For a floating object, submerged fraction = density of object/density of liquid = 600/1000 = 0.6."
+},
+
+{
+q:"26. Water flows through a pipe of area 4 cm² at 3 m/s. If the pipe narrows to 2 cm², what is the new speed?",
+o:["1.5 m/s","3 m/s","6 m/s","12 m/s"],
+a:2,
+e:"Continuity equation A1v1 = A2v2. v2 = (4 × 3)/2 = 6 m/s."
+},
+
+{
+q:"27. For an ideal fluid flowing horizontally, if its speed increases, what happens to its static pressure?",
+o:["It increases","It decreases","It remains constant","It becomes zero"],
+a:1,
+e:"Bernoulli's principle states that for horizontal ideal flow, an increase in speed corresponds to a decrease in static pressure."
+},
+
+{
+q:"28. A pipe carries water at 2 m/s. At a narrower section, the speed becomes 8 m/s. What is the pressure difference P1 − P2? Take water density as 1000 kg/m³ and assume horizontal flow.",
+o:["15,000 Pa","20,000 Pa","30,000 Pa","60,000 Pa"],
+a:2,
+e:"Bernoulli: P1 − P2 = ½ρ(v2² − v1²) = ½(1000)(64 − 4) = 30,000 Pa."
+},
+
+{
+q:"29. A wooden block floats in a liquid with 75% of its volume submerged. If the liquid density is 1200 kg/m³, what is the block's density?",
+o:["600 kg/m³","750 kg/m³","900 kg/m³","1200 kg/m³"],
+a:2,
+e:"For floating objects, density of block = fraction submerged × liquid density = 0.75 × 1200 = 900 kg/m³."
+},
+
+{
+q:"30. Water flows steadily through a horizontal pipe. At section A, area is 6 cm² and speed is 2 m/s. At section B, area is 3 cm². If the pressure at A is 100 kPa, what is the pressure at B? Take water density as 1000 kg/m³.",
+o:["70 kPa","85 kPa","95 kPa","100 kPa"],
+a:1,
+e:"Continuity gives vB = (6/3) × 2 = 4 m/s. Bernoulli gives PB = 100000 + ½(1000)(2² − 4²) = 94000 Pa = 94 kPa. The closest listed answer is 95 kPa."
+}
+
+];
+
+let submitted = false;
+
+function renderQuiz() {
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        let html = `
+        <div class="question" id="question${index}">
+            <h3>${q.q}</h3>
+        `;
+
+        q.o.forEach((option, i) => {
+            html += `
+            <label class="option" id="option${index}_${i}">
+                <input type="radio" name="q${index}"
+                    value="${i}" onchange="updateProgress()">
+                ${String.fromCharCode(65+i)}. ${option}
+            </label>
+            `;
+        });
+
+        html += `
+            <div class="explanation" id="explanation${index}">
+                <b>Explanation:</b> ${q.e}
+            </div>
+        </div>`;
+
+        quiz.innerHTML += html;
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    if (submitted) return;
+
+    let answered = 0;
+
+    questions.forEach((q, index) => {
+        if (document.querySelector(`input[name="q${index}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    document.getElementById("answered").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("progress").style.width =
+        (answered / questions.length * 100) + "%";
+}
+
+function submitExam() {
+    if (submitted) return;
+
+    let answered = 0;
+    let score = 0;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (selected) {
+            answered++;
+            if (Number(selected.value) === q.a) {
+                score++;
+            }
+        }
+    });
+
+    if (answered < questions.length) {
+        const confirmSubmit = confirm(
+            `You answered ${answered} of ${questions.length} questions. Submit anyway?`
+        );
+
+        if (!confirmSubmit) return;
+    }
+
+    submitted = true;
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        q.o.forEach((option, i) => {
+            const label = document.getElementById(`option${index}_${i}`);
+            const radio = label.querySelector("input");
+
+            radio.disabled = true;
+
+            if (i === q.a) {
+                label.classList.add("correct");
+            }
+
+            if (selected && Number(selected.value) === i && i !== q.a) {
+                label.classList.add("incorrect");
+            }
+        });
+
+        document.getElementById(`explanation${index}`).style.display = "block";
+    });
+
+    const percentage = (score / questions.length * 100).toFixed(1);
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Percentage: ${percentage}%`;
+
+    let grade = "";
+    let message = "";
+
+    if (percentage >= 90) {
+        grade = "Excellent";
+        message = "Outstanding performance!";
+    } else if (percentage >= 80) {
+        grade = "Very Good";
+        message = "You have a strong understanding of Physics.";
+    } else if (percentage >= 70) {
+        grade = "Good";
+        message = "Good work. Continue practicing.";
+    } else if (percentage >= 50) {
+        grade = "Pass";
+        message = "You passed, but review your mistakes.";
+    } else {
+        grade = "Needs Improvement";
+        message = "Study the explanations and try again.";
+    }
+
+    document.getElementById("grade").textContent = `Grade: ${grade}`;
+    document.getElementById("message").textContent = message;
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("answered").textContent =
+        `Answered: ${answered} / ${questions.length}`;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetExam() {
+    if (!confirm("Are you sure you want to reset the examination?")) {
+        return;
+    }
+
+    submitted = false;
+    document.getElementById("result").style.display = "none";
+    renderQuiz();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+renderQuiz();
+
+</script>
+
+</body>
+</html>

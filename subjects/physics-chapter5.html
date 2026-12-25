@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Chapter 5 - Haramaya University</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #333;
+    line-height: 1.7;
+    margin: 0;
+}
+
+header {
+    background: #073b74;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+nav {
+    background: #052c57;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+section, .topic {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+h2, h3 {
+    color: #073b74;
+}
+
+.formula {
+    background: #eaf2ff;
+    border-left: 5px solid #073b74;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.example {
+    background: #f0f8f1;
+    padding: 15px;
+    border-left: 5px solid #23833a;
+    margin: 15px 0;
+}
+
+button {
+    background: #073b74;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #0b5ca8;
+}
+
+.question {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.question label {
+    display: block;
+    margin: 7px 0;
+    cursor: pointer;
+}
+
+#result {
+    background: #eaf2ff;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    display: none;
+}
+
+footer {
+    background: #052c57;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>General Physics</h1>
+    <h2 style="color:white">Chapter 5: Oscillations, Waves and Optics</h2>
+    <p>Haramaya University Freshman Learning Website</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="physics.html">Physics Chapters</a>
+</nav>
+
+<div class="container">
+
+<section>
+    <h2>Chapter Introduction</h2>
+    <p>
+        This chapter discusses oscillations, waves and optics.
+        Oscillations are repeated movements around an equilibrium
+        position. Waves transfer energy from one place to another.
+        Optics studies the behaviour of light and image formation.
+    </p>
+
+    <h3>Learning Objectives</h3>
+    <ul>
+        <li>Explain waves and wave motion.</li>
+        <li>Understand simple harmonic motion.</li>
+        <li>Calculate displacement, velocity and acceleration in SHM.</li>
+        <li>Understand the simple pendulum.</li>
+        <li>Explain the Doppler effect.</li>
+        <li>Describe image formation by mirrors and lenses.</li>
+    </ul>
+</section>
+
+<section>
+<h2>1. Wave and Wave Motion</h2>
+
+<p>
+A wave is a disturbance that travels and transfers energy
+from one point to another without permanently transporting
+the material of the medium.
+</p>
+
+<h3>Characteristics of Waves</h3>
+<ul>
+    <li><b>Amplitude (A):</b> Maximum displacement from the equilibrium position.</li>
+    <li><b>Wavelength (λ):</b> Distance between two consecutive crests or troughs.</li>
+    <li><b>Period (T):</b> Time required to complete one cycle.</li>
+    <li><b>Frequency (f):</b> Number of cycles per second.</li>
+    <li><b>Wave speed (v):</b> Distance travelled by the wave per second.</li>
+</ul>
+
+<div class="formula">
+    Frequency: f = 1/T
+</div>
+
+<div class="formula">
+    Wave speed: v = fλ
+</div>
+
+<p>
+The SI unit of frequency is hertz (Hz), wavelength is metre (m),
+period is second (s), and wave speed is metre per second (m/s).
+</p>
+
+<h3>Types of Waves</h3>
+
+<p><b>A. Mechanical waves</b></p>
+<p>
+These waves require a material medium to travel.
+Examples include sound waves and water waves.
+</p>
+
+<p><b>B. Electromagnetic waves</b></p>
+<p>
+These waves do not require a material medium and can
+travel through a vacuum. Examples include light and radio waves.
+</p>
+
+<p><b>Transverse waves:</b> Particles vibrate perpendicular
+to the direction of wave propagation.</p>
+
+<p><b>Longitudinal waves:</b> Particles vibrate parallel
+to the direction of wave propagation. Sound in air is an example.</p>
+
+<div class="example">
+    <h3>Worked Example 1</h3>
+    A wave has a frequency of 5 Hz and a wavelength of 4 m.
+    Find its speed.
+
+    <p><b>Step 1: Write the given information.</b></p>
+    <p>f = 5 Hz, λ = 4 m</p>
+
+    <p><b>Step 2: Write the formula.</b></p>
+    <p>v = fλ</p>
+
+    <p><b>Step 3: Substitute the values.</b></p>
+    <p>v = 5 × 4</p>
+
+    <p><b>Answer: v = 20 m/s.</b></p>
+</div>
+</section>
+
+<section>
+<h2>2. Simple Harmonic Motion (SHM)</h2>
+
+<p>
+Simple harmonic motion is a special type of periodic motion
+in which acceleration is directly proportional to displacement
+and directed opposite to displacement.
+</p>
+
+<p>
+Examples include a mass attached to a spring and a simple
+pendulum for small angular displacements.
+</p>
+
+<h3>Important Terms</h3>
+<ul>
+    <li><b>Equilibrium position:</b> The central position where the net restoring force is zero.</li>
+    <li><b>Amplitude (A):</b> Maximum displacement from equilibrium.</li>
+    <li><b>Period (T):</b> Time for one complete oscillation.</li>
+    <li><b>Frequency (f):</b> Number of oscillations per second.</li>
+    <li><b>Angular frequency (ω):</b> Rate of angular oscillation, measured in rad/s.</li>
+</ul>
+
+<div class="formula">
+    f = 1/T
+</div>
+
+<div class="formula">
+    ω = 2πf = 2π/T
+</div>
+
+<div class="formula">
+    x = A sin(ωt + φ)
+</div>
+
+<p>
+Here x is displacement, A is amplitude, t is time and φ is
+the phase angle. When the object starts from equilibrium,
+we may use x = A sin(ωt).
+</p>
+
+<h3>Displacement, Velocity and Acceleration</h3>
+
+<div class="formula">
+    x = A sin(ωt)
+</div>
+
+<div class="formula">
+    v = ωA cos(ωt)
+</div>
+
+<div class="formula">
+    a = -ω²A sin(ωt) = -ω²x
+</div>
+
+<p>
+At the equilibrium position, displacement and acceleration
+are zero, while speed is maximum.
+At the extreme positions, speed is zero and the magnitude
+of acceleration is maximum.
+</p>
+
+<div class="example">
+    <h3>Worked Example 2</h3>
+    An oscillator completes 10 oscillations in 5 seconds.
+    Find its frequency and period.
+
+    <p><b>Step 1: Given information</b></p>
+    <p>Number of oscillations = 10; time = 5 s.</p>
+
+    <p><b>Step 2: Calculate frequency</b></p>
+    <p>f = number of oscillations / time</p>
+    <p>f = 10 / 5 = 2 Hz</p>
+
+    <p><b>Step 3: Calculate period</b></p>
+    <p>T = 1/f = 1/2 = 0.5 s</p>
+
+    <p><b>Answer:</b> Frequency = 2 Hz; Period = 0.5 s.</p>
+</div>
+
+<h3>Energy in SHM</h3>
+<div class="formula">
+    Potential energy: PE = ½kx²
+</div>
+<div class="formula">
+    Kinetic energy: KE = ½mv²
+</div>
+<div class="formula">
+    Total energy: E = ½kA²
+</div>
+
+<p>
+In an ideal SHM system, total mechanical energy remains constant.
+Kinetic and potential energy change as the object oscillates.
+</p>
+</section>
+
+<section>
+<h2>3. The Simple Pendulum</h2>
+
+<p>
+A simple pendulum consists of a small bob suspended from
+a fixed point by a light string. When displaced slightly
+and released, it swings back and forth.
+</p>
+
+<p>
+For small angular displacements (approximately 10 degrees
+or less), its motion can be treated as simple harmonic motion.
+</p>
+
+<div class="formula">
+    T = 2π√(L/g)
+</div>
+
+<div class="formula">
+    f = 1/T
+</div>
+
+<p>Where:</p>
+<ul>
+    <li>T = period in seconds</li>
+    <li>L = length of the pendulum in metres</li>
+    <li>g = acceleration due to gravity (approximately 9.8 m/s²)</li>
+</ul>
+
+<p>
+The period depends on the length of the string and
+gravitational acceleration. It does not depend on the
+mass of the bob, for small oscillations.
+</p>
+
+<div class="example">
+    <h3>Worked Example 3</h3>
+    A pendulum has a length of 1 m. Calculate its period
+    using g = 9.8 m/s².
+
+    <p><b>Step 1: Write the formula.</b></p>
+    <p>T = 2π√(L/g)</p>
+
+    <p><b>Step 2: Substitute values.</b></p>
+    <p>T = 2 × 3.142 × √(1/9.8)</p>
+
+    <p><b>Step 3: Calculate.</b></p>
+    <p>T ≈ 6.284 × 0.319</p>
+
+    <p><b>Answer: T ≈ 2.01 seconds.</b></p>
+</div>
+</section>
+
+<section>
+<h2>4. Doppler Effect</h2>
+
+<p>
+The Doppler effect is the apparent change in frequency
+of a wave due to relative motion between the source
+and the observer.
+</p>
+
+<p>
+For example, when an ambulance approaches you, its siren
+sounds higher in pitch. When it moves away, the pitch
+sounds lower.
+</p>
+
+<h3>Important Cases</h3>
+
+<p><b>1. Observer moving, source stationary</b></p>
+<div class="formula">
+    f' = f(v ± vₒ)/v
+</div>
+
+<p>
+Use + when the observer moves towards the source and −
+when the observer moves away.
+</p>
+
+<p><b>2. Source moving, observer stationary</b></p>
+<div class="formula">
+    f' = fv/(v ∓ vₛ)
+</div>
+
+<p>
+Use − in the denominator when the source moves towards
+the observer and + when it moves away.
+</p>
+
+<p><b>3. Both source and observer moving</b></p>
+<div class="formula">
+    f' = f(v ± vₒ)/(v ∓ vₛ)
+</div>
+
+<p>
+Use signs according to whether the observer and source
+are approaching or moving away from each other.
+</p>
+
+<p>
+Here f' is observed frequency, f is source frequency,
+v is wave speed, vₒ is observer speed and vₛ is source speed.
+</p>
+
+<h3>Applications</h3>
+<ul>
+    <li>Speed measurement by traffic police.</li>
+    <li>Tracking satellites using radio signals.</li>
+    <li>Studying the motion of stars in astronomy.</li>
+</ul>
+
+<div class="example">
+    <h3>Worked Example 4</h3>
+    A stationary sound source produces a frequency of 500 Hz.
+    An observer moves towards it at 10 m/s.
+    Take the speed of sound as 340 m/s.
+
+    <p><b>Step 1: Given information</b></p>
+    <p>f = 500 Hz, v = 340 m/s, vₒ = 10 m/s.</p>
+
+    <p><b>Step 2: Formula</b></p>
+    <p>f' = f(v + vₒ)/v</p>
+
+    <p><b>Step 3: Substitute</b></p>
+    <p>f' = 500(340 + 10)/340</p>
+
+    <p>f' = 500 × 350/340</p>
+
+    <p><b>Answer: f' ≈ 514.7 Hz.</b></p>
+</div>
+</section>
+
+<section>
+<h2>5. Image Formation by Mirrors and Thin Lenses</h2>
+
+<h3>Real and Virtual Images</h3>
+<p>
+A real image is formed when actual light rays meet.
+A virtual image is formed when light rays appear to
+come from a point but do not actually meet there.
+</p>
+
+<h3>5.1 Plane Mirrors</h3>
+<p>A plane mirror is a flat reflecting surface.</p>
+
+<p>Properties of an image in a plane mirror:</p>
+<ul>
+    <li>It is virtual.</li>
+    <li>It is upright (erect).</li>
+    <li>It has the same size as the object.</li>
+    <li>It is the same distance behind the mirror as the object is in front.</li>
+    <li>It is laterally inverted (left and right are reversed).</li>
+</ul>
+
+<h3>5.2 Thin Lenses</h3>
+
+<p><b>Convex lens (converging lens)</b></p>
+<ul>
+    <li>Thickest at the centre.</li>
+    <li>Converges parallel light rays.</li>
+    <li>Can form real or virtual images depending on object position.</li>
+</ul>
+
+<p><b>Concave lens (diverging lens)</b></p>
+<ul>
+    <li>Thinnest at the centre.</li>
+    <li>Diverges parallel light rays.</li>
+    <li>For a real object, it normally forms a virtual, upright and diminished image.</li>
+</ul>
+
+<h3>Lens Formula</h3>
+<div class="formula">
+    1/f = 1/u + 1/v
+</div>
+
+<p>
+This is the common school-level lens formula using the
+usual positive-distance convention for a real object and
+real image. Always follow the sign convention specified
+in a question or course.
+</p>
+
+<p>
+f = focal length, u = object distance, v = image distance.
+</p>
+
+<p>
+For a convex lens, when the object is beyond twice the
+focal length, the image is real, inverted and diminished,
+and forms between f and 2f on the other side.
+</p>
+</section>
+
+<section>
+<h2>6. Important Formula Revision</h2>
+
+<div class="formula">f = 1/T</div>
+<div class="formula">v = fλ</div>
+<div class="formula">ω = 2πf = 2π/T</div>
+<div class="formula">x = A sin(ωt)</div>
+<div class="formula">v = ωA cos(ωt)</div>
+<div class="formula">a = -ω²x</div>
+<div class="formula">T (pendulum) = 2π√(L/g)</div>
+<div class="formula">PE = ½kx²</div>
+<div class="formula">KE = ½mv²</div>
+<div class="formula">E = ½kA²</div>
+<div class="formula">f' = f(v ± vₒ)/(v ∓ vₛ)</div>
+<div class="formula">1/f = 1/u + 1/v</div>
+</section>
+
+<section>
+<h2>7. Practice Examination - 30 Questions</h2>
+<p>
+Choose one answer for each question. When you finish,
+click the Submit Answers button to see your score out of 30
+and explanations.
+</p>
+
+<form id="quizForm">
+<div id="questions"></div>
+<button type="button" onclick="markQuiz()">Submit Answers</button>
+<button type="button" onclick="resetQuiz()">Try Again</button>
+</form>
+
+<div id="result"></div>
+</section>
+
+<section>
+<h2>Chapter Summary</h2>
+<ul>
+    <li>Waves transfer energy and momentum.</li>
+    <li>Mechanical waves require a medium; electromagnetic waves do not.</li>
+    <li>SHM is periodic motion with acceleration opposite to displacement.</li>
+    <li>The simple pendulum has period T = 2π√(L/g) for small angles.</li>
+    <li>The Doppler effect is an apparent change in observed frequency due to relative motion.</li>
+    <li>Plane mirrors form virtual, upright images of the same size.</li>
+    <li>Convex lenses converge light; concave lenses diverge light.</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+    <p>Haramaya University Freshman Learning Website</p>
+    <p>General Physics - Chapter 5</p>
+</footer>
+
+<script>
+const quiz = [
+{
+q:"What is a wave?",
+o:["A disturbance that transfers energy","A permanent movement of matter","A stationary object","A type of force"],
+a:0,
+e:"A wave transfers energy from one place to another without permanently transporting the medium."
+},
+{
+q:"What is the SI unit of frequency?",
+o:["Second","Metre","Hertz","Newton"],
+a:2,
+e:"Frequency is measured in hertz (Hz), or cycles per second."
+},
+{
+q:"The distance between two consecutive crests is called:",
+o:["Amplitude","Wavelength","Period","Frequency"],
+a:1,
+e:"Wavelength is the distance between identical points on consecutive waves."
+},
+{
+q:"Which wave requires a material medium?",
+o:["Light wave","Radio wave","Mechanical wave","Electromagnetic wave"],
+a:2,
+e:"Mechanical waves require a medium such as a solid, liquid or gas."
+},
+{
+q:"Sound waves in air are mainly:",
+o:["Transverse","Longitudinal","Electromagnetic","Stationary"],
+a:1,
+e:"Air particles vibrate parallel to the direction of sound propagation."
+},
+{
+q:"Which wave can travel through a vacuum?",
+o:["Sound wave","Water wave","Wave on a string","Electromagnetic wave"],
+a:3,
+e:"Electromagnetic waves do not require a material medium."
+},
+{
+q:"The relationship between frequency and period is:",
+o:["f = T","f = 1/T","f = T²","f = 2T"],
+a:1,
+e:"Frequency is the reciprocal of the period."
+},
+{
+q:"A wave has frequency 5 Hz and wavelength 4 m. Its speed is:",
+o:["9 m/s","20 m/s","1.25 m/s","40 m/s"],
+a:1,
+e:"v = fλ = 5 × 4 = 20 m/s."
+},
+{
+q:"Simple harmonic motion is a type of:",
+o:["Random motion","Periodic motion","Uniform straight-line motion","Non-repeated motion"],
+a:1,
+e:"SHM repeats itself at regular time intervals."
+},
+{
+q:"In SHM, acceleration is:",
+o:["Always in the direction of displacement","Proportional to displacement and opposite in direction","Always constant","Independent of displacement"],
+a:1,
+e:"The SHM relationship is a = -ω²x."
+},
+{
+q:"At the equilibrium position in SHM, speed is:",
+o:["Zero","Maximum","Negative","Constant at all positions"],
+a:1,
+e:"Speed is maximum at equilibrium, where displacement is zero."
+},
+{
+q:"At an extreme position in SHM, velocity is:",
+o:["Maximum","Zero","Infinite","Always positive"],
+a:1,
+e:"The oscillator momentarily stops before reversing direction."
+},
+{
+q:"The SI unit of angular frequency is:",
+o:["Metre","Hertz per second","Radian per second","Newton"],
+a:2,
+e:"Angular frequency is measured in rad/s."
+},
+{
+q:"If an oscillator makes 10 oscillations in 5 seconds, its frequency is:",
+o:["0.5 Hz","2 Hz","5 Hz","10 Hz"],
+a:1,
+e:"f = 10/5 = 2 Hz."
+},
+{
+q:"If the frequency is 4 Hz, the period is:",
+o:["4 s","2 s","0.25 s","8 s"],
+a:2,
+e:"T = 1/f = 1/4 = 0.25 s."
+},
+{
+q:"The maximum displacement in SHM is called:",
+o:["Frequency","Amplitude","Period","Wavelength"],
+a:1,
+e:"Amplitude is the maximum displacement from equilibrium."
+},
+{
+q:"The period of a simple pendulum depends on:",
+o:["Mass of the bob only","Length and gravitational acceleration","Colour of the bob","Material of the string only"],
+a:1,
+e:"T = 2π√(L/g)."
+},
+{
+q:"The period of a simple pendulum is given by:",
+o:["T = 2π√(L/g)","T = Lg","T = 2πLg","T = g/L"],
+a:0,
+e:"For small oscillations, T = 2π√(L/g)."
+},
+{
+q:"For small oscillations, the period of a pendulum is independent of:",
+o:["Length","Gravity","Mass of the bob","All quantities"],
+a:2,
+e:"The mass of the pendulum bob does not appear in the period formula."
+},
+{
+q:"The Doppler effect involves an apparent change in:",
+o:["Mass","Frequency","Wavelength of the source itself","Temperature"],
+a:1,
+e:"Relative motion between source and observer changes the observed frequency."
+},
+{
+q:"When a sound source approaches a stationary observer, the observed frequency generally:",
+o:["Increases","Decreases","Becomes zero","Remains unchanged"],
+a:0,
+e:"Approaching wavefronts are closer together, so observed frequency increases."
+},
+{
+q:"When a sound source moves away from an observer, the observed frequency generally:",
+o:["Increases","Decreases","Doubles","Becomes infinite"],
+a:1,
+e:"Receding wavefronts are farther apart, reducing observed frequency."
+},
+{
+q:"Which is an application of the Doppler effect?",
+o:["Measuring vehicle speed","Measuring mass with a balance","Heating water","Measuring length with a ruler"],
+a:0,
+e:"Doppler-based instruments can measure the speed of vehicles."
+},
+{
+q:"An image formed by a plane mirror is:",
+o:["Real and inverted","Virtual and upright","Real and enlarged","Virtual and inverted vertically"],
+a:1,
+e:"A plane mirror forms a virtual, upright image of the same size."
+},
+{
+q:"A plane mirror produces an image that is:",
+o:["Smaller than the object","Larger than the object","The same size as the object","Always real"],
+a:2,
+e:"The image in a plane mirror has the same size as the object."
+},
+{
+q:"Lateral inversion means:",
+o:["Top and bottom are reversed","Left and right appear reversed","The image disappears","The image becomes larger"],
+a:1,
+e:"A plane mirror reverses the apparent left-right direction."
+},
+{
+q:"A convex lens is also called a:",
+o:["Diverging lens","Converging lens","Plane mirror","Reflecting lens"],
+a:1,
+e:"A convex lens converges parallel rays of light."
+},
+{
+q:"A concave lens is generally:",
+o:["Converging","Diverging","A plane mirror","A source of light"],
+a:1,
+e:"A concave lens spreads parallel light rays apart."
+},
+{
+q:"When an object is beyond 2f from a convex lens, its image is:",
+o:["Virtual and upright","Real, inverted and diminished","Real and enlarged","Always the same size"],
+a:1,
+e:"The image forms between f and 2f on the other side, and is real, inverted and diminished."
+},
+{
+q:"The total energy of an ideal oscillator in SHM is:",
+o:["Always zero","Constant","Always increasing","Always decreasing"],
+a:1,
+e:"In ideal SHM, kinetic and potential energy exchange while total energy remains constant."
+}
+];
+
+function showQuestions() {
+    const area = document.getElementById("questions");
+    area.innerHTML = "";
+
+    quiz.forEach((item, index) => {
+        let html = `
+        <div class="question">
+            <p><b>${index + 1}. ${item.q}</b></p>`;
+
+        item.o.forEach((option, optionIndex) => {
+            html += `
+            <label>
+                <input type="radio" name="q${index}" value="${optionIndex}">
+                ${String.fromCharCode(65 + optionIndex)}. ${option}
+            </label>`;
+        });
+
+        html += `</div>`;
+        area.innerHTML += html;
+    });
+}
+
+function markQuiz() {
+    let score = 0;
+    let unanswered = 0;
+    const answers = [];
+
+    quiz.forEach((item, index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (!selected) {
+            unanswered++;
+            answers.push(null);
+        } else {
+            const value = Number(selected.value);
+            answers.push(value);
+            if (value === item.a) score++;
+        }
+    });
+
+    if (unanswered > 0) {
+        alert("Please answer all 30 questions before submitting. Unanswered: " + unanswered);
+        return;
+    }
+
+    let details = "";
+
+    quiz.forEach((item, index) => {
+        const correct = answers[index] === item.a;
+        details += `
+        <div class="question">
+            <b>${index + 1}. ${item.q}</b><br>
+            Your answer: ${item.o[answers[index]]}<br>
+            Correct answer: ${item.o[item.a]}<br>
+            <b>${correct ? "Correct" : "Incorrect"}</b><br>
+            Explanation: ${item.e}
+        </div>`;
+    });
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = `
+        <h2>Your Examination Result</h2>
+        <h3>Score: ${score} / 30</h3>
+        <p>Percentage: ${(score / 30 * 100).toFixed(1)}%</p>
+        <p>${score >= 24 ? "Excellent work!" :
+              score >= 18 ? "Good work! Keep practising." :
+              "Keep studying and try again."}</p>
+        <h3>Answer Review</h3>
+        ${details}
+    `;
+
+    document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetQuiz() {
+    document.getElementById("quizForm").reset();
+    document.getElementById("result").style.display = "none";
+    document.getElementById("result").innerHTML = "";
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+showQuestions();
+</script>
+
+</body>
+</html>

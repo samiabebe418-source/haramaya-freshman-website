@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Chapter 4 - Analytic Geometry</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,sans-serif;line-height:1.65}
+header{background:#12345a;color:white;padding:25px;text-align:center}
+main{max-width:1000px;margin:25px auto;padding:18px}
+section{background:white;padding:22px;margin:18px 0;border-radius:12px}
+h2,h3{color:#12345a}
+.formula{background:#e8f3ff;padding:12px;border-left:4px solid #2563eb;margin:12px 0;overflow-wrap:anywhere}
+.example{background:#effaf2;padding:12px;border-left:4px solid #16a34a;margin:12px 0;overflow-wrap:anywhere}
+a,.btn{display:inline-block;background:#087f5b;color:white;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;margin:5px}
+.back{background:#334155}
+.question{border-bottom:1px solid #ddd;padding:15px 0}
+label{display:block;margin:5px 0;cursor:pointer}
+.result{font-weight:bold;color:#087f5b;font-size:18px}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid #bbb;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>Chapter 4</h1>
+<h2 style="color:white">Analytic Geometry</h2>
+<p>Detailed notes, worked examples and practice examination</p>
+</header>
+<main>
+<a class="back" href="mathematics.html">← Mathematics Chapters</a>
+
+<section>
+<h2>Learning Objectives</h2>
+<p>After studying this chapter, you should be able to:</p>
+<ul>
+<li>Calculate the distance between two points.</li>
+<li>Find the equation of a straight line.</li>
+<li>Calculate the distance from a point to a line.</li>
+<li>Understand circles and their equations.</li>
+<li>Understand parabolas, ellipses and hyperbolas.</li>
+<li>Identify conic sections from their equations.</li>
+<li>Use completing the square to change equations into standard forms.</li>
+</ul>
+</section>
+
+<section>
+<h2>Introduction to Analytic Geometry</h2>
+<p>Analytic geometry uses algebra and coordinates to study geometric shapes.</p>
+<p>The main shapes in this chapter are straight lines, circles, parabolas, ellipses and hyperbolas. Circles, parabolas, ellipses and hyperbolas are called <b>conic sections</b>.</p>
+<div class="formula">General second-degree equation: Ax² + Cy² + Dx + Ey + F = 0</div>
+<p>We often use completing the square to change an equation into a standard form.</p>
+
+<h2>4.1 Distance Formula and Equations of Lines</h2>
+
+<h3>4.1.1 Distance Between Two Points</h3>
+<p>The distance between two points is the length of the straight line joining them.</p>
+<div class="formula">For A(x₁,y₁) and B(x₂,y₂):<br>d = √[(x₂ − x₁)² + (y₂ − y₁)²]</div>
+<div class="example">
+Find the distance between A(1,2) and B(4,6).<br>
+Step 1: Identify the coordinates.<br>
+x₁=1, y₁=2, x₂=4, y₂=6.<br>
+Step 2: Substitute into the formula.<br>
+d = √[(4−1)² + (6−2)²]<br>
+Step 3: Simplify.<br>
+d = √[3² + 4²]<br>
+d = √(9+16) = √25.<br>
+<b>Answer: d = 5 units.</b>
+</div>
+
+<h3>4.1.2 Midpoint of a Line Segment</h3>
+<p>The midpoint is the point exactly halfway between two endpoints.</p>
+<div class="formula">M = ((x₁+x₂)/2, (y₁+y₂)/2)</div>
+<div class="example">
+Find the midpoint of A(2,4) and B(6,8).<br>
+x-coordinate = (2+6)/2 = 4.<br>
+y-coordinate = (4+8)/2 = 6.<br>
+<b>Answer: M = (4,6).</b>
+</div>
+
+<h3>4.1.3 Slope of a Straight Line</h3>
+<p>The slope measures how steep a line is. It is the change in y divided by the change in x.</p>
+<div class="formula">m = (y₂ − y₁)/(x₂ − x₁), where x₂ ≠ x₁</div>
+<div class="example">
+Find the slope through (1,2) and (3,6).<br>
+m = (6−2)/(3−1) = 4/2.<br>
+<b>Answer: m = 2.</b>
+</div>
+<ul>
+<li>Positive slope: line rises from left to right.</li>
+<li>Negative slope: line falls from left to right.</li>
+<li>Zero slope: horizontal line.</li>
+<li>Undefined slope: vertical line.</li>
+</ul>
+
+<h3>4.1.4 Equations of Straight Lines</h3>
+<p><b>Slope-intercept form:</b></p>
+<div class="formula">y = mx + c</div>
+<p>Here, m is the slope and c is the y-intercept.</p>
+<div class="example">
+Find the equation of a line with slope 2 and y-intercept 3.<br>
+Use y = mx + c.<br>
+Substitute m=2 and c=3.<br>
+<b>Answer: y = 2x + 3.</b>
+</div>
+
+<p><b>Point-slope form:</b></p>
+<div class="formula">y − y₁ = m(x − x₁)</div>
+<div class="example">
+Find the equation of a line with slope 3 passing through (2,4).<br>
+y − 4 = 3(x − 2)<br>
+y − 4 = 3x − 6<br>
+<b>Answer: y = 3x − 2.</b>
+</div>
+
+<p><b>General form:</b></p>
+<div class="formula">Ax + By + C = 0</div>
+
+<h3>Parallel and Perpendicular Lines</h3>
+<ul>
+<li>Parallel lines have equal slopes: m₁ = m₂.</li>
+<li>Perpendicular lines have slopes whose product is −1: m₁m₂ = −1, when both slopes are defined and nonzero.</li>
+</ul>
+<div class="example">
+A line has slope 2. A parallel line also has slope 2.<br>
+A perpendicular line has slope −1/2 because 2 × (−1/2) = −1.
+</div>
+
+<h3>4.1.5 Distance from a Point to a Line</h3>
+<p>For a point (x₁,y₁) and a line Ax + By + C = 0:</p>
+<div class="formula">d = |Ax₁ + By₁ + C| / √(A²+B²)</div>
+<div class="example">
+Find the distance from (1,2) to the line 3x + 4y − 5 = 0.<br>
+Step 1: A=3, B=4, C=−5.<br>
+Step 2: Substitute x₁=1 and y₁=2.<br>
+d = |3(1)+4(2)−5|/√(3²+4²)<br>
+d = |3+8−5|/√25<br>
+d = 6/5.<br>
+<b>Answer: 1.2 units.</b>
+</div>
+
+<h2>4.2 Circles</h2>
+<h3>4.2.1 Definition of a Circle</h3>
+<p>A circle is the set of all points in a plane that are at a fixed distance from a fixed point called the centre.</p>
+<ul>
+<li>Centre: the fixed point.</li>
+<li>Radius: distance from the centre to the circle.</li>
+<li>Diameter: a line through the centre joining two points on the circle. Diameter = 2r.</li>
+</ul>
+
+<h3>4.2.2 Equation of a Circle</h3>
+<div class="formula">(x − h)² + (y − k)² = r²</div>
+<p>Here, the centre is (h,k) and the radius is r.</p>
+<div class="example">
+Find the centre and radius of (x−2)² + (y+3)² = 25.<br>
+Compare with (x−h)² + (y−k)² = r².<br>
+Centre = (2,−3).<br>
+Radius = √25 = 5.<br>
+<b>Answer: Centre (2,−3), radius 5.</b>
+</div>
+
+<h3>Circle with Centre at the Origin</h3>
+<div class="formula">x² + y² = r²</div>
+<div class="example">
+For x² + y² = 16:<br>
+Centre = (0,0).<br>
+Radius = √16 = 4.
+</div>
+
+<h3>4.2.3 General Equation of a Circle</h3>
+<div class="formula">x² + y² + Dx + Ey + F = 0</div>
+<p>To find the centre and radius, complete the square.</p>
+<div class="example">
+Find the centre and radius of x² + y² − 4x + 6y − 12 = 0.<br>
+Step 1: Move the constant.<br>
+x² − 4x + y² + 6y = 12.<br>
+Step 2: Complete the square for x: add (−4/2)² = 4.<br>
+Step 3: Complete the square for y: add (6/2)² = 9.<br>
+x²−4x+4 + y²+6y+9 = 12+4+9.<br>
+Step 4: Write as squares.<br>
+(x−2)² + (y+3)² = 25.<br>
+<b>Centre = (2,−3), radius = 5.</b>
+</div>
+
+<h3>4.2.4 Intersection and Tangent Lines</h3>
+<p>A line may meet a circle at two points, one point, or no real points.</p>
+<ul>
+<li>Two intersection points: the line is a secant.</li>
+<li>One intersection point: the line is tangent.</li>
+<li>No real intersection: the line does not meet the circle.</li>
+</ul>
+<p>A tangent touches the circle at exactly one point. The radius drawn to the point of tangency is perpendicular to the tangent.</p>
+
+<h2>4.3 Parabolas</h2>
+<h3>4.3.1 Definition</h3>
+<p>A parabola is the set of points that are equally distant from a fixed point called the focus and a fixed line called the directrix.</p>
+<p>Important parts include the vertex, focus, directrix and axis of symmetry.</p>
+
+<h3>4.3.2 Standard Equations</h3>
+<div class="formula">
+y² = 4ax: opens right when a &gt; 0.<br>
+y² = −4ax: opens left when a &gt; 0.<br>
+x² = 4ay: opens upward when a &gt; 0.<br>
+x² = −4ay: opens downward when a &gt; 0.
+</div>
+<p>For y² = 4ax, the vertex is (0,0), focus is (a,0), and directrix is x = −a.</p>
+<p>For x² = 4ay, the vertex is (0,0), focus is (0,a), and directrix is y = −a.</p>
+<div class="example">
+For y² = 12x:<br>
+Compare with y² = 4ax.<br>
+4a = 12, so a = 3.<br>
+Vertex = (0,0).<br>
+Focus = (3,0).<br>
+Directrix: x = −3.<br>
+The parabola opens to the right.
+</div>
+
+<h3>Parabola with a Shifted Vertex</h3>
+<div class="formula">
+(y−k)² = 4a(x−h)<br>
+(x−h)² = 4a(y−k)
+</div>
+<p>The vertex is (h,k).</p>
+
+<h2>4.4 Ellipses</h2>
+<h3>4.4.1 Definition</h3>
+<p>An ellipse is the set of points for which the sum of the distances from two fixed points, called foci, is constant.</p>
+
+<h3>4.4.2 Standard Equations</h3>
+<div class="formula">
+(x−h)²/a² + (y−k)²/b² = 1, when a² &gt; b².<br><br>
+(y−k)²/a² + (x−h)²/b² = 1, when a² &gt; b².
+</div>
+<p>For the first form, the major axis is horizontal. For the second form, it is vertical.</p>
+<p>For an ellipse:</p>
+<div class="formula">c² = a² − b²</div>
+<p>Here a is the semi-major axis, b is the semi-minor axis, and c is the distance from the centre to each focus.</p>
+<div class="example">
+Find the centre and key dimensions of x²/25 + y²/9 = 1.<br>
+Step 1: Compare with x²/a² + y²/b² = 1.<br>
+a²=25, so a=5.<br>
+b²=9, so b=3.<br>
+Step 2: Find c.<br>
+c² = 25−9 = 16, so c=4.<br>
+<b>Centre = (0,0), horizontal major axis, foci = (−4,0) and (4,0).</b>
+</div>
+
+<h2>4.5 Hyperbolas</h2>
+<h3>4.5.1 Definition</h3>
+<p>A hyperbola is the set of points for which the absolute difference of the distances from two fixed points, called foci, is constant.</p>
+
+<h3>4.5.2 Standard Equations</h3>
+<div class="formula">
+(x−h)²/a² − (y−k)²/b² = 1<br><br>
+(y−k)²/a² − (x−h)²/b² = 1
+</div>
+<p>For a hyperbola:</p>
+<div class="formula">c² = a² + b²</div>
+<p>For the horizontal form, the transverse axis is horizontal. For the vertical form, it is vertical.</p>
+<div class="example">
+Find the centre and foci of x²/9 − y²/16 = 1.<br>
+Step 1: a²=9, so a=3.<br>
+Step 2: b²=16, so b=4.<br>
+Step 3: c²=a²+b²=9+16=25.<br>
+Therefore c=5.<br>
+<b>Centre = (0,0); foci = (−5,0) and (5,0).</b>
+</div>
+<p>For a horizontal hyperbola centred at the origin, the asymptotes are y = ±(b/a)x.</p>
+
+<h2>4.6 The General Second-Degree Equation</h2>
+<p>The general equation studied for conic sections is:</p>
+<div class="formula">Ax² + Cy² + Dx + Ey + F = 0</div>
+<p>Completing the square helps us convert equations into standard forms.</p>
+<h3>Completing the Square</h3>
+<div class="formula">x² + bx = (x + b/2)² − (b/2)²</div>
+<div class="example">
+Complete the square for x² + 6x.<br>
+Step 1: Take half of 6: 6/2 = 3.<br>
+Step 2: Square it: 3² = 9.<br>
+Step 3: Add and subtract 9.<br>
+x² + 6x = x² + 6x + 9 − 9.<br>
+Step 4: Factor the perfect square.<br>
+<b>(x+3)² − 9.</b>
+</div>
+
+<h3>Recognising Conic Sections</h3>
+<table>
+<tr><th>Equation pattern</th><th>Shape</th></tr>
+<tr><td>Only one variable squared, such as y² = 4ax</td><td>Parabola</td></tr>
+<tr><td>x² and y² have equal positive coefficients</td><td>Circle</td></tr>
+<tr><td>x² and y² have positive coefficients, generally unequal</td><td>Ellipse</td></tr>
+<tr><td>x² and y² have opposite signs</td><td>Hyperbola</td></tr>
+</table>
+<p>These patterns apply to the usual non-degenerate conic equations with no xy term.</p>
+</section>
+
+<section>
+<h2>Chapter 4 Practice Examination</h2>
+<p>Choose one answer for each question. Click <b>Mark My Answers</b> when you finish. Your score is out of 30.</p>
+<form id="quiz"></form>
+<button class="btn" type="button" onclick="markQuiz()">Mark My Answers</button>
+<button class="btn" type="button" onclick="resetQuiz()">Try Again</button>
+<div id="score" class="result"></div>
+<div id="answers"></div>
+</section>
+</main>
+<script>
+const questions=[
+["Which formula gives the distance between two points?",["√[(x₂−x₁)²+(y₂−y₁)²]","x₁+x₂","y₂−y₁","x₂−x₁"],0,"The distance formula uses the square root of the sum of the squared coordinate differences."],
+["Find the distance between (0,0) and (3,4).",["3","4","5","7"],2,"Distance = √(3²+4²) = √25 = 5."],
+["What is the midpoint of (2,4) and (6,8)?",["(2,2)","(4,6)","(8,12)","(3,5)"],1,"Average the x-coordinates and y-coordinates: (4,6)."],
+["The slope of a line is:",["Change in x divided by change in y","Change in y divided by change in x","x plus y","x times y"],1,"Slope m = (y₂−y₁)/(x₂−x₁)."],
+["Find the slope through (1,2) and (3,6).",["1","2","3","4"],1,"m=(6−2)/(3−1)=4/2=2."],
+["A horizontal line has slope:",["0","1","−1","Undefined"],0,"The y-value does not change on a horizontal line."],
+["A vertical line has slope:",["0","1","−1","Undefined"],3,"The change in x is zero, so division by zero makes the slope undefined."],
+["Which is the slope-intercept form of a line?",["x²+y²=r²","y=mx+c","Ax+By+C=0 only","y²=4ax"],1,"The slope-intercept form is y=mx+c."],
+["A line parallel to a line of slope 4 has slope:",["−4","1/4","4","0"],2,"Parallel lines have equal slopes."],
+["A line perpendicular to a line of slope 2 has slope:",["2","−2","1/2","−1/2"],3,"The perpendicular slope is the negative reciprocal, −1/2."],
+["The distance from a point to a line is measured along a:",["Parallel line","Perpendicular line","Curved line","Circle"],1,"The shortest distance is perpendicular to the line."],
+["The centre of a circle is:",["A point fixed from all points on the circle","The longest chord","The circumference","A tangent"],0,"Every point on the circle is the same distance from the centre."],
+["What is the radius if the diameter is 10?",["2","5","10","20"],1,"Radius is half the diameter: 10/2=5."],
+["The equation of a circle centred at (0,0) with radius 3 is:",["x²+y²=3","x²+y²=6","x²+y²=9","x+y=9"],2,"Use x²+y²=r², and 3²=9."],
+["The centre of (x−2)²+(y+3)²=16 is:",["(−2,3)","(2,−3)","(2,3)","(−2,−3)"],1,"The centre is (h,k), so it is (2,−3)."],
+["The radius of (x−1)²+(y−2)²=25 is:",["5","25","10","2"],0,"The radius is √25=5."],
+["A tangent line touches a circle at:",["No points","One point","Two points","Three points"],1,"A tangent touches the circle at exactly one point."],
+["A parabola is defined using a focus and a:",["Circle","Directrix","Radius","Diameter"],1,"Every point on a parabola is equally distant from its focus and directrix."],
+["The graph of y²=8x opens:",["Left","Right","Up","Down"],1,"It has the form y²=4ax with a=2, so it opens right."],
+["For y²=12x, the value of a is:",["2","3","4","12"],1,"Compare 4a=12, so a=3."],
+["For y²=12x, the focus is:",["(0,3)","(−3,0)","(3,0)","(0,−3)"],2,"The focus of y²=4ax is (a,0)."],
+["An ellipse has:",["One focus","Two foci","No focus","Three foci"],1,"An ellipse has two foci."],
+["For an ellipse, the relationship is:",["c²=a²+b²","c²=a²−b²","c=a+b","c²=ab"],1,"The ellipse relationship is c²=a²−b²."],
+["For x²/25+y²/9=1, the semi-major axis is:",["3","4","5","9"],2,"The larger denominator is 25, so a=√25=5."],
+["A hyperbola has:",["Two branches","One closed curve","Only a straight line","No graph"],0,"A hyperbola consists of two separate branches."],
+["For a hyperbola, the relationship is:",["c²=a²−b²","c²=a²+b²","c=a−b","c²=ab"],1,"The hyperbola relationship is c²=a²+b²."],
+["The equation x²/9−y²/16=1 represents a:",["Circle","Ellipse","Horizontal hyperbola","Parabola"],2,"The squared terms have opposite signs, and x² is positive."],
+["Completing the square for x²+6x gives:",["(x+3)²−9","(x−3)²+9","(x+6)²","(x+3)²+9"],0,"Add and subtract 9: x²+6x=(x+3)²−9."],
+["Which equation represents a parabola?",["x²+y²=9","x²/9+y²/4=1","y²=8x","x²/9−y²/4=1"],2,"Only one variable is squared in y²=8x."],
+["The general second-degree equation for the conics in this chapter is:",["Ax+By+C=0","Ax²+Cy²+Dx+Ey+F=0","y=mx+c","x²+y²=r"],1,"This is the general form without an xy term for the standard aligned conics discussed."]
+];
+function showQuiz(){
+document.getElementById("quiz").innerHTML=questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div>`).join("");
+}
+function markQuiz(){
+let score=0,html="";
+questions.forEach((q,i)=>{
+let a=document.querySelector('input[name="q'+i+'"]:checked');
+let ok=a&&Number(a.value)===q[2];
+if(ok)score++;
+html+=`<p><b>${i+1}. ${ok?"Correct":"Incorrect"}.</b> Correct answer: ${String.fromCharCode(65+q[2])}. ${q[1][q[2]]}<br>${q[3]}</p>`;
+});
+document.getElementById("score").textContent="Your score: "+score+" / 30";
+document.getElementById("answers").innerHTML=html;
+}
+function resetQuiz(){
+showQuiz();
+document.getElementById("score").textContent="";
+document.getElementById("answers").innerHTML="";
+}
+showQuiz();
+</script>
+</body>
+</html>

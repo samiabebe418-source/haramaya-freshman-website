@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Mid Exam - Haramaya University</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#08734d;color:white;text-align:center;padding:25px 15px}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin:18px 0;border-radius:12px;box-shadow:0 3px 10px #ddd}
+h2{color:#08734d}
+.passage{background:#f0fdf4;padding:18px;border-left:5px solid #08734d;border-radius:7px;line-height:1.7}
+.question{border-bottom:1px solid #ddd;padding:18px 0}
+.question p{font-weight:bold;line-height:1.5}
+label{display:block;padding:10px;margin:7px 0;background:#f8fafc;border:1px solid #ddd;border-radius:6px;cursor:pointer}
+label:hover{background:#ecfdf5}
+button{border:0;padding:12px 20px;border-radius:7px;background:#08734d;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#07563c}
+#progress{height:12px;background:#ddd;border-radius:10px;overflow:hidden;margin:15px 0}
+#bar{height:100%;width:0;background:#08734d}
+.correct{background:#dcfce7!important;border-color:#16a34a!important}
+.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+.feedback{font-size:14px;margin:8px 0;line-height:1.5}
+#result{font-size:20px;font-weight:bold;color:#08734d}
+.small{color:#64748b;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>COMMUNICATIVE ENGLISH SKILLS</h1>
+<p>Haramaya University - Mid Examination</p>
+<p>Reading Comprehension and Grammar | 30 Questions</p>
+</header>
+
+<main class="container">
+
+<div class="card">
+<h2>Examination Instructions</h2>
+<ul>
+<li>There are 30 multiple-choice questions.</li>
+<li>Questions 1-15 are reading comprehension.</li>
+<li>Questions 16-30 are grammar.</li>
+<li>Select one answer for each question.</li>
+<li>Submit your answers to see your score and explanations.</li>
+</ul>
+<p class="small">Recommended time: 45 minutes.</p>
+<div id="progress"><div id="bar"></div></div>
+<p id="answered">Answered: 0 / 30</p>
+</div>
+
+<div class="card">
+<h2>Part I: Reading Comprehension</h2>
+
+<h3>Passage 1: Education and Independent Thinking</h3>
+<div class="passage">
+Education is often considered a powerful instrument for improving individual lives and developing society. However, the value of education cannot be measured only by the number of certificates a person receives. Genuine education develops the ability to question information, evaluate evidence and make independent decisions.
+
+In many learning environments, students concentrate heavily on memorizing information because examinations sometimes reward the reproduction of facts. Although memorization has an important role in learning, it becomes insufficient when students face unfamiliar problems. A student who understands a concept can apply it in different situations, while a student who only memorizes a definition may struggle when the question is presented differently.
+
+Independent thinking does not mean rejecting everything that teachers or books communicate. Rather, it involves examining claims carefully, identifying reliable evidence and recognizing the limitations of one's own knowledge. Such habits prepare learners to participate responsibly in society.
+</div>
+
+<div id="passage1"></div>
+
+<h3>Passage 2: Population Growth and Urban Challenges</h3>
+<div class="passage">
+Population growth can create opportunities as well as challenges. A growing population may provide a larger workforce and increase demand for goods and services. These changes can encourage business development and economic activity. Nevertheless, the benefits are not automatic.
+
+When urban population increases faster than housing, transport, schools and health facilities, pressure on public services becomes serious. Informal settlements may expand, traffic congestion may worsen and unemployment may increase. These problems are especially difficult when urban planning is weak or public resources are limited.
+
+Effective population management does not simply mean reducing the number of people. It requires investment in education, healthcare, employment opportunities and infrastructure. It also requires accurate population data so that governments can make decisions based on actual needs rather than assumptions.
+</div>
+
+<div id="passage2"></div>
+
+<h3>Passage 3: Wildlife Conservation</h3>
+<div class="passage">
+Wild animals play essential roles in maintaining ecological balance. Predators can control the populations of other animals, while some species help distribute seeds and pollinate plants. When a species disappears, the effects may extend beyond that particular animal and disturb relationships throughout an ecosystem.
+
+Human activities are among the major pressures facing wildlife. Agricultural expansion, deforestation, illegal hunting and environmental pollution can reduce suitable habitats. Climate change may further increase these pressures by altering temperature, rainfall and food availability.
+
+Conservation efforts are most effective when scientific research is combined with community participation. Local communities often possess valuable knowledge about their environments. If conservation policies ignore their needs, people may be less willing to support them. Therefore, protecting wildlife requires cooperation, fair resource management and long-term planning.
+</div>
+
+<div id="passage3"></div>
+</div>
+
+<div class="card">
+<h2>Part II: Grammar</h2>
+<div id="grammar"></div>
+</div>
+
+<div class="card">
+<button onclick="submitExam()">Submit Examination</button>
+<button onclick="resetExam()">Retake Exam</button>
+<p id="result"></p>
+<div id="details"></div>
+</div>
+
+<p><a href="../subjects/english.html">← Back to English Course</a></p>
+
+</main>
+
+<script>
+const questions = [
+
+{
+section:"Passage 1",
+q:"What is the central argument of the first passage?",
+o:[
+"Certificates are the only measure of educational success",
+"Education should develop independent thinking and application",
+"Memorization should completely replace critical thinking",
+"Students should reject information from teachers"
+],
+a:1,
+e:"The passage emphasizes evaluating evidence, making independent decisions and applying knowledge."
+},
+{
+section:"Passage 1",
+q:"Why might a student who only memorizes definitions struggle?",
+o:[
+"Definitions are always incorrect",
+"The student may be unable to apply knowledge to unfamiliar problems",
+"Teachers never explain concepts",
+"Examinations do not include definitions"
+],
+a:1,
+e:"Memorized information may not be enough when a problem is presented in a new way."
+},
+{
+section:"Passage 1",
+q:"The word 'insufficient' in the passage is closest in meaning to:",
+o:["Unnecessary","Inadequate","Excellent","Complicated"],
+a:1,
+e:"Insufficient means not enough or inadequate."
+},
+{
+section:"Passage 1",
+q:"According to the passage, independent thinking involves:",
+o:[
+"Rejecting all traditional knowledge",
+"Accepting every claim without examination",
+"Examining claims and evaluating evidence",
+"Depending entirely on other people's decisions"
+],
+a:2,
+e:"Independent thinking means carefully examining claims and identifying reliable evidence."
+},
+{
+section:"Passage 1",
+q:"Which statement can be inferred from the passage?",
+o:[
+"Memorization has no educational value",
+"Understanding concepts helps learners handle unfamiliar situations",
+"Certificates are always useless",
+"Students should avoid examinations"
+],
+a:1,
+e:"The passage says that students who understand concepts can apply them in different situations."
+},
+
+{
+section:"Passage 2",
+q:"What is the main idea of the second passage?",
+o:[
+"Population growth always causes economic collapse",
+"Urbanization should be completely stopped",
+"Population growth creates opportunities and challenges requiring planning",
+"Public services are unnecessary in growing cities"
+],
+a:2,
+e:"The passage discusses both the possible benefits and the difficulties of population growth."
+},
+{
+section:"Passage 2",
+q:"According to the passage, which condition may worsen urban challenges?",
+o:[
+"Urban planning that matches population growth",
+"Investment in infrastructure",
+"Population growth faster than public-service development",
+"Reliable population data"
+],
+a:2,
+e:"The passage explains that rapid population growth can overwhelm housing, transport and services."
+},
+{
+section:"Passage 2",
+q:"The word 'infrastructure' most nearly refers to:",
+o:[
+"Basic facilities and systems needed by society",
+"Personal opinions about government",
+"Traditional celebrations",
+"Only private businesses"
+],
+a:0,
+e:"Infrastructure includes systems such as roads, transport, water and public facilities."
+},
+{
+section:"Passage 2",
+q:"Why is accurate population data important?",
+o:[
+"It guarantees that unemployment disappears",
+"It allows governments to plan according to actual needs",
+"It prevents all migration",
+"It eliminates the need for schools"
+],
+a:1,
+e:"Accurate data helps governments make decisions based on real population needs."
+},
+{
+section:"Passage 2",
+q:"Which statement best reflects the writer's position?",
+o:[
+"Population growth has only negative effects",
+"Population growth has only positive effects",
+"Population growth requires responsible planning and investment",
+"Urban services should be reduced"
+],
+a:2,
+e:"The passage presents a balanced view and emphasizes planning and investment."
+},
+
+{
+section:"Passage 3",
+q:"What is the primary purpose of the third passage?",
+o:[
+"To explain why all wild animals should live in cities",
+"To describe the importance of wildlife and the need for conservation",
+"To argue that agriculture should be prohibited",
+"To explain how predators become extinct"
+],
+a:1,
+e:"The passage explains ecological roles, threats and conservation strategies."
+},
+{
+section:"Passage 3",
+q:"What may happen when a species disappears?",
+o:[
+"All other species immediately increase",
+"Ecological relationships may be disturbed",
+"Climate change stops",
+"Human activities become unnecessary"
+],
+a:1,
+e:"The loss of one species can affect relationships throughout an ecosystem."
+},
+{
+section:"Passage 3",
+q:"Which of the following is NOT identified as a pressure on wildlife?",
+o:[
+"Deforestation",
+"Illegal hunting",
+"Environmental pollution",
+"Improved habitat protection"
+],
+a:3,
+e:"Improved habitat protection is a conservation measure, not a threat."
+},
+{
+section:"Passage 3",
+q:"Why should local communities participate in conservation?",
+o:[
+"They can provide valuable environmental knowledge and support",
+"They can replace all scientific research",
+"They are responsible for every wildlife problem",
+"They should control all international policies"
+],
+a:0,
+e:"The passage says local knowledge and community cooperation make conservation more effective."
+},
+{
+section:"Passage 3",
+q:"The word 'their' in 'ignore their needs' refers to:",
+o:["Wild animals","Scientific researchers","Local communities","Government officials"],
+a:2,
+e:"The sentence refers to local communities and their needs."
+},
+
+{
+section:"Grammar",
+q:"By the time the lecturer arrived, the students _____ the assignment.",
+o:["complete","have completed","had completed","will complete"],
+a:2,
+e:"The past perfect describes an action completed before another past action."
+},
+{
+section:"Grammar",
+q:"If she _____ harder, she would have passed the examination.",
+o:["studies","studied","had studied","has studied"],
+a:2,
+e:"This is a third conditional: If + past perfect, would have + past participle."
+},
+{
+section:"Grammar",
+q:"The research findings _____ by the students last week.",
+o:["present","were presented","have presenting","is presented"],
+a:1,
+e:"The passive form in the simple past is was/were + past participle."
+},
+{
+section:"Grammar",
+q:"Neither the teacher nor the students _____ aware of the change.",
+o:["was","is","were","has"],
+a:2,
+e:"With neither...nor, the verb agrees with the nearer subject. 'Students' is plural."
+},
+{
+section:"Grammar",
+q:"He said, 'I am preparing for my examination.' Choose the correct reported speech.",
+o:[
+"He said that I am preparing for my examination.",
+"He said that he was preparing for his examination.",
+"He says that he prepared for my examination.",
+"He said that he is prepare for his examination."
+],
+a:1,
+e:"In reported speech, present continuous commonly changes to past continuous, with pronouns adjusted."
+},
+{
+section:"Grammar",
+q:"The student _____ submitted the assignment received a certificate.",
+o:["which","whose","who","whom"],
+a:2,
+e:"Who is the subject relative pronoun referring to a person."
+},
+{
+section:"Grammar",
+q:"She is interested _____ studying environmental science.",
+o:["on","at","in","for"],
+a:2,
+e:"The correct expression is 'interested in'."
+},
+{
+section:"Grammar",
+q:"Choose the grammatically correct sentence.",
+o:[
+"Each of the students have a textbook.",
+"Each of the students has a textbook.",
+"Each students has a textbook.",
+"Each of students have textbook."
+],
+a:1,
+e:"Each is singular and takes the singular verb 'has'."
+},
+{
+section:"Grammar",
+q:"Hardly had the examination started _____ the electricity went off.",
+o:["than","when","then","while"],
+a:1,
+e:"The standard structure is 'Hardly had ... when ...'."
+},
+{
+section:"Grammar",
+q:"The woman _____ son won the scholarship is our lecturer.",
+o:["who","whom","whose","which"],
+a:2,
+e:"Whose expresses possession: the woman's son."
+},
+{
+section:"Grammar",
+q:"Unless you _____ the instructions carefully, you may make mistakes.",
+o:["read","will read","reading","have read"],
+a:0,
+e:"Unless means if not. In a future conditional clause, use the present simple."
+},
+{
+section:"Grammar",
+q:"I wish I _____ more time to prepare for the examination.",
+o:["have","had","will have","am having"],
+a:1,
+e:"Wish about an unreal present situation commonly takes the past simple."
+},
+{
+section:"Grammar",
+q:"Choose the correct passive form: 'People speak English in many countries.'",
+o:[
+"English is spoken in many countries.",
+"English was speaking in many countries.",
+"English has spoke in many countries.",
+"English speaks in many countries."
+],
+a:0,
+e:"Present simple passive: am/is/are + past participle."
+},
+{
+section:"Grammar",
+q:"Not only the students but also the lecturer _____ responsible for the project.",
+o:["are","were","is","have"],
+a:2,
+e:"With not only...but also, the verb agrees with the nearer subject. 'Lecturer' is singular."
+},
+{
+section:"Grammar",
+q:"Choose the correct sentence.",
+o:[
+"Despite of the rain, they continued working.",
+"Although the rain, they continued working.",
+"Despite the rain, they continued working.",
+"Despite it was raining, they continued working."
+],
+a:2,
+e:"Despite is followed by a noun phrase, not 'of' or a full clause."
+}
+];
+
+const passage1 = questions.slice(0,5);
+const passage2 = questions.slice(5,10);
+const passage3 = questions.slice(10,15);
+const grammar = questions.slice(15);
+
+function renderGroup(items,target){
+const container=document.getElementById(target);
+items.forEach((q,index)=>{
+const number=questions.indexOf(q)+1;
+const div=document.createElement("div");
+div.className="question";
+div.id="q"+number;
+div.innerHTML=`
+<p>${number}. ${q.q}</p>
+${q.o.map((option,i)=>`
+<label id="q${number}o${i}">
+<input type="radio" name="q${number}" value="${i}">
+${String.fromCharCode(65+i)}. ${option}
+</label>`).join("")}
+<div class="feedback" id="f${number}"></div>
+`;
+container.appendChild(div);
+});
+}
+
+renderGroup(passage1,"passage1");
+renderGroup(passage2,"passage2");
+renderGroup(passage3,"passage3");
+renderGroup(grammar,"grammar");
+
+document.addEventListener("change",function(event){
+if(event.target.matches('input[type="radio"]')){
+updateProgress();
+}
+});
+
+function updateProgress(){
+let count=0;
+questions.forEach((q,i)=>{
+if(document.querySelector(`input[name="q${i+1}"]:checked`))count++;
+});
+document.getElementById("answered").textContent=`Answered: ${count} / 30`;
+document.getElementById("bar").style.width=(count/30*100)+"%";
+}
+
+function submitExam(){
+let score=0;
+let answered=0;
+let details="";
+questions.forEach((q,i)=>{
+const number=i+1;
+const selected=document.querySelector(`input[name="q${number}"]:checked`);
+const feedback=document.getElementById("f"+number);
+q.o.forEach((option,j)=>{
+const label=document.getElementById(`q${number}o${j}`);
+label.classList.remove("correct","wrong");
+if(j===q.a)label.classList.add("correct");
+});
+if(selected){
+answered++;
+if(Number(selected.value)===q.a){
+score++;
+feedback.innerHTML="<strong>Correct!</strong> "+q.e;
+}else{
+feedback.innerHTML="<strong>Incorrect.</strong> Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;
+document.getElementById(`q${number}o${selected.value}`).classList.add("wrong");
+}
+}else{
+feedback.innerHTML="<strong>Not answered.</strong> Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;
+}
+});
+const percent=Math.round(score/30*100);
+let grade=percent>=90?"Excellent":percent>=80?"Very Good":percent>=70?"Good":percent>=60?"Satisfactory":"Needs Improvement";
+document.getElementById("result").innerHTML=
+`Your Score: ${score} / 30 (${percent}%)<br>Grade: ${grade}<br>Answered: ${answered} / 30`;
+document.getElementById("details").innerHTML=
+"<p>Green options show the correct answers. Red options show your incorrect selections.</p>";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetExam(){
+if(!confirm("Are you sure you want to retake the examination?"))return;
+document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+document.querySelectorAll(".feedback").forEach(el=>el.innerHTML="");
+document.querySelectorAll("label").forEach(el=>el.classList.remove("correct","wrong"));
+document.getElementById("result").innerHTML="";
+document.getElementById("details").innerHTML="";
+updateProgress();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
